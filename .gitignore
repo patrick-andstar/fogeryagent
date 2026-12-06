@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+*.parquet
+*.arrow
+*.tif
+*.tiff
+*.bmp
+# Keep small curated markdown/json/csv/script artifacts; ignore large raw image dumps
+datasets/
+raw_data/
+tmp/
+/logs/
+/*.log
+!results/**/*.log

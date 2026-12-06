@@ -1,0 +1,207 @@
+[
+    {
+        "images": [
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png"
+        ],
+        "dataset": "smoke_phase0_au",
+        "is_tampered": false,
+        "bbox_objects": {
+            "bbox": []
+        },
+        "messages": [
+            {
+                "role": "user",
+                "content": "Is there any part of this image that has been tampered with? Answer 'real' or 'fake' first, and if 'fake', provide the bounding box coordinates.",
+                "image_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png"
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"ELA\", \"arguments\": {}}\n</tool_call>",
+                "turn": 1
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for ELA\"}",
+                "error": "Map not found for ELA",
+                "turn": 1
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"NPP\", \"arguments\": {}}\n</tool_call>",
+                "turn": 2
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for NPP\"}",
+                "error": "Map not found for NPP",
+                "turn": 2
+            },
+            {
+                "role": "assistant",
+                "content": "<answer>real</answer>",
+                "turn": 3
+            }
+        ]
+    },
+    {
+        "images": [
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png"
+        ],
+        "dataset": "smoke_phase0_au",
+        "is_tampered": false,
+        "bbox_objects": {
+            "bbox": []
+        },
+        "messages": [
+            {
+                "role": "user",
+                "content": "Please analyze whether this image is real or fake. If it's not authentic, show me the bounding boxes of the tampered zones.",
+                "image_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png"
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"ELA\", \"arguments\": {}}\n</tool_call>",
+                "turn": 1
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for ELA\"}",
+                "error": "Map not found for ELA",
+                "turn": 1
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"NPP\", \"arguments\": {}}\n</tool_call>",
+                "turn": 2
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for NPP\"}",
+                "error": "Map not found for NPP",
+                "turn": 2
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"zoom_in\", \"arguments\": {\"bbox\": [0, 189, 483, 715]}}\n</tool_call>",
+                "turn": 3
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"success\", \"tool_image\": \"<image>\"}",
+                "tool_name": "zoom_in",
+                "tool_args": {
+                    "bbox": [
+                        0,
+                        189,
+                        483,
+                        715
+                    ]
+                },
+                "image_info": "PIL_IMAGE_OBJECT",
+                "turn": 3
+            },
+            {
+                "role": "assistant",
+                "content": "<answer>real</answer>",
+                "turn": 4
+            }
+        ]
+    },
+    {
+        "images": [
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png"
+        ],
+        "dataset": "smoke_phase0_au",
+        "is_tampered": false,
+        "bbox_objects": {
+            "bbox": []
+        },
+        "messages": [
+            {
+                "role": "user",
+                "content": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+                "image_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png"
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"ELA\", \"arguments\": {}}\n</tool_call>",
+                "turn": 1
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for ELA\"}",
+                "error": "Map not found for ELA",
+                "turn": 1
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"zoom_in\", \"arguments\": {\"bbox\": [0, 0, 641, 483]}}\n</tool_call>",
+                "turn": 2
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"success\", \"tool_image\": \"<image>\"}",
+                "tool_name": "zoom_in",
+                "tool_args": {
+                    "bbox": [
+                        0,
+                        0,
+                        641,
+                        483
+                    ]
+                },
+                "image_info": "PIL_IMAGE_OBJECT",
+                "turn": 2
+            },
+            {
+                "role": "assistant",
+                "content": "<answer>real</answer>",
+                "turn": 3
+            }
+        ]
+    },
+    {
+        "images": [
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png"
+        ],
+        "dataset": "smoke_phase0_au",
+        "is_tampered": false,
+        "bbox_objects": {
+            "bbox": []
+        },
+        "messages": [
+            {
+                "role": "user",
+                "content": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+                "image_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png"
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"ELA\", \"arguments\": {}}\n</tool_call>",
+                "turn": 1
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for ELA\"}",
+                "error": "Map not found for ELA",
+                "turn": 1
+            },
+            {
+                "role": "assistant",
+                "content": "<tool_call>\n{\"name\": \"NPP\", \"arguments\": {}}\n</tool_call>",
+                "turn": 2
+            },
+            {
+                "role": "tool_response",
+                "content": "{\"status\": \"error\", \"message\": \"Map not found for NPP\"}",
+                "error": "Map not found for NPP",
+                "turn": 2
+            },
+            {
+                "role": "assistant",
+                "content": "<answer>fake, <|box_start|>(0,274),(880,969)<|box_end|></answer>",
+                "turn": 3
+            }
+        ]
+    }
+]

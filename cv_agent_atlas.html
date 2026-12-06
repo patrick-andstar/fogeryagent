@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV 顶会中 Agent 的主流形态图鉴（2023–2026）</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+    color: var(--foreground, #111827);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--primary, #2563eb);
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+
+  .atlas {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Summary KPI strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+  }
+
+  /* Evolution timeline chart box */
+  .box {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .box-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .box-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+    margin: 0;
+  }
+  .box-note {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #64748b);
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--secondary, #f1f5f9);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 4px;
+  }
+  .tab-btn {
+    flex: 1;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground, #475569);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: calc(var(--radius, 10px) - 3px);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    text-align: center;
+  }
+  .tab-btn:hover {
+    color: var(--foreground, #0f172a);
+  }
+  .tab-btn.active {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    border-color: var(--border, #cbd5e1);
+  }
+
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+
+  /* Morphology 2x3 Grid */
+  .morph-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .morph-card {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+  }
+  .morph-card:hover {
+    border-color: var(--primary, #3b82f6);
+  }
+  .morph-card.selected {
+    border-color: var(--primary, #2563eb);
+    box-shadow: 0 0 0 1px var(--primary, #2563eb);
+  }
+  .morph-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .morph-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-foreground, #64748b);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--secondary, #e2e8f0);
+    color: var(--foreground, #1e293b);
+    white-space: nowrap;
+  }
+  .badge-hot {
+    background: var(--accent-surface, rgba(59, 130, 246, 0.14));
+    border-color: var(--primary, #3b82f6);
+    color: var(--primary, #2563eb);
+  }
+  .badge-warn {
+    background: var(--warning-surface, rgba(245, 158, 11, 0.14));
+    border-color: var(--warning, #d97706);
+    color: var(--warning, #b45309);
+  }
+  .morph-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+    margin: 0;
+  }
+  .morph-en {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    margin-top: -4px;
+  }
+  .morph-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #475569);
+    margin: 0;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .chip {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--secondary, #e2e8f0);
+    border: 1px solid var(--border, #cbd5e1);
+    color: var(--foreground, #1e293b);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+
+  /* Loop Inspector */
+  .inspector {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--primary, #3b82f6);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .inspector-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .inspector-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--foreground, #0f172a);
+  }
+  .inspector-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+    margin: 2px 0 0;
+  }
+  .flow-wrap {
+    background: var(--code-background, #eef2f7);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px 8px;
+    overflow-x: auto;
+  }
+  .inspector-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .meta-block {
+    background: var(--secondary, #f1f5f9);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px 12px;
+  }
+  .meta-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #64748b);
+    margin-bottom: 4px;
+  }
+  .meta-v {
+    font-size: 12px;
+    color: var(--foreground, #1e293b);
+  }
+
+  /* Emerging frontier callout */
+  .frontier-strip {
+    background: var(--card, #f8fafc);
+    border: 1px dashed var(--border, #94a3b8);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frontier-main { flex: 1; min-width: 240px; }
+  .frontier-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--foreground, #0f172a);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .frontier-text {
+    font-size: 12px;
+    color: var(--muted-foreground, #475569);
+    margin: 0;
+  }
+
+  /* Matrix table */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: calc(var(--radius, 10px) - 2px);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.8px;
+    min-width: 640px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    vertical-align: top;
+  }
+  th {
+    background: var(--secondary, #f1f5f9);
+    color: var(--muted-foreground, #475569);
+    font-weight: 700;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--foreground, #0f172a); }
+
+  /* Filter & Paper Catalog */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .filter-bar select, .filter-bar input {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--secondary, #ffffff);
+    color: var(--foreground, #0f172a);
+    outline: none;
+  }
+  .filter-bar input {
+    flex: 1;
+    min-width: 150px;
+  }
+  .filter-count {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #64748b);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .paper-item {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+    transition: border-color 0.15s ease;
+  }
+  .paper-item:hover { border-color: var(--primary, #3b82f6); }
+  .paper-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    flex-wrap: wrap;
+  }
+  .paper-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .paper-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+  .venue-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-surface, rgba(59,130,246,0.14));
+    color: var(--primary, #2563eb);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .train-pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--secondary, #e2e8f0);
+    color: var(--muted-foreground, #475569);
+  }
+  .paper-summary {
+    font-size: 12px;
+    color: var(--muted-foreground, #475569);
+    margin: 5px 0 0;
+  }
+  .paper-detail {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border, #cbd5e1);
+    font-size: 12px;
+    color: var(--foreground, #1e293b);
+    flex-direction: column;
+    gap: 6px;
+  }
+  .paper-item.open .paper-detail { display: flex; }
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .toggle-hint {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .morph-grid { grid-template-columns: 1fr; }
+    .inspector-meta { grid-template-columns: 1fr; }
+    .tabs { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="atlas">
+  <!-- KPI Strip -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">梳理形态谱系</div>
+      <div class="kpi-value">6 大类 + 1 前沿</div>
+      <div class="kpi-sub">视觉分析 / 工具 / 编辑修复</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">核心验证论文</div>
+      <div class="kpi-value">22 篇</div>
+      <div class="kpi-sub">CVPR / ICCV / ICLR / NeurIPS</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">2025–2026 主导范式</div>
+      <div class="kpi-value">端到端 RL 代理</div>
+      <div class="kpi-sub">GRPO 内化多轮工具与沙盒</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">底层视觉主流形态</div>
+      <div class="kpi-value">编排 + 反思闭环</div>
+      <div class="kpi-sub">调度专用模型 + 快慢双系统</div>
+    </div>
+  </div>
+
+  <!-- Evolution Chart (Fixed Height SVG) -->
+  <div class="box">
+    <div class="box-head">
+      <h2 class="box-title">CV 顶会 Agent 形态演进脉络（2023 → 2026）</h2>
+      <span class="box-note">从“外挂提示词拼装”转向“单模型 RL 内化闭环 / 开放代码沙盒 / 视觉流多智能体”</span>
+    </div>
+    <div style="height:168px; width:100%;">
+      <svg viewBox="0 0 700 168" width="100%" height="168" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CV Agent 2023 to 2026 Paradigm Evolution">
+        <!-- Year columns -->
+        <line x1="20" y1="26" x2="680" y2="26" stroke="var(--border, #cbd5e1)" stroke-width="1" />
+        <text x="95" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted-foreground, #64748b)">2023 · 奠基开环期</text>
+        <text x="275" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted-foreground, #64748b)">2024 · 闭环探索期</text>
+        <text x="455" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted-foreground, #64748b)">2025 · RL 代理爆发期</text>
+        <text x="615" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary, #2563eb)">2026 · 原生融合期</text>
+
+        <!-- Vertical guides -->
+        <line x1="185" y1="26" x2="185" y2="160" stroke="var(--border, #cbd5e1)" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="365" y1="26" x2="365" y2="160" stroke="var(--border, #cbd5e1)" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="540" y1="26" x2="540" y2="160" stroke="var(--border, #cbd5e1)" stroke-dasharray="3 3" stroke-width="1" />
+
+        <!-- Track 1: Visual Programming -> Code Sandbox -->
+        <path d="M 155 52 C 200 52, 200 52, 215 52 M 335 52 C 420 52, 500 52, 550 52" fill="none" stroke="var(--chart-1, #3b82f6)" stroke-width="1.8" stroke-dasharray="4 2" />
+        <rect x="25" y="37" width="130" height="30" rx="6" fill="var(--secondary, #e2e8f0)" stroke="var(--chart-1, #3b82f6)" stroke-width="1.2" />
+        <text x="90" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">视觉程序合成</text>
+        <text x="90" y="62" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">VisProg / ViperGPT</text>
+
+        <rect x="215" y="37" width="120" height="30" rx="6" fill="var(--secondary, #e2e8f0)" stroke="var(--chart-1, #3b82f6)" stroke-width="1.2" />
+        <text x="275" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">视觉草稿本沙盒</text>
+        <text x="275" y="62" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">Visual Sketchpad</text>
+
+        <rect x="546" y="37" width="142" height="30" rx="6" fill="var(--accent-surface, rgba(59,130,246,0.16))" stroke="var(--chart-1, #3b82f6)" stroke-width="1.5" />
+        <text x="617" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">RL 代码沙盒代理</text>
+        <text x="617" y="62" text-anchor="middle" font-size="8.8" fill="var(--primary, #2563eb)">Thyme / DeepEyesV2</text>
+
+        <!-- Track 2: Active Search -> Native RL Agentic VLM -->
+        <path d="M 335 94 L 385 94 M 520 94 L 546 94" fill="none" stroke="var(--chart-2, #10b981)" stroke-width="1.8" />
+        <rect x="215" y="79" width="120" height="30" rx="6" fill="var(--secondary, #e2e8f0)" stroke="var(--chart-2, #10b981)" stroke-width="1.2" />
+        <text x="275" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">主动视觉搜索 MDP</text>
+        <text x="275" y="104" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">V* (SEAL)</text>
+
+        <rect x="385" y="79" width="135" height="30" rx="6" fill="var(--accent-surface, rgba(16,185,129,0.15))" stroke="var(--chart-2, #10b981)" stroke-width="1.4" />
+        <text x="452" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">像素交互 + 强化微调</text>
+        <text x="452" y="104" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">SegAgent / Pixel-Reasoner</text>
+
+        <rect x="546" y="79" width="142" height="30" rx="6" fill="var(--accent-surface, rgba(16,185,129,0.2))" stroke="var(--chart-2, #10b981)" stroke-width="1.6" />
+        <text x="617" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">原生以图思考 + 纯图规划</text>
+        <text x="617" y="104" text-anchor="middle" font-size="8.8" fill="var(--foreground, #0f172a)">DeepEyes / Visual Planning</text>
+
+        <!-- Track 3: Specialist Orchestration & Multi-Agent -->
+        <path d="M 335 136 L 385 136 M 520 136 L 546 136" fill="none" stroke="var(--chart-3, #f59e0b)" stroke-width="1.8" />
+        <rect x="215" y="121" width="120" height="30" rx="6" fill="var(--secondary, #e2e8f0)" stroke="var(--chart-3, #f59e0b)" stroke-width="1.2" />
+        <text x="275" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">专家工具调度系统</text>
+        <text x="275" y="146" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">RestoreAgent / GenArtist</text>
+
+        <rect x="385" y="121" width="135" height="30" rx="6" fill="var(--secondary, #e2e8f0)" stroke="var(--chart-3, #f59e0b)" stroke-width="1.3" />
+        <text x="452" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">反思重排 + 工作流图</text>
+        <text x="452" y="146" text-anchor="middle" font-size="9" fill="var(--muted-foreground, #475569)">AgenticIR / ComfyAgent</text>
+
+        <rect x="546" y="121" width="142" height="30" rx="6" fill="var(--warning-surface, rgba(245,158,11,0.16))" stroke="var(--chart-3, #f59e0b)" stroke-width="1.5" />
+        <text x="617" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">快慢双系统 / 视觉流 MAS</text>
+        <text x="617" y="146" text-anchor="middle" font-size="8.6" fill="var(--muted-foreground, #475569)">HybridAgents / ViF / Refer</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="atlas" role="tab" aria-selected="true">1. 六大主流形态 + 闭环解剖</button>
+    <button class="tab-btn" data-tab="compare" role="tab" aria-selected="false">2. 二维定位图与横向对比</button>
+    <button class="tab-btn" data-tab="papers" role="tab" aria-selected="false">3. 顶会论文索引库（22 篇）</button>
+  </div>
+
+  <!-- TAB 1: Morphology Atlas + Interactive Loop Inspector -->
+  <section class="panel active" id="panel-atlas">
+    <div class="morph-grid" id="morphGrid"></div>
+
+    <!-- Dynamic Loop Inspector -->
+    <div class="inspector" id="loopInspector"></div>
+
+    <!-- Emerging Frontier Strip -->
+    <div class="frontier-strip">
+      <div class="frontier-main">
+        <h3 class="frontier-title">
+          <span class="badge badge-warn">前沿支线 · 2026 新范式</span>
+          纯视觉生成式规划（Generative Image-Only Visual Planning）
+        </h3>
+        <p class="frontier-text">
+          以 <strong>Visual Planning: Let's Think Only with Images</strong>（ICLR 2026 Oral, <code>arXiv:2505.11409</code>）为代表：打破“必须用文字 CoT 或外挂工具”的惯性，直接通过强化学习（VPRL / GRPO）让模型在纯图像序列空间中“脑补下一步画面”完成空间与几何规划。目前仍以空间推理与网格规划为主，代表了向统一视觉世界模型演进的方向。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Positioning Scatter + Comparison Matrix -->
+  <section class="panel" id="panel-compare">
+    <div class="box">
+      <div class="box-head">
+        <h2 class="box-title">形态定位象限：动作自由度 vs. 代理能力内化程度</h2>
+        <span class="box-note">横轴表示代理策略是否通过 SFT/RL 内化到模型权重；纵轴表示动作空间开放度</span>
+      </div>
+      <div style="height:250px; width:100%;">
+        <svg viewBox="0 0 700 250" width="100%" height="250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D Positioning Map of CV Agent Morphologies">
+          <!-- Plot frame -->
+          <rect x="64" y="18" width="606" height="196" rx="6" fill="var(--secondary, #f1f5f9)" stroke="var(--border, #cbd5e1)" stroke-width="1" />
+          <!-- Crosshair -->
+          <line x1="367" y1="18" x2="367" y2="214" stroke="var(--border, #cbd5e1)" stroke-dasharray="4 4" />
+          <line x1="64" y1="116" x2="670" y2="116" stroke="var(--border, #cbd5e1)" stroke-dasharray="4 4" />
+
+          <!-- Quadrant hints -->
+          <text x="76" y="34" font-size="10" fill="var(--muted-foreground, #64748b)">外挂式开放动作（Prompt 驱动）</text>
+          <text x="658" y="34" text-anchor="end" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">2026 顶会黄金区（端到端内化 + 开放闭环）</text>
+          <text x="76" y="206" font-size="10" fill="var(--muted-foreground, #64748b)">系统工程编排（外接专家模型/多角色）</text>
+          <text x="658" y="206" text-anchor="end" font-size="10" fill="var(--muted-foreground, #64748b)">专用原语内化（精准可控、泛化受限）</text>
+
+          <!-- Axes labels -->
+          <text x="367" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground, #0f172a)">代理策略内化程度（左：Training-free / 外挂编排  →  右：SFT + GRPO 端到端内化）</text>
+          <text x="18" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground, #0f172a)" transform="rotate(-90 18 116)">动作空间自由度（固定工具 → 开放代码/生成）</text>
+
+          <!-- Bubbles -->
+          <!-- M1: Visual Programming -->
+          <circle cx="150" cy="70" r="24" fill="var(--chart-1, #3b82f6)" fill-opacity="0.22" stroke="var(--chart-1, #3b82f6)" stroke-width="1.6" />
+          <text x="150" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">I 视觉编程</text>
+          <text x="150" y="81" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground, #475569)">VisProg / Comfy</text>
+
+          <!-- M4: Code Sandbox (split: Sketchpad -> Thyme/DeepEyesV2) -->
+          <circle cx="575" cy="54" r="29" fill="var(--chart-4, #8b5cf6)" fill-opacity="0.24" stroke="var(--chart-4, #8b5cf6)" stroke-width="1.8" />
+          <text x="575" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">IV 代码沙盒</text>
+          <text x="575" y="64" text-anchor="middle" font-size="8.5" fill="var(--foreground, #1e293b)">Thyme / DeepEyesV2</text>
+
+          <!-- M3: Native Agentic VLM -->
+          <circle cx="540" cy="144" r="30" fill="var(--chart-2, #10b981)" fill-opacity="0.25" stroke="var(--chart-2, #10b981)" stroke-width="1.8" />
+          <text x="540" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">III 原生代理 VLM</text>
+          <text x="540" y="154" text-anchor="middle" font-size="8.5" fill="var(--foreground, #1e293b)">DeepEyes / ARFT</text>
+
+          <!-- M2: Active Perception MDP -->
+          <circle cx="425" cy="168" r="25" fill="var(--chart-5, #06b6d4)" fill-opacity="0.22" stroke="var(--chart-5, #06b6d4)" stroke-width="1.6" />
+          <text x="425" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">II 主动交互</text>
+          <text x="425" y="179" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground, #475569)">V* / SegAgent</text>
+
+          <!-- M5: Specialist Tool Orchestration -->
+          <circle cx="240" cy="154" r="27" fill="var(--chart-3, #f59e0b)" fill-opacity="0.22" stroke="var(--chart-3, #f59e0b)" stroke-width="1.6" />
+          <text x="240" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">V 工具编排反思</text>
+          <text x="240" y="164" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground, #475569)">AgenticIR / Hybrid</text>
+
+          <!-- M6: Multi-Agent MAS -->
+          <circle cx="145" cy="152" r="25" fill="var(--chart-6, #ec4899)" fill-opacity="0.22" stroke="var(--chart-6, #ec4899)" stroke-width="1.6" />
+          <text x="145" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--foreground, #0f172a)">VI 多智能体</text>
+          <text x="145" y="163" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground, #475569)">ViF / Refer-Agent</text>
+
+          <!-- Frontier: Visual Planning -->
+          <circle cx="628" cy="112" r="20" fill="var(--warning, #d97706)" fill-opacity="0.2" stroke="var(--warning, #d97706)" stroke-dasharray="3 2" stroke-width="1.4" />
+          <text x="628" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--foreground, #0f172a)">前沿纯图</text>
+          <text x="628" y="121" text-anchor="middle" font-size="8" fill="var(--muted-foreground, #475569)">VPRL</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h2 class="box-title">六大主流形态 7 维度客观对比</h2>
+        <span class="box-note">横向对比决策结构、闭环机制、训练门槛与典型局限</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>形态分类</th>
+              <th>决策大脑</th>
+              <th>动作空间</th>
+              <th>观测回注闭环</th>
+              <th>主流训练范式</th>
+              <th>单卡/复现门槛</th>
+              <th>核心短板与研究痛点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I. 视觉程序合成</strong></td>
+              <td>单次 LLM/MLLM 代码生成</td>
+              <td>预封装视觉 API / 工作流图节点</td>
+              <td>开环为主（至多语法重试）</td>
+              <td>Training-free（Prompt/ICL）</td>
+              <td>极低（可调 API 或 7B）</td>
+              <td>缺乏中间视觉纠错；复杂歧义场景一次写错即崩盘</td>
+            </tr>
+            <tr>
+              <td><strong>II. 主动感知与交互</strong></td>
+              <td>单个 MLLM 策略模型</td>
+              <td>固定原语（Zoom / Crop / Click）</td>
+              <td>强闭环（每步回注局部图/Mask）</td>
+              <td>SFT 轨迹模仿 + RL / PRM</td>
+              <td>中（7B 推理单卡可行）</td>
+              <td>动作原语固定、任务专用强，难泛化到跨类型操作</td>
+            </tr>
+            <tr>
+              <td><strong>III. 原生代理 VLM</strong></td>
+              <td>端到端微调后的单 MLLM</td>
+              <td>内置工具调用（裁剪/编辑/检索）</td>
+              <td>强闭环（交错多模态 CoT）</td>
+              <td>SFT 冷启动 + GRPO / RFT</td>
+              <td>推理单卡（4B–8B）；RL 训练需多卡</td>
+              <td>奖励设计难、易出现“无效多调工具”或工具坍缩</td>
+            </tr>
+            <tr>
+              <td><strong>IV. 开放代码沙盒</strong></td>
+              <td>端到端代理 VLM 或强闭源模型</td>
+              <td>任意 Python 代码（PIL/CV2/数学）</td>
+              <td>极强闭环（新图 + stdout + 报错）</td>
+              <td>Prompt（2024）→ SFT + GRPO（2026）</td>
+              <td>推理单卡 + 轻量沙盒；训练成本高</td>
+              <td>沙盒延迟高、长上下文显存膨胀、偶发代码语法/逻辑错</td>
+            </tr>
+            <tr>
+              <td><strong>V. 专家工具编排反思</strong></td>
+              <td>Controller MLLM + 质量评估器</td>
+              <td>十余个专用 CV 模型库（复原/编辑）</td>
+              <td>显式状态机（反思 + 回溯重排）</td>
+              <td>Training-free / 经验记忆 / 快慢路由</td>
+              <td>中等（多模型显存切换管理复杂）</td>
+              <td>链路延迟高、前序模型失真易产生多步误差累积</td>
+            </tr>
+            <tr>
+              <td><strong>VI. 多智能体分工协同</strong></td>
+              <td>多角色 Agent（规划/感知/反思）</td>
+              <td>角色分工接口 + 外部专家工具</td>
+              <td>多轮辩论与跨角色信息传递</td>
+              <td>多为 Training-free 协议设计</td>
+              <td>低–中（但推理 Token 成本成倍涨）</td>
+              <td>纯文本传递易引发“视觉幻觉滚雪球”，需显式传视觉流</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Filterable Paper Catalog -->
+  <section class="panel" id="panel-papers">
+    <div class="filter-bar">
+      <select id="filterMorph" aria-label="按形态筛选">
+        <option value="all">全部形态（6+1）</option>
+        <option value="M1">I. 视觉程序合成</option>
+        <option value="M2">II. 主动感知与交互</option>
+        <option value="M3">III. 原生代理 VLM</option>
+        <option value="M4">IV. 开放代码沙盒</option>
+        <option value="M5">V. 专家工具编排反思</option>
+        <option value="M6">VI. 多智能体分工协同</option>
+        <option value="F1">前沿：纯图生成规划</option>
+      </select>
+      <select id="filterYear" aria-label="按年份筛选">
+        <option value="all">全部年份</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+      </select>
+      <select id="filterTrain" aria-label="按训练范式筛选">
+        <option value="all">全部训练范式</option>
+        <option value="RL">含 RL / GRPO / PRM</option>
+        <option value="SFT">SFT / 轻量路由</option>
+        <option value="TF">Training-free / 系统协议</option>
+      </select>
+      <input type="text" id="filterQuery" placeholder="搜索论文名、会议、关键词（如 GRPO / SAM / 沙盒）..." />
+      <span class="filter-count" id="filterCount">显示 22 / 22 篇</span>
+    </div>
+    <div class="paper-list" id="paperList"></div>
+  </section>
+</div>
+
+<script>
+const MORPHOLOGIES = [
+  {
+    id: 'M1',
+    code: '形态 I',
+    color: 'var(--chart-1, #3b82f6)',
+    badge: '2023 奠基 → 工作流编译',
+    badgeClass: '',
+    title: '视觉程序合成型',
+    en: 'Visual Programming / Workflow Synthesis',
+    desc: 'LLM/MLLM 一次性将自然语言任务编译为 Python 代码或节点图（如 ComfyUI），顺序调用预封装的 CV 模型完成组合任务。',
+    chips: ['VisProg · CVPR 23', 'ViperGPT · ICCV 23', 'ComfyAgent · CVPR 25'],
+    loopNodes: ['自然语言 + 图像', 'LLM 一次性生成程序', '顺序执行 CV API / 节点图', '输出最终结果'],
+    loopBack: null,
+    mechanism: '典型开环执行（Open-Loop）：推理规划在代码执行前就已定型，运行时一般不把中间特征或图像再喂回大模型重做决策（ComfyAgent 会基于执行报错做有限修图重编译）。',
+    training: '几乎全为 Training-free（依赖强代码能力 LLM + 少量 In-Context 示例与 API 文档）。',
+    strengths: '结构透明、零训练成本、极易审计；在“已有明确模块化工具链”的组合推理与生成工作流搭建中很实用。'
+  },
+  {
+    id: 'M2',
+    code: '形态 II',
+    color: 'var(--chart-5, #06b6d4)',
+    badge: '固定原语 MDP 闭环',
+    badgeClass: '',
+    title: '主动感知与像素交互型',
+    en: 'Active Perception & Interactive Visual Loop',
+    desc: '把高分辨率看图或像素级分割建模为多步 MDP：每轮输出固定动作原语（Zoom/Crop/Click），将返回的新局部图或 Mask 回注上下文。',
+    chips: ['V* · CVPR 24', 'SegAgent · CVPR 25', 'Pixel-Reasoner · NeurIPS 25'],
+    loopNodes: ['全局图 / 当前状态', 'MLLM 决策下一步原语', '执行 Zoom / Click(x,y)', '回注局部高分图 / Mask'],
+    loopBack: '未收敛则继续迭代',
+    mechanism: '强闭环观测回注，但动作空间是封闭且精心设计的（如 V* 的定位裁剪、SegAgent 模仿人类给 SAM 点正负点击、Pixel-Reasoner 的缩放与选帧）。',
+    training: '从 2024 的轨迹 SFT（V*），快速演进到 2025 的过程奖励 PRM/StaR+（SegAgent）与好奇心驱动 RL（Pixel-Reasoner）。',
+    strengths: '精准突破 MLLM 分辨率与像素定位瓶颈，动作空间小且易学，非常适合细粒度检测、计数与交互分割。'
+  },
+  {
+    id: 'M3',
+    code: '形态 III',
+    color: 'var(--chart-2, #10b981)',
+    badge: '2025–2026 顶会绝对主流',
+    badgeClass: 'badge-hot',
+    title: '端到端原生代理 VLM（以图思考）',
+    en: 'Native Agentic VLM · Thinking with Images',
+    desc: '摒弃沉重外挂编排，直接通过 RL（GRPO/RFT）让单个 MLLM 自主学会“何时思考、何时调视觉工具、读完返回图再决策”的完整交错链。',
+    chips: ['DeepEyes · ICLR 26', 'Visual-ARFT · ICCV 25', 'OpenThinkIMG · 25', 'IEA · CVPR 26'],
+    loopNodes: ['输入图 + 任务', 'MLLM 交错思考与调工具', '外部工具返回裁剪/编辑图', '视觉 Token 注入续推'],
+    loopBack: '模型自主决定继续或终止',
+    mechanism: '复刻 OpenAI o3 “Thinking with Images” 范式：外部环境极度轻量化，所有规划、何时放大、何时终止的策略都内化进单一 4B–8B VLM 权重中。',
+    training: '两阶段（冷启动 SFT + 结果导向 GRPO）或纯 RL 激励涌现（如 DeepEyes 零冷启动纯 GRPO 学会主动裁剪）。',
+    strengths: '学术界审稿人当前最认可的形态：端到端可优化、推理只需单个开源模型，摆脱了脆弱的手工 Prompt 规则。'
+  },
+  {
+    id: 'M4',
+    code: '形态 IV',
+    color: 'var(--chart-4, #8b5cf6)',
+    badge: '高自由度 · 2026 强趋势',
+    badgeClass: 'badge-hot',
+    title: '开放代码沙盒与视觉草稿本型',
+    en: 'Code-Sandbox & Visual Sketchpad Agent',
+    desc: '把固定工具按钮升级为开放式 Python 沙盒：MLLM 自主编写代码完成裁剪、旋转、滤波、画辅助线与数值计算，读取沙盒返回的新图与报错持续迭代。',
+    chips: ['Visual Sketchpad · NeurIPS 24', 'Thyme · ICLR 26', 'DeepEyesV2 · ICLR 26'],
+    loopNodes: ['输入图 + 推理状态', 'MLLM 编写任意 Python 代码', 'Jupyter/沙盒执行（CV2/PIL）', '回传生成图 / stdout / 报错'],
+    loopBack: '按结果纠错或深挖',
+    mechanism: '从 2024 的闭源 GPT-4o 免训练草稿本（Visual Sketchpad），在 2026 全面演进为开源 7B SFT+RL 原生代码代理（Thyme / DeepEyesV2），兼具通用推理与动态造工具能力。',
+    training: '2025–2026 代表作均采用“轨迹 SFT 冷启动 + 多轮代码执行 GRPO（如 GRPO-ATS）”两阶段训练。',
+    strengths: '动作空间上限最高，无需预先写死所有视觉算子，支持“发现图像歪了就写代码旋转、太暗就拉对比度”的临场应变。'
+  },
+  {
+    id: 'M5',
+    code: '形态 V',
+    color: 'var(--chart-3, #f59e0b)',
+    badge: '底层视觉 / 修复编辑主力',
+    badgeClass: '',
+    title: '专家工具编排与反思规划型',
+    en: 'Specialist Tool-Orchestration & Reflection',
+    desc: '针对复原、修图、复杂生成等 MLLM 无法直接精准改像素的任务，由 MLLM 充当调度中枢，按“感知-规划-执行-反思-回溯”编排十余个专用 CV 模型。',
+    chips: ['RestoreAgent · NeurIPS 24', 'GenArtist · NeurIPS 24', 'AgenticIR · ICLR 25', 'HybridAgents · CVPR 26'],
+    loopNodes: ['退化/编辑输入图', '诊断退化 & 规划工具序', '调用专业 CV 模型库', 'IQA/VLM 反思评估结果'],
+    loopBack: '不达标则回溯重排路线',
+    mechanism: '显式状态机 + 树搜索/回滚机制。2025 侧重自探索积累工具经验文档（AgenticIR），2026 重点攻克延迟与误差累积，演化出“快慢双系统”（HybridAgents）与并行候选量化评估（EditAgent）。',
+    training: '多为 Training-free + 外部经验记忆库，或对控制器做轻量微调/快慢路由（避免端到端重训庞大专用模型）。',
+    strengths: '能直接站在数十年专业 CV 模型（去噪、超分、Inpainting、Diffusion）的肩膀上，输出像素级工业质量结果。'
+  },
+  {
+    id: 'M6',
+    code: '形态 VI',
+    color: 'var(--chart-6, #ec4899)',
+    badge: '复杂任务角色分治',
+    badgeClass: '',
+    title: '多智能体分工协同型',
+    en: 'Role-Specialized Multi-Agent System (MAS)',
+    desc: '将感知、规划、执行、反思拆给多个职责正交的 Agent 协同完成，通过显式通信协议或视觉流中继降低单模型长链推理的幻觉与遗忘。',
+    chips: ['ViF · ICLR 26', 'Refer-Agent · CVPR 26', 'IntentEdit · CVPR 26'],
+    loopNodes: ['Planner 任务拆解', 'Perceiver/Executor 执行', 'Critic/Reflector 交叉核验', 'Visual Flow 回传修正'],
+    loopBack: '分歧时触发多轮反思协商',
+    mechanism: '显式多角色分工（如认知规划者 + 生成执行者、指代推理者 + 反思校验者）。ICLR 2026 的 ViF 指出多 Agent 仅靠文字接力会导致“视觉幻觉滚雪球”，推动通信介质向“视觉流（Visual Flow）”演进。',
+    training: '主流为即插即用（Training-free）的协同协议与注意力重分配机制，可直接挂载任意开源/闭源 MLLM。',
+    strengths: '模块边界清晰、可解释性极强、工程扩展容易；但需严控多轮 Token 开销与跨角色视觉信息衰减。'
+  }
+];
+
+const PAPERS = [
+  {
+    name: 'VisProg',
+    fullTitle: 'Visual Programming: Compositional Visual Reasoning Without Training',
+    venue: 'CVPR 2023', year: 2023, morph: 'M1', trainCat: 'TF', trainLabel: 'Training-free',
+    summary: '视觉程序合成奠基作：利用 LLM 将自然语言直接翻译为模块化视觉程序，调用检测、分割、编辑等原语。',
+    detail: '【闭环特征】一次性生成 DSL 程序并按序解释执行，输出可视化中间步骤（Visual Rationale），无多轮反思回注。',
+    arxiv: null, github: 'https://github.com/allenai/visprog'
+  },
+  {
+    name: 'ViperGPT',
+    fullTitle: 'ViperGPT: Visual Inference via Python Execution for Reasoning',
+    venue: 'ICCV 2023', year: 2023, morph: 'M1', trainCat: 'TF', trainLabel: 'Training-free',
+    summary: '用标准 Python 取代自定义 DSL，让代码大模型直接编写调用预训练 CV 模型的推理脚本。',
+    detail: '【闭环特征】单轮代码合成 + Python 解释器执行，依赖给定 ImagePatch API 文档，开创了“用代码组织视觉模型”的先河。',
+    arxiv: null, github: 'https://github.com/cvlab-columbia/viper'
+  },
+  {
+    name: 'ComfyAgent (ComfyBench)',
+    fullTitle: 'ComfyBench: Benchmarking LLM-based Agents in ComfyUI for Autonomously Designing Collaborative AI Systems',
+    venue: 'CVPR 2025', year: 2025, morph: 'M1', trainCat: 'TF', trainLabel: 'Training-free',
+    summary: '将视觉程序合成延伸至生成式 AI 工作流：用代码化表示 ComfyUI 节点图，让 Agent 自动搭建复杂图像/视频生成管线。',
+    detail: '【闭环特征】结合已有工作流检索、节点图代码生成与报错调试执行，将多模型协作显式编译为可复用的 DAG 图。',
+    arxiv: null, github: null
+  },
+  {
+    name: 'V* (SEAL)',
+    fullTitle: 'V*: Guided Visual Search as a Core Mechanism in Multimodal LLMs',
+    venue: 'CVPR 2024', year: 2024, morph: 'M2', trainCat: 'SFT', trainLabel: 'SFT',
+    summary: '主动视觉搜索里程碑：模拟人类眼动聚焦，引导 MLLM 在超高分辨率图像中逐步检索并放大微小目标区域。',
+    detail: '【闭环特征】VLM 判断是否缺失关键细节 → 视觉搜索模型定位候选区域 → 裁剪高清局部图回注工作记忆 → 输出最终回答。',
+    arxiv: null, github: 'https://github.com/penghao-wu/vstar'
+  },
+  {
+    name: 'SegAgent',
+    fullTitle: 'SegAgent: Exploring Pixel Understanding Capabilities in MLLMs by Imitating Human Annotator Trajectories',
+    venue: 'CVPR 2025', year: 2025, morph: 'M2', trainCat: 'RL', trainLabel: 'SFT + PRM / StaR+',
+    summary: '把像素级分割重构为多步交互式 MDP：MLLM 像人类标注员一样迭代向 SAM 发送正负点击坐标，逐步精修掩码。',
+    detail: '【闭环特征】不破坏 MLLM 原有词表、不接专用像素解码头，通过纯文本坐标点击 + 渲染后 Mask 视觉回注 + PRM 策略优化实现精细分割。',
+    arxiv: 'https://arxiv.org/abs/2503.08625', github: 'https://github.com/aim-uofa/SegAgent'
+  },
+  {
+    name: 'Pixel-Reasoner',
+    fullTitle: 'Pixel Reasoner: Incentivizing Pixel-Space Reasoning with Curiosity-Driven Reinforcement Learning',
+    venue: 'NeurIPS 2025', year: 2025, morph: 'M2', trainCat: 'RL', trainLabel: 'SFT + Curiosity RL',
+    summary: '提出好奇心驱动奖励与拉格朗日松弛机制，用强化学习激励 VLM 在像素空间主动使用缩放、选帧等视觉操作。',
+    detail: '【闭环特征】解决 RL 初期模型懒得调用视觉操作的问题：通过好奇心奖励鼓励探索像素操作，再收敛到高效精准的局部查证闭环。',
+    arxiv: 'https://arxiv.org/abs/2505.15966', github: null
+  },
+  {
+    name: 'DeepEyes',
+    fullTitle: 'DeepEyes: Incentivizing "Thinking with Images" via Reinforcement Learning',
+    venue: 'ICLR 2026', year: 2026, morph: 'M3', trainCat: 'RL', trainLabel: 'Pure RL (GRPO)',
+    summary: '原生“以图思考”代表作：无需冷启动 SFT，纯靠端到端 RL 激励 VLM 自发涌现裁剪放大、定位验证等视觉思维链行为。',
+    detail: '【闭环特征】单模型交错输出推理文本与坐标裁剪工具调用，环境返回高清局部图作为下一轮视觉输入，展示清晰的多步工具涌现曲线。',
+    arxiv: 'https://arxiv.org/abs/2505.14362', github: null
+  },
+  {
+    name: 'Visual-ARFT / Visual-RFT',
+    fullTitle: 'Visual Agentic Reinforcement Fine-Tuning',
+    venue: 'ICCV 2025 (RFT)', year: 2025, morph: 'M3', trainCat: 'RL', trainLabel: 'RL (GRPO / RFT)',
+    summary: '将可验证奖励强化微调（RFT）推广到多模态代理，赋予开源 VLM 自主调用图像操作代码与实时检索的闭环能力。',
+    detail: '【闭环特征】仅需少量标注即可用结果可验证奖励激活 VLM 的多步视觉工具调用与细粒度定位，是 2025 RFT 浪潮的核心基线之一。',
+    arxiv: 'https://arxiv.org/abs/2505.14246', github: null
+  },
+  {
+    name: 'OpenThinkIMG',
+    fullTitle: 'OpenThinkIMG: Learning to Think with Images via Visual Tool Reinforcement Learning',
+    venue: 'arXiv 2025', year: 2025, morph: 'M3', trainCat: 'RL', trainLabel: 'SFT + V-ToolRL',
+    summary: '开源多模态工具强化学习基础设施，提供标准化视觉工具注册管理与端到端代理训练框架 V-ToolRL。',
+    detail: '【闭环特征】统一封装裁剪、OCR、检测、绘图等异构视觉工具调用接口，端到端优化 LVLM 的多轮工具决策策略（高影响开源基座）。',
+    arxiv: 'https://arxiv.org/abs/2505.08617', github: null
+  },
+  {
+    name: 'IEA',
+    fullTitle: 'Image Editing Agent (Conversational Parameterized Editing)',
+    venue: 'CVPR 2026 Findings', year: 2026, morph: 'M3', trainCat: 'RL', trainLabel: 'SFT + GRPO',
+    summary: '面向对话式专业修图的端到端代理模型，经 SFT + GRPO 训练后可精准操控 16 个显式参数化修图工具。',
+    detail: '【闭环特征】区别于黑盒扩散重绘，输出完全透明、可调试的参数化工具调用轨迹，兼顾用户意图理解与图像保真度。',
+    arxiv: null, github: null
+  },
+  {
+    name: 'Visual Sketchpad',
+    fullTitle: 'Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal Language Models',
+    venue: 'NeurIPS 2024', year: 2024, morph: 'M4', trainCat: 'TF', trainLabel: 'Training-free',
+    summary: '视觉草稿本范式开创者：让 MLLM 在推理过程中像人一样写 Python 在图上画辅助线、标框、调分割/深度专家并观察新图。',
+    detail: '【闭环特征】Thought → Action(Python 画图/调用 GroundingDINO/SAM/DepthAnything) → Observation(渲染后的草稿图回注) 的多轮闭环。',
+    arxiv: null, github: 'https://github.com/Yushi-Hu/VisualSketchpad'
+  },
+  {
+    name: 'Thyme',
+    fullTitle: 'Thyme: Think Beyond Images',
+    venue: 'ICLR 2026', year: 2026, morph: 'M4', trainCat: 'RL', trainLabel: 'SFT + GRPO-ATS',
+    summary: '超越固定裁剪：端到端训练 MLLM 自主编写并执行代码完成裁剪、旋转、对比度增强及数学计算，实现高自由度视觉推理。',
+    detail: '【闭环特征】两阶段 SFT + 改进算法 GRPO-ATS（适配代码执行异步轨迹采样），在沙盒中动态合成图像预处理脚本并读取结果。',
+    arxiv: 'https://arxiv.org/abs/2508.11630', github: 'https://github.com/yfzhang114/Thyme'
+  },
+  {
+    name: 'DeepEyesV2',
+    fullTitle: 'DeepEyesV2: Toward Agentic Multimodal Model',
+    venue: 'ICLR 2026', year: 2026, morph: 'M4', trainCat: 'RL', trainLabel: 'SFT + RL (GRPO)',
+    summary: '7B 开源通用多模态代理标杆：在单一模型内融合开放 Jupyter Python 代码沙盒与外部检索，两阶段 SFT+RL 训练而成。',
+    detail: '【闭环特征】完整实现“思考 → 写 Python 做任意图像处理/数值分析或发搜索 → 读取沙盒返回图像与 stdout → 修正重规划”的通用代理闭环。',
+    arxiv: 'https://arxiv.org/abs/2511.05271', github: 'https://github.com/Visual-Agent/DeepEyesV2'
+  },
+  {
+    name: 'RestoreAgent',
+    fullTitle: 'RestoreAgent: Autonomous Image Restoration Agent via Multimodal Large Language Models',
+    venue: 'NeurIPS 2024', year: 2024, morph: 'M5', trainCat: 'SFT', trainLabel: 'SFT 路由与规划',
+    summary: '面向真实手机复合退化图像（噪声+模糊+低光），由 MLLM 自主诊断退化并动态规划专用修复模型的最优执行顺序。',
+    detail: '【闭环特征】打破传统 All-in-One 修复网络过度平滑的局限，动态选择“先去哪类退化、用哪个专家模型、是否继续执行”。',
+    arxiv: 'https://arxiv.org/abs/2407.18035', github: null
+  },
+  {
+    name: 'GenArtist',
+    fullTitle: 'GenArtist: Multimodal LLM as an Agent for Unified Image Generation and Editing',
+    venue: 'NeurIPS 2024 Spotlight', year: 2024, morph: 'M5', trainCat: 'TF', trainLabel: 'Training-free',
+    summary: '用 MLLM 统一调度图像生成与局部编辑工具库：通过树状任务分解、空间坐标生成与逐步视觉校验防止结构崩坏。',
+    detail: '【闭环特征】将复杂指令分解为树状子任务，每执行完一个生成/编辑工具后自动触发位置与语义校验，失败即局部修复。',
+    arxiv: 'https://arxiv.org/abs/2402.05195', github: 'https://github.com/zhenyuw16/GenArtist'
+  },
+  {
+    name: 'AgenticIR',
+    fullTitle: 'An Intelligent Agentic System for Complex Image Restoration Problems',
+    venue: 'ICLR 2025', year: 2025, morph: 'M5', trainCat: 'TF', trainLabel: 'Self-Exploration + 记忆',
+    summary: '底层视觉经典代理架构：提出“感知-调度-执行-反思-重调度”五阶段闭环，并通过自我探索自动总结工具经验手册。',
+    detail: '【闭环特征】针对 LLM 缺乏底层视觉直觉的痛点，先离线在退化样本上试错总结不同工具序列的效果文档，推理期带回滚机制动态调优。',
+    arxiv: 'https://arxiv.org/abs/2410.17809', github: 'https://github.com/Kaiwen-Zhu/AgenticIR'
+  },
+  {
+    name: 'HybridAgents',
+    fullTitle: 'Hybrid Agents for Image Restoration',
+    venue: 'CVPR 2026', year: 2026, morph: 'M5', trainCat: 'SFT', trainLabel: '快慢双代理微调',
+    summary: '直击重型 MLLM 修复代理慢且易累积误差的痛点，提出快代理（轻量 LLM）+ 慢代理（微调 MLLM）+ 反馈校核的混合架构。',
+    detail: '【闭环特征】指令明确时走轻量快路径降延迟，退化模糊或复杂时切换微调 MLLM 慢路径，并通过反馈代理截断逐步修复的误差扩散。',
+    arxiv: null, github: null
+  },
+  {
+    name: 'MIRA',
+    fullTitle: 'Multimodal Iterative Reasoning Agent for Instruction-Guided Image Editing',
+    venue: 'CVPR 2026', year: 2026, morph: 'M5', trainCat: 'TF', trainLabel: 'Training-free (即插即用)',
+    summary: '即插即用的多模态迭代推理编辑代理，通过感知-推理-执行循环抑制复杂组合编辑中的语义漂移。',
+    detail: '【闭环特征】不重训底层扩散编辑器，在每次编辑后引入多模态推理校验局部一致性与指令满足度，驱动下一轮定向精修。',
+    arxiv: null, github: null
+  },
+  {
+    name: 'ViF (Visual Multi-Agent System)',
+    fullTitle: 'Visual Multi-Agent System: Mitigating Hallucination Snowballing via Visual Flow',
+    venue: 'ICLR 2026', year: 2026, morph: 'M6', trainCat: 'TF', trainLabel: 'Training-free 协议',
+    summary: '揭示视觉多智能体传递纯文本摘要引发的“视觉幻觉滚雪球”现象，提出基于视觉流中继与注意力重分配的即插即用框架 ViF。',
+    detail: '【闭环特征】通过注意力剖析发现多轮 Agent 交互中视觉关注度骤降，改用视觉中继 Token 在 Agent 间传递原始视觉依据，显著压低级联幻觉。',
+    arxiv: 'https://arxiv.org/abs/2509.21789', github: 'https://github.com/xlyu0106/ViF'
+  },
+  {
+    name: 'Refer-Agent',
+    fullTitle: 'Refer-Agent: A Collaborative Multi-Agent System with Reasoning and Reflection for Referring Video Object Segmentation',
+    venue: 'CVPR 2026', year: 2026, morph: 'M6', trainCat: 'TF', trainLabel: 'Training-free MAS',
+    summary: '面向指代目标分割的多智能体协作框架，将复杂语言推理、视觉定位与反思校验拆分给协同角色完成像素级精准分割。',
+    detail: '【闭环特征】显式分离推理 Agent 与反思 Agent，在歧义遮挡或长时序场景中对候选分割掩码做多轮核查与纠偏。',
+    arxiv: 'https://arxiv.org/abs/2602.03595', github: 'https://github.com/iSEE-Laboratory/Refer-Agent'
+  },
+  {
+    name: 'IntentEdit',
+    fullTitle: 'IntentEdit: Multi-Agent Reasoning for Abstract and Multi-Intent Image Editing',
+    venue: 'CVPR 2026 Findings', year: 2026, morph: 'M6', trainCat: 'TF', trainLabel: 'Training-free MAS',
+    summary: '采用“认知规划者 + 生成执行者”双智能体架构，免重训底座模型即可拆解抽象或多意图复合图像编辑需求。',
+    detail: '【闭环特征】认知规划 Agent 将隐含意图拆解为可执行局部子目标并校验，生成执行 Agent 专注像素级局部重绘。',
+    arxiv: null, github: null
+  },
+  {
+    name: 'Visual Planning',
+    fullTitle: "Visual Planning: Let's Think Only with Images",
+    venue: 'ICLR 2026 Oral', year: 2026, morph: 'F1', trainCat: 'RL', trainLabel: 'RL (VPRL / GRPO)',
+    summary: '前沿纯图思维范式：主张空间几何规划不应受限于语言媒介，训练模型完全通过“生成中间图像序列”完成多步规划。',
+    detail: '【闭环特征】无文字 CoT、无外部工具，借助 VPRL（基于 GRPO）直接优化视觉轨迹生成策略，在空间规划任务上大幅超越纯文本推理。',
+    arxiv: 'https://arxiv.org/abs/2505.11409', github: 'https://github.com/yix8/VisualPlanning'
+  }
+];
+
+let selectedMorphId = 'M3';
+
+function renderMorphGrid() {
+  const grid = document.getElementById('morphGrid');
+  grid.innerHTML = MORPHOLOGIES.map(m => `
+    <div class="morph-card ${m.id === selectedMorphId ? 'selected' : ''}" data-id="${m.id}" role="button" tabindex="0">
+      <div class="morph-top">
+        <span class="morph-num"><span class="dot" style="background:${m.color}"></span>${m.code}</span>
+        <span class="badge ${m.badgeClass}">${m.badge}</span>
+      </div>
+      <h3 class="morph-title">${m.title}</h3>
+      <div class="morph-en">${m.en}</div>
+      <p class="morph-desc">${m.desc}</p>
+      <div class="chip-row">${m.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.morph-card').forEach(card => {
+    const activate = () => {
+      selectedMorphId = card.dataset.id;
+      renderMorphGrid();
+      renderInspector();
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+}
+
+function buildLoopSvg(m) {
+  const w = 660;
+  const h = m.loopBack ? 94 : 62;
+  const n = m.loopNodes.length;
+  const boxW = 142;
+  const gap = (w - 20 - n * boxW) / (n - 1);
+  let nodesSvg = '';
+  for (let i = 0; i < n; i++) {
+    const x = 10 + i * (boxW + gap);
+    const y = 12;
+    const isBrain = i === 1;
+    nodesSvg += `
+      <rect x="${x}" y="${y}" width="${boxW}" height="38" rx="7"
+        fill="${isBrain ? 'var(--accent-surface, rgba(59,130,246,0.16))' : 'var(--card, #ffffff)'}"
+        stroke="${isBrain ? m.color : 'var(--border, #94a3b8)'}" stroke-width="${isBrain ? '1.6' : '1.1'}" />
+      <text x="${x + boxW / 2}" y="${y + 23}" text-anchor="middle" font-size="10.5"
+        font-weight="${isBrain ? '700' : '600'}" fill="var(--foreground, #0f172a)">${m.loopNodes[i]}</text>
+    `;
+    if (i < n - 1) {
+      const ax1 = x + boxW + 2;
+      const ax2 = x + boxW + gap - 4;
+      nodesSvg += `
+        <line x1="${ax1}" y1="31" x2="${ax2}" y2="31" stroke="var(--muted-foreground, #64748b)" stroke-width="1.4" />
+        <polygon points="${ax2},27 ${ax2 + 5},31 ${ax2},35" fill="var(--muted-foreground, #64748b)" />
+      `;
+    }
+  }
+  let loopSvg = '';
+  if (m.loopBack) {
+    const startX = 10 + (n - 1) * (boxW + gap) + boxW / 2;
+    const endX = 10 + 1 * (boxW + gap) + boxW / 2;
+    loopSvg = `
+      <path d="M ${startX} 50 L ${startX} 74 L ${endX} 74 L ${endX} 54"
+        fill="none" stroke="${m.color}" stroke-width="1.6" stroke-dasharray="4 3" />
+      <polygon points="${endX - 4},57 ${endX},50 ${endX + 4},57" fill="${m.color}" />
+      <rect x="${(startX + endX) / 2 - 74}" y="64" width="148" height="20" rx="10"
+        fill="var(--card, #ffffff)" stroke="${m.color}" stroke-width="1" />
+      <text x="${(startX + endX) / 2}" y="77.5" text-anchor="middle" font-size="10" font-weight="600"
+        fill="var(--foreground, #0f172a)">${m.loopBack}</text>
+    `;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="xMidYMid meet">${nodesSvg}${loopSvg}</svg>`;
+}
+
+function renderInspector() {
+  const m = MORPHOLOGIES.find(x => x.id === selectedMorphId);
+  const el = document.getElementById('loopInspector');
+  el.innerHTML = `
+    <div class="inspector-head">
+      <div>
+        <h3 class="inspector-title">闭环架构解剖 · ${m.code}：${m.title}</h3>
+        <p class="inspector-sub">点击上方任意形态卡片可切换查看其运行时闭环、训练范式与核心优劣</p>
+      </div>
+      <span class="badge ${m.badgeClass}">${m.en}</span>
+    </div>
+    <div class="flow-wrap">${buildLoopSvg(m)}</div>
+    <div class="inspector-meta">
+      <div class="meta-block">
+        <div class="meta-k">闭环机制</div>
+        <div class="meta-v">${m.mechanism}</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-k">主流训练范式</div>
+        <div class="meta-v">${m.training}</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-k">适用场景与优势</div>
+        <div class="meta-v">${m.strengths}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPapers() {
+  const morph = document.getElementById('filterMorph').value;
+  const year = document.getElementById('filterYear').value;
+  const train = document.getElementById('filterTrain').value;
+  const q = document.getElementById('filterQuery').value.trim().toLowerCase();
+
+  const morphName = {
+    M1: 'I. 视觉程序合成',
+    M2: 'II. 主动感知交互',
+    M3: 'III. 原生代理 VLM',
+    M4: 'IV. 开放代码沙盒',
+    M5: 'V. 工具编排反思',
+    M6: 'VI. 多智能体协同',
+    F1: '前沿 · 纯图规划'
+  };
+
+  const filtered = PAPERS.filter(p => {
+    if (morph !== 'all' && p.morph !== morph) return false;
+    if (year !== 'all' && String(p.year) !== year) return false;
+    if (train !== 'all' && p.trainCat !== train) return false;
+    if (q) {
+      const hay = `${p.name} ${p.fullTitle} ${p.venue} ${p.summary} ${p.detail} ${p.trainLabel} ${morphName[p.morph]}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('filterCount').textContent = `显示 ${filtered.length} / ${PAPERS.length} 篇`;
+  const list = document.getElementById('paperList');
+  if (!filtered.length) {
+    list.innerHTML = `<div class="box" style="text-align:center;color:var(--muted-foreground,#64748b);font-size:12.5px;">没有匹配当前筛选条件的论文，请放宽过滤条件。</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((p, idx) => {
+    const links = [];
+    if (p.arxiv) links.push(`<a href="${p.arxiv}" target="_blank" rel="noopener">arXiv ↗</a>`);
+    if (p.github) links.push(`<a href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>`);
+    if (!links.length) links.push(`<span style="color:var(--muted-foreground,#64748b)">CVF Open Access / Proceedings</span>`);
+
+    return `
+      <div class="paper-item" data-idx="${idx}">
+        <div class="paper-head">
+          <div class="paper-left">
+            <span class="paper-name">${p.name}</span>
+            <span class="venue-pill">${p.venue}</span>
+            <span class="train-pill">${morphName[p.morph]}</span>
+            <span class="train-pill">${p.trainLabel}</span>
+          </div>
+          <span class="toggle-hint">展开机制 ▾</span>
+        </div>
+        <p class="paper-summary">${p.summary}</p>
+        <div class="paper-detail">
+          <div style="font-size:11.5px;color:var(--muted-foreground,#64748b);font-family:var(--font-mono,monospace);">${p.fullTitle}</div>
+          <div>${p.detail}</div>
+          <div class="paper-links">${links.join('')}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.paper-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const item = head.parentElement;
+      const open = item.classList.toggle('open');
+      head.querySelector('.toggle-hint').textContent = open ? '收起 ▴' : '展开机制 ▾';
+    });
+  });
+}
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const active = b.dataset.tab === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === `panel-${target}`);
+    });
+  });
+});
+
+['filterMorph', 'filterYear', 'filterTrain'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderPapers);
+});
+document.getElementById('filterQuery').addEventListener('input', renderPapers);
+
+// Init
+renderMorphGrid();
+renderInspector();
+renderPapers();
+</script>
+</body>
+</html>

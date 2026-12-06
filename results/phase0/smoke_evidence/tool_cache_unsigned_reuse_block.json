@@ -1,0 +1,47 @@
+{
+  "contract": "ordinary Stage 1 must block and must not write a new cache key when old tool maps exist without tool_map_cache_keys.json; explicit --force-regenerate-tool-maps clears old maps/indices",
+  "old_tool_map_count": 87,
+  "old_tool_maps_sample": [
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/FFT/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_FFT.png",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/NPP/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_NPP.png"
+  ],
+  "cache_key_written": false,
+  "service_port_bound_after_run": false,
+  "run": {
+    "cmd": [
+      "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+      "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+      "--repo",
+      "/root/autodl-tmp/ForgeryVCR",
+      "--suite-root",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x",
+      "--manifest",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/eval_dataset.json",
+      "--datasets",
+      "smoke_phase0_tp",
+      "smoke_phase0_au",
+      "--output-dir",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/output",
+      "--bootstrap-n",
+      "0"
+    ],
+    "returncode": 2,
+    "seconds": 0.3248419286683202,
+    "stderr_excerpt": [
+      "[ERROR] [BLOCKED] existing tool maps without tool_map_cache_keys.json signature (87/87 expected files, 87 files under tool root); refusing silent reuse. Re-run with --force-regenerate-tool-maps to delete old maps/indices and regenerate from scratch."
+    ],
+    "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/unsigned_reuse.log"
+  },
+  "force_cleanup": {
+    "removed": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps_ELA.json",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_map_cache_keys.json"
+    ],
+    "tool_root": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps"
+  },
+  "force_cleared": true,
+  "passed": true,
+  "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/tool_cache_unsigned_reuse_block.json"
+}

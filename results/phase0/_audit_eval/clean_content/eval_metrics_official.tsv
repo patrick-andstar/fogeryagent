@@ -1,0 +1,3 @@
+Dataset	Class_F1	ACC	Pixel_F1	Pixel_IoU	BBox_IoU
+casia1	0.9653	0.9366	0.8472	0.8040	0.8350
+Total	0.9653	0.9366	0.8472	0.8040	0.8350

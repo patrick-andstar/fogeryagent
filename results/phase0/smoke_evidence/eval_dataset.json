@@ -1,0 +1,447 @@
+[
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_arc_0034__au-02-jpg-320x240-c1d153b220.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_art_0001__au-03-tif-1024x768-58f13a6961.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_cha_0034__au-05-jpg-512x512-a83471dc26.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0001__au-06-png-384x256-1793129a09.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_pla_0034__au-08-png-256x256-d9a9c9e05b.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__casia-au-Au_sec_0001__au-09-tif-960x540-320833a1dd.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png"
+    ],
+    "dataset": "smoke_phase0_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          487,
+          510,
+          750,
+          764
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-ani-55__tp-00-png-832x832-cc183b6d60.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          529,
+          169,
+          813,
+          647
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-ani-55__tp-00-png-832x832-cc183b6d60_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          329,
+          448,
+          537,
+          673
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-pla-75__tp-02-png-832x832-f2c25af886.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          0,
+          455,
+          387,
+          715
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-pla-75__tp-02-png-832x832-f2c25af886_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-sec-73__tp-03-png-832x832-3ef8e1755c.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          89,
+          409,
+          173,
+          559
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-73__tp-03-png-832x832-3ef8e1755c_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          227,
+          510,
+          340,
+          800
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-nat-18__tp-05-png-832x832-c62d65d43a.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          503,
+          494,
+          778,
+          832
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-nat-18__tp-05-png-832x832-c62d65d43a_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-arc-73__tp-06-jpg-1920x1080-467efd2403.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          262,
+          546,
+          297,
+          621
+        ],
+        [
+          594,
+          546,
+          628,
+          621
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-arc-73__tp-06-jpg-1920x1080-467efd2403_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          67,
+          175,
+          442,
+          832
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-sec-99__tp-08-jpg-1920x1080-5cb2dfff49.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          134,
+          110,
+          368,
+          540
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-99__tp-08-jpg-1920x1080-5cb2dfff49_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-arc-14__tp-09-jpg-1920x1080-dd7f6f3eed.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          0,
+          3,
+          178,
+          442
+        ],
+        [
+          305,
+          344,
+          401,
+          429
+        ],
+        [
+          45,
+          458,
+          139,
+          543
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-arc-14__tp-09-jpg-1920x1080-dd7f6f3eed_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          372,
+          558,
+          567,
+          752
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-txt-33__tp-11-jpg-320x240-6b05d89598.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          387,
+          582,
+          582,
+          777
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-33__tp-11-jpg-320x240-6b05d89598_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-art-56__tp-12-jpg-320x240-734e084b9d.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          330,
+          686,
+          502,
+          783
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-art-56__tp-12-jpg-320x240-734e084b9d_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          416,
+          624,
+          611,
+          818
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-txt-69__tp-14-tif-1024x768-844dc1ef41.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          379,
+          250,
+          596,
+          572
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-69__tp-14-tif-1024x768-844dc1ef41_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-pla-70__tp-15-tif-1024x768-d60abe12f1.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          211,
+          223,
+          608,
+          488
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-pla-70__tp-15-tif-1024x768-d60abe12f1_gt.png"
+  },
+  {
+    "images": [
+      "smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699_gt.png"
+  }
+]

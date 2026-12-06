@@ -1,0 +1,6 @@
+[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_output/pipeline_benchmark.json
+       tool_maps: status=ok seconds=14.730670843273401 peak_vram=4098
+       agent: status=ok seconds=92.19752987567335 peak_vram=20980
+       latency_probe: status=skipped seconds=None peak_vram=None
+       sam2: status=skipped seconds=None peak_vram=None
+       extended_eval: status=ok seconds=1.8046392872929573 peak_vram=None

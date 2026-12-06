@@ -1,0 +1,24 @@
+{
+  "contract": "first role=user trajectory content must equal the manifest-locked prompt byte-for-byte",
+  "expected_samples": 10,
+  "checked_samples": 10,
+  "mismatch_count": 0,
+  "missing_count": 0,
+  "extra_result_count": 0,
+  "per_dataset": {
+    "smoke_phase0_au": {
+      "expected": 4,
+      "checked": 4,
+      "mismatches": 0
+    },
+    "smoke_phase0_tp": {
+      "expected": 6,
+      "checked": 6,
+      "mismatches": 0
+    }
+  },
+  "mismatches": [],
+  "missing": [],
+  "extra_results": [],
+  "passed": true
+}

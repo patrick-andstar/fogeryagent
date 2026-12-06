@@ -1,0 +1,22 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "tiny"
+      },
+      {
+        "role": "assistant",
+        "content": "<answer>fake, <|box_start|>(497,497),(501,501)<|box_end|></answer>"
+      }
+    ]
+  }
+]

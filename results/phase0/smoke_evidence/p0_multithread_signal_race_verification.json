@@ -1,0 +1,45 @@
+{
+  "multithreaded_external_signal_race_tests": [
+    {
+      "signal": "SIGTERM",
+      "mode": "generator",
+      "bg_thread_active": true,
+      "external_signal": true,
+      "parent_returncode": 143,
+      "pgid": 213211,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGTERM",
+      "mode": "service",
+      "bg_thread_active": true,
+      "external_signal": true,
+      "parent_returncode": 143,
+      "pgid": 213219,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGINT",
+      "mode": "generator",
+      "bg_thread_active": true,
+      "external_signal": true,
+      "parent_returncode": 130,
+      "pgid": 213232,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGINT",
+      "mode": "service",
+      "bg_thread_active": true,
+      "external_signal": true,
+      "parent_returncode": 130,
+      "pgid": 213240,
+      "alive_after_exit": false,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,468 @@
+{
+  "generated_at_utc": "2026-12-06T10:55:10.084851+00:00",
+  "hostname": "autodl-container-017a4a9f23-17b19519",
+  "repo": "/root/autodl-tmp/ForgeryVCR",
+  "repo_git": {
+    "cmd": "git rev-parse HEAD",
+    "returncode": 128,
+    "stdout": "",
+    "stderr": "fatal: not a git repository (or any parent up to mount point /root)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  },
+  "package_versions": {
+    "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+    "python_executable": "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+    "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0",
+    "torch_cudnn": 91900,
+    "cuda_available": true,
+    "gpu_count": 1,
+    "gpu_names": [
+      "NVIDIA GeForce RTX 4090 D"
+    ],
+    "vllm": "0.23.0",
+    "transformers": "4.57.6",
+    "sam2": "unknown",
+    "swift": "3.11.2",
+    "cv2": "4.13.0",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "PIL": "11.3.0",
+    "pandas": "2.3.3",
+    "huggingface_hub": "0.36.0",
+    "sklearn": "1.9.1",
+    "pyarrow": "26.0.1",
+    "requests": "2.32.5",
+    "sam2_path": "/root/autodl-tmp/ForgeryVCR/third_party/sam2/sam2/__init__.py",
+    "sam2_git_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+  },
+  "source_hashes": [
+    {
+      "path": "eval/config_eval.py",
+      "size_bytes": 1335,
+      "mtime_utc": "2026-11-07T15:40:14.201433+00:00",
+      "is_symlink": false,
+      "sha256": "66ee723b63d56e2c651fe493fdca7d5731c4708051965fa36b3286b319f59aa7"
+    },
+    {
+      "path": "eval/config_inference.py",
+      "size_bytes": 4273,
+      "mtime_utc": "2026-11-07T16:43:43.708382+00:00",
+      "is_symlink": false,
+      "sha256": "fff8ea8c71b74f913fc7aad1cdf701888db7c8459598822de66b873251d19b3c"
+    },
+    {
+      "path": "eval/evaluate.py",
+      "size_bytes": 15754,
+      "mtime_utc": "2026-11-07T15:40:14.305430+00:00",
+      "is_symlink": false,
+      "sha256": "9c6cf63c07845d72606d173665a97ea4c8eedcf3007e081e95b9f580f862d73d"
+    },
+    {
+      "path": "eval/inference.py",
+      "size_bytes": 27954,
+      "mtime_utc": "2026-11-07T15:40:14.357429+00:00",
+      "is_symlink": false,
+      "sha256": "7c2f9ef1ec67a0fc206371da5b5bd372f762e9b9d0ef9ef6940280e350e297b0"
+    },
+    {
+      "path": "data/prepare/generate_tool_maps.py",
+      "size_bytes": 6486,
+      "mtime_utc": "2026-11-07T15:40:13.937441+00:00",
+      "is_symlink": false,
+      "sha256": "0d3e95c1ba04871079ad1e3804c98ba4ee6082496921996a938a2ddd2b3be61a"
+    },
+    {
+      "path": "data/prepare/mask_to_bbox.py",
+      "size_bytes": 5644,
+      "mtime_utc": "2026-11-07T15:40:13.989439+00:00",
+      "is_symlink": false,
+      "sha256": "04897b0aa374f7ab1288cecb78869753aa05934c3b4cfef27b0c274e422cba80"
+    },
+    {
+      "path": "data/prepare/prepare_eval_dataset.py",
+      "size_bytes": 11154,
+      "mtime_utc": "2026-11-07T15:40:14.041438+00:00",
+      "is_symlink": false,
+      "sha256": "f7e3d9ab6f56dd7d02cd86d29c6c100f47420dcf6a33971ac663da1f95e8b116"
+    },
+    {
+      "path": "scripts/check_setup.py",
+      "size_bytes": 7387,
+      "mtime_utc": "2026-11-07T15:40:14.697419+00:00",
+      "is_symlink": false,
+      "sha256": "54d12180ebd06db5ee9589eee14620f531fd2ecf6c7b9b9d45af7c3bf2e5db73"
+    },
+    {
+      "path": "scripts/run_eval.sh",
+      "size_bytes": 1125,
+      "mtime_utc": "2026-11-07T15:40:14.749418+00:00",
+      "is_symlink": false,
+      "sha256": "456ba14cf54879b91a9bba7b840c09015786bde0b022d83c89e89be96a2f14b9"
+    },
+    {
+      "path": "scripts/run_inference.sh",
+      "size_bytes": 1165,
+      "mtime_utc": "2026-11-07T15:40:14.797416+00:00",
+      "is_symlink": false,
+      "sha256": "ab2a5d2b73ea34cc449a4d931c9fb40c16b19f22e6af52da5be567a1b692d983"
+    },
+    {
+      "path": "tools/backends/ela/ela_persistent_service.py",
+      "size_bytes": 4709,
+      "mtime_utc": "2026-11-07T15:40:14.905413+00:00",
+      "is_symlink": false,
+      "sha256": "a31b90bb091f34753d9941a43d02381520090c969dcc6c088a3d6ec1b9505656"
+    },
+    {
+      "path": "tools/backends/fft/fft_persistent_service.py",
+      "size_bytes": 3702,
+      "mtime_utc": "2026-11-07T15:40:14.977411+00:00",
+      "is_symlink": false,
+      "sha256": "1f379a2e6293222e2ded1f5cfc81fba22f42028482703c5a4e31153ab78a42f8"
+    },
+    {
+      "path": "tools/backends/npp/dataset/__init__.py",
+      "size_bytes": 0,
+      "mtime_utc": "2026-11-07T15:40:15.105408+00:00",
+      "is_symlink": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/backends/npp/dataset/dataset_test.py",
+      "size_bytes": 1457,
+      "mtime_utc": "2026-11-07T15:40:15.061409+00:00",
+      "is_symlink": false,
+      "sha256": "53de9aeb6a13727ada9b9d43cf7a0d85595e655951f48445ffa54802d875f72a"
+    },
+    {
+      "path": "tools/backends/npp/lib/__init__.py",
+      "size_bytes": 0,
+      "mtime_utc": "2026-11-07T15:40:15.281403+00:00",
+      "is_symlink": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/backends/npp/lib/models/DnCNN.py",
+      "size_bytes": 5442,
+      "mtime_utc": "2026-11-07T15:40:15.189405+00:00",
+      "is_symlink": false,
+      "sha256": "3736b7c625d03b85accea77c26a41ea2da956dae07d70182532e7df9b74ae882"
+    },
+    {
+      "path": "tools/backends/npp/lib/models/__init__.py",
+      "size_bytes": 0,
+      "mtime_utc": "2026-11-07T15:40:15.229404+00:00",
+      "is_symlink": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/backends/npp/npp_persistent_service_multi.py",
+      "size_bytes": 3726,
+      "mtime_utc": "2026-11-07T15:40:15.397399+00:00",
+      "is_symlink": false,
+      "sha256": "f1cacc0bc48e0cd7b826445fa2a7fa08dca4982deabd3aff76d9d068ceedda29"
+    },
+    {
+      "path": "tools/backends/npp/npp_service.py",
+      "size_bytes": 3992,
+      "mtime_utc": "2026-11-07T15:40:15.453398+00:00",
+      "is_symlink": false,
+      "sha256": "352c9ef672facd0ab46384fdc84040ce7976d43a3544f58c2f7c31cf47d6ec06"
+    },
+    {
+      "path": "tools/start.sh",
+      "size_bytes": 4145,
+      "mtime_utc": "2026-11-07T15:40:16.197377+00:00",
+      "is_symlink": false,
+      "sha256": "2d8aefd517db27644f2f79d1e5adea336be46c8f4291f9af41bb45528f044cea"
+    },
+    {
+      "path": "tools/tool_api_server.py",
+      "size_bytes": 4870,
+      "mtime_utc": "2026-11-07T15:40:16.249375+00:00",
+      "is_symlink": false,
+      "sha256": "6aace6f165ca11ce478b75fcba00cd80f5e3603b4dd752ad2698555f31b0b631"
+    }
+  ],
+  "weight_audit": {
+    "weight_dir": "/root/autodl-tmp/ForgeryVCR/weights/ForgeryVCR/GRPO",
+    "exists": true,
+    "shards": [
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "size_bytes": 4990497880,
+        "is_symlink": false,
+        "is_regular_file": true,
+        "in_index": true,
+        "sha256": "c0ff159afdc518e097d1d120154f01a27b1e383885786bbc8bcffc4e78eeb331"
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "size_bytes": 3885221448,
+        "is_symlink": false,
+        "is_regular_file": true,
+        "in_index": true,
+        "sha256": "1a522c5d1ff110eb9b396c83bfdb3ad0ce0113d784d0e87f7c11d698241a7191"
+      }
+    ],
+    "all_regular_non_symlink": true,
+    "index_present": true,
+    "index_is_symlink": false,
+    "index_referenced_shards": [
+      "model-00001-of-00002.safetensors",
+      "model-00002-of-00002.safetensors"
+    ],
+    "index_missing_shards": [],
+    "sidecar_files": [
+      {
+        "name": "added_tokens.json",
+        "size_bytes": 707,
+        "is_symlink": false,
+        "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+      },
+      {
+        "name": "chat_template.jinja",
+        "size_bytes": 5292,
+        "is_symlink": false,
+        "sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+      },
+      {
+        "name": "config.json",
+        "size_bytes": 1653,
+        "is_symlink": false,
+        "sha256": "56ff90da4ee286a9dde5cb31b7f12c596a598f95f5633072ac12956875e4a443"
+      },
+      {
+        "name": "generation_config.json",
+        "size_bytes": 213,
+        "is_symlink": false,
+        "sha256": "d9363251ecc4d2f655fb0166c3cf8c42956343286371e2ff94c73a0bd62b224f"
+      },
+      {
+        "name": "merges.txt",
+        "size_bytes": 1671853,
+        "is_symlink": false,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "size_bytes": 64778,
+        "is_symlink": false,
+        "sha256": "c321e968083cc64dbdc77b9cc17842396cf376399f4ff4bca6b0a001fd22afef"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "size_bytes": 390,
+        "is_symlink": false,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      {
+        "name": "special_tokens_map.json",
+        "size_bytes": 613,
+        "is_symlink": false,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      {
+        "name": "tokenizer.json",
+        "size_bytes": 11422654,
+        "is_symlink": false,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size_bytes": 5445,
+        "is_symlink": false,
+        "sha256": "81ec7bb9530159b326c0bef1d0b6c33d392090524014ea3f0123a3c1eb9c2af5"
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "size_bytes": 817,
+        "is_symlink": false,
+        "sha256": "59c5c9eb52182eb14c06ffb10ca9effd29adce5f238a95de23ca14a38dbd2cb1"
+      },
+      {
+        "name": "vocab.json",
+        "size_bytes": 2776833,
+        "is_symlink": false,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "extra_weight_shards": {
+      "sam2_hiera_large": {
+        "path": "/root/autodl-tmp/ForgeryVCR/weights/sam2-hiera-large/sam2_hiera_large.pt",
+        "size_bytes": 897952466,
+        "sha256": "7442e4e9b732a508f80e141e7c2913437a3610ee0c77381a66658c3a445df87b",
+        "is_symlink": false,
+        "is_regular_file": true
+      },
+      "noiseprint_pp": {
+        "path": "/root/autodl-tmp/ForgeryVCR/tools/backends/npp/pretrained_models/noiseprint++/noiseprint++.th",
+        "size_bytes": 2267965,
+        "sha256": "51c153596efecdfc9bdff1b961d63855b943e6a8fd37083cc7499e60b36dd8bf",
+        "is_symlink": false,
+        "is_regular_file": true
+      }
+    },
+    "local_files_only_load": {
+      "ok": true,
+      "model_type": "qwen3_vl",
+      "architectures": [
+        "Qwen3VLForConditionalGeneration"
+      ],
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "tokenizer_vocab_size": 151669
+    }
+  },
+  "effective_environment": {
+    "effective_values": {
+      "HF_DATASETS_CACHE": "/root/autodl-tmp/hf-cache/datasets",
+      "HF_ENDPOINT": "https://hf-mirror.com",
+      "HF_HOME": "/root/autodl-tmp/hf-cache",
+      "HF_HUB_CACHE": "/root/autodl-tmp/hf-cache/hub",
+      "HF_HUB_ENABLE_HF_TRANSFER": "0",
+      "HF_XET_CACHE": "/root/autodl-tmp/hf-cache/xet",
+      "TMPDIR": "/root/autodl-tmp/tmp"
+    },
+    "resolved_huggingface_hub_constants": {
+      "HF_HOME": "/root/autodl-tmp/hf-cache",
+      "HF_HUB_CACHE": "/root/autodl-tmp/hf-cache/hub",
+      "HF_XET_CACHE": "/root/autodl-tmp/hf-cache/xet"
+    },
+    "tmpdir_exists": true
+  },
+  "nvidia_smi": {
+    "cmd": "nvidia-smi",
+    "returncode": 0,
+    "stdout": "Sun Dec  6 18:55:27 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4090 D      On  |   00000000:98:00.0 Off |                  Off |\n| 30%   29C    P8             25W /  425W |       4MiB /  24564MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "nvidia_smi_query": {
+    "cmd": "nvidia-smi --query-gpu=index,name,driver_version,memory.total,memory.used,utilization.gpu,temperature.gpu --format=csv",
+    "returncode": 0,
+    "stdout": "index, name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu\n0, NVIDIA GeForce RTX 4090 D, 595.71.05, 24564 MiB, 4 MiB, 0 %, 29\n",
+    "stderr": ""
+  },
+  "df": {
+    "root": {
+      "cmd": "df -h /",
+      "returncode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          30G  1.1G   29G   4% /\n",
+      "stderr": ""
+    },
+    "autodl_tmp": {
+      "cmd": "df -h /root/autodl-tmp",
+      "returncode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/md0        150G   48G  103G  32% /root/autodl-tmp\n",
+      "stderr": ""
+    },
+    "df_human_all": {
+      "cmd": "df -h",
+      "returncode": 0,
+      "stdout": "Filesystem                         Size  Used Avail Use% Mounted on\noverlay                             30G  1.1G   29G   4% /\ntmpfs                               64M     0   64M   0% /dev\n/dev/md0                           150M  4.0K  150M   1% /init\nAutoFS:fs1                         4.0T  2.6T  1.5T  65% /autodl-pub/data\nshm                                 31G     0   31G   0% /dev/shm\n/dev/mapper/ubuntu--vg-ubuntu--lv   98G   16G   78G  17% /usr/bin/nvidia-smi\ntmpfs                              4.0K  4.0K     0 100% /run/nvidia-ctk-hook\ntmpfs                              252G     0  252G   0% /proc/asound\ntmpfs                              252G     0  252G   0% /proc/acpi\ntmpfs                              252G     0  252G   0% /proc/scsi\ntmpfs                              252G     0  252G   0% /sys/firmware\n",
+      "stderr": ""
+    }
+  },
+  "free": {
+    "cmd": "free -h",
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:           503Gi        37Gi        21Gi       6.2Gi       445Gi       456Gi\nSwap:             0B          0B          0B\n",
+    "stderr": ""
+  },
+  "os_release": "PRETTY_NAME=\"Ubuntu 22.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.4 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "conda_env": null,
+  "conda_prefix": null,
+  "training_dataset_revision": {
+    "repo_id": "ForgeryVCR-Team/ForgeryVCR",
+    "requested_revision": "main",
+    "sha": "386bfe916c2d225c8f59b511029909b57eb60486",
+    "last_modified": "2026-08-03 10:10:14+00:00"
+  },
+  "upstream_compare": {
+    "repository": "https://github.com/youqiwong/ForgeryVCR",
+    "commit": "d99ed6b",
+    "archive_url": "https://github.com/youqiwong/ForgeryVCR/archive/d99ed6b.tar.gz",
+    "per_file": [
+      {
+        "path": "eval/config_inference.py",
+        "kind": "modified",
+        "local_sha256": "fff8ea8c71b74f913fc7aad1cdf701888db7c8459598822de66b873251d19b3c",
+        "upstream_sha256": "dc3cdb0ef05f95c07276ccbd86ab153bcbf9f473ef1f83a36e787e199ef44831",
+        "diff": [
+          "--- upstream/eval/config_inference.py",
+          "+++ local/eval/config_inference.py",
+          "@@ -25,7 +25,7 @@",
+          "     \"SAM2_CHECKPOINT\",",
+          "     str(REPO_ROOT / \"weights\" / \"sam2-hiera-large\" / \"sam2_hiera_large.pt\"),",
+          " )",
+          "-SAM2_CONFIG_NAME = \"sam2_hiera_l.yaml\"",
+          "+SAM2_CONFIG_NAME = \"configs/sam2/sam2_hiera_l.yaml\"",
+          " ",
+          " # 工具图 (ELA, NPP, FFT) 的 JSON 索引文件路径",
+          " TOOL_MAP_JSON_PATHS = {"
+        ],
+        "changed_lines": [
+          "-SAM2_CONFIG_NAME = \"sam2_hiera_l.yaml\"",
+          "+SAM2_CONFIG_NAME = \"configs/sam2/sam2_hiera_l.yaml\""
+        ],
+        "note": "only known difference: SAM2 YAML config path (config_inference.py line ~28)"
+      },
+      {
+        "path": "scripts/merge_lora.sh",
+        "kind": "upstream_file_missing_locally",
+        "local_sha256": null,
+        "upstream_sha256": "847a07dafe74cc3050d78034856fc4716ba91dc80faec6c8b666a9e5c9b7bef6"
+      }
+    ],
+    "differences": [
+      {
+        "path": "eval/config_inference.py",
+        "kind": "modified",
+        "local_sha256": "fff8ea8c71b74f913fc7aad1cdf701888db7c8459598822de66b873251d19b3c",
+        "upstream_sha256": "dc3cdb0ef05f95c07276ccbd86ab153bcbf9f473ef1f83a36e787e199ef44831",
+        "diff": [
+          "--- upstream/eval/config_inference.py",
+          "+++ local/eval/config_inference.py",
+          "@@ -25,7 +25,7 @@",
+          "     \"SAM2_CHECKPOINT\",",
+          "     str(REPO_ROOT / \"weights\" / \"sam2-hiera-large\" / \"sam2_hiera_large.pt\"),",
+          " )",
+          "-SAM2_CONFIG_NAME = \"sam2_hiera_l.yaml\"",
+          "+SAM2_CONFIG_NAME = \"configs/sam2/sam2_hiera_l.yaml\"",
+          " ",
+          " # 工具图 (ELA, NPP, FFT) 的 JSON 索引文件路径",
+          " TOOL_MAP_JSON_PATHS = {"
+        ],
+        "changed_lines": [
+          "-SAM2_CONFIG_NAME = \"sam2_hiera_l.yaml\"",
+          "+SAM2_CONFIG_NAME = \"configs/sam2/sam2_hiera_l.yaml\""
+        ],
+        "note": "only known difference: SAM2 YAML config path (config_inference.py line ~28)"
+      },
+      {
+        "path": "scripts/merge_lora.sh",
+        "kind": "upstream_file_missing_locally",
+        "local_sha256": null,
+        "upstream_sha256": "847a07dafe74cc3050d78034856fc4716ba91dc80faec6c8b666a9e5c9b7bef6"
+      }
+    ],
+    "summary": {
+      "upstream_files": 22,
+      "local_files": 21,
+      "identical_files": 20,
+      "different_files": 2,
+      "modified_files": [
+        "eval/config_inference.py"
+      ],
+      "upstream_files_missing_locally": [
+        "scripts/merge_lora.sh"
+      ],
+      "local_files_not_in_upstream": [],
+      "only_config_inference_modified": true,
+      "only_config_inference_diff": true,
+      "note": "The only source modification is the SAM2 YAML path at eval/config_inference.py line ~28; the release tarball additionally contains scripts/merge_lora.sh, which is absent from this deployment but is not used by inference/evaluation."
+    },
+    "archive_size_bytes": 2867241,
+    "archive_sha256": "208d739abbba38b9d532c2d3bad4d7ac89d217229bda6380098e29fc0f8214e1"
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          487,
+          510,
+          750,
+          764
+        ]
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "controlled"
+      },
+      {
+        "role": "assistant",
+        "content": "<answer>fake, <|box_start|>(100,100),(400,400)<|box_end|></answer>"
+      }
+    ]
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-ani-55__tp-00-png-832x832-cc183b6d60.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          529,
+          169,
+          813,
+          647
+        ]
+      ]
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "controlled"
+      },
+      {
+        "role": "assistant",
+        "content": "<answer>real</answer>"
+      }
+    ]
+  }
+]

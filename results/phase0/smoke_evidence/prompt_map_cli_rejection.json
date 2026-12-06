@@ -1,0 +1,338 @@
+{
+  "contract": "missing/empty/incomplete/numeric/whitespace/conflicting --prompt-map must exit nonzero through real CLI subprocesses at both entry points",
+  "pipeline": {
+    "missing_file": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_file",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.23784190602600574,
+      "stderr_excerpt": [
+        "[ERROR] explicit --prompt-map: --prompt-map not found: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_file.log"
+    },
+    "empty_object": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_empty_object",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.2429663622751832,
+      "stderr_excerpt": [
+        "[ERROR] explicit --prompt-map: --prompt-map must be a non-empty JSON object keyed by pair_id: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_empty_object.log"
+    },
+    "missing_sample_mapping": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_sample_mapping",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/incomplete_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.23888786882162094,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapping_key_missing_or_not_dict'}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_sample_mapping.log"
+    },
+    "numeric_prompt_value": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_numeric_prompt_value",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/numeric_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.23882825952023268,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'int', 'value': 123}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_numeric_prompt_value.log"
+    },
+    "whitespace_prompt_value": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_whitespace_prompt_value",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/whitespace_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.25267462246119976,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'str', 'value': '   '}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_whitespace_prompt_value.log"
+    },
+    "manifest_lock_conflict": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/locked_manifest.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_manifest_lock_conflict",
+        "--eval-only",
+        "--reuse-output",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/conflict_prompt_map.json",
+        "--bootstrap-n",
+        "0"
+      ],
+      "returncode": 1,
+      "seconds": 0.25057131703943014,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapped_prompt_conflicts_with_manifest_lock', 'mapped_sha256': 'eee00194afdb13cc57022922717aa72fe954c25973cf74de2380bb3a771d56db', 'manifest_sha256': '3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d'}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_manifest_lock_conflict.log"
+    }
+  },
+  "fixed_prompt_inference": {
+    "missing_file": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_file",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.483600240200758,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map not found: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_file.log"
+    },
+    "empty_object": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_empty_object",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.331954875960946,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map must be a non-empty JSON object keyed by pair_id: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_empty_object.log"
+    },
+    "missing_sample_mapping": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_sample_mapping",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/incomplete_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.590075303800404,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapping_key_missing_or_not_dict'}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_sample_mapping.log"
+    },
+    "numeric_prompt_value": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_numeric_prompt_value",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/numeric_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.503667900338769,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'int', 'value': 123}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_numeric_prompt_value.log"
+    },
+    "whitespace_prompt_value": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_whitespace_prompt_value",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/whitespace_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.8909032056108117,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'str', 'value': '   '}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_whitespace_prompt_value.log"
+    },
+    "manifest_lock_conflict": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+        "--output_dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_manifest_lock_conflict",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--skip-agent",
+        "--prompt-map",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/conflict_prompt_map.json",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+      ],
+      "returncode": 1,
+      "seconds": 2.6540164165198803,
+      "stderr_excerpt": [
+        "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapped_prompt_conflicts_with_manifest_lock', 'mapped_sha256': 'eee00194afdb13cc57022922717aa72fe954c25973cf74de2380bb3a771d56db', 'manifest_sha256': '3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d'}]"
+      ],
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_manifest_lock_conflict.log"
+    }
+  },
+  "all_rejected": true
+}

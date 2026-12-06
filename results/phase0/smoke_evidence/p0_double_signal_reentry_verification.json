@@ -1,0 +1,27 @@
+{
+  "double_signal_reentry_tests": [
+    {
+      "mode": "generator",
+      "signals": [
+        "SIGTERM_pre_reg",
+        "SIGINT_mid_cleanup"
+      ],
+      "parent_returncode": 143,
+      "pgid": 213368,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "mode": "service",
+      "signals": [
+        "SIGTERM_pre_reg",
+        "SIGINT_mid_cleanup"
+      ],
+      "parent_returncode": 143,
+      "pgid": 213376,
+      "alive_after_exit": false,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,972 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-06T13:45:39.352997+00:00",
+    "repo": "/root/autodl-tmp/ForgeryVCR",
+    "suite_root": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x",
+    "output_dir": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+    "gpu_total_mib": 24564,
+    "gate": "Phase 1 localization full pipeline (PNG + fixed prompt + batch_size=64 + SAM2)"
+  },
+  "pipeline_run": {
+    "cmd": [
+      "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+      "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+      "--repo",
+      "/root/autodl-tmp/ForgeryVCR",
+      "--suite-root",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x",
+      "--datasets",
+      "batch64loc_tp",
+      "batch64loc_au",
+      "--exp-name",
+      "batch64_loc_pipeline",
+      "--output-dir",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+      "--mode",
+      "localization",
+      "--use-sam2",
+      "--latency-probe",
+      "0",
+      "--batch-size",
+      "64",
+      "--bootstrap-n",
+      "100",
+      "--benchmark-json",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/batch64_loc_pipeline_benchmark.json",
+      "--eval-strict"
+    ],
+    "returncode": 0,
+    "seconds": 164.82228565216064,
+    "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/batch64_loc_pipeline.log",
+    "log_tail": [
+      "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/pipeline_benchmark.json",
+      "       tool_maps: status=ok seconds=14.92204234842211 peak_vram=4098",
+      "       agent: status=ok seconds=81.59338782541454 peak_vram=21020",
+      "       latency_probe: status=skipped seconds=None peak_vram=None",
+      "       sam2: status=ok seconds=20.528222614899278 peak_vram=2258",
+      "       extended_eval: status=ok seconds=2.8666410027071834 peak_vram=None"
+    ]
+  },
+  "pipeline_benchmark": {
+    "metadata": {
+      "generated_at_utc": "2026-12-06T13:43:38.592046+00:00",
+      "repo": "/root/autodl-tmp/ForgeryVCR",
+      "suite_root": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x",
+      "manifest": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.json",
+      "manifest_used": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.with_prompts.json",
+      "output_dir": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+      "datasets": [
+        "batch64loc_tp",
+        "batch64loc_au"
+      ],
+      "mode": "localization",
+      "use_sam2": true,
+      "exp_name": "batch64_loc_pipeline",
+      "seed": 42,
+      "tool_instances": 1,
+      "batch_size": 64,
+      "meta_manifest": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/meta_manifest.jsonl",
+      "prompt_injection": {
+        "injected": 64,
+        "misses": 0,
+        "path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.with_prompts.json",
+        "verified": true,
+        "validation": {
+          "validated": true,
+          "source": "--prompt-map",
+          "checked_samples": 64,
+          "manifest_locked_samples": 0,
+          "unique_keys": 64
+        }
+      }
+    },
+    "counts": {
+      "manifest_samples": 64
+    },
+    "listings_created": {},
+    "tool_indices_before": {
+      "counts": {
+        "ELA": 64,
+        "FFT": 64,
+        "NPP": 64
+      },
+      "missing": {
+        "ELA": 64,
+        "FFT": 64,
+        "NPP": 64
+      }
+    },
+    "stages": {
+      "tool_maps": {
+        "status": "ok",
+        "health": {
+          "ok": true,
+          "attempts": 5
+        },
+        "seconds": 14.92204234842211,
+        "peak_vram_mib": 4098,
+        "generate_tool_maps": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/data/prepare/generate_tool_maps.py",
+            "--base_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x",
+            "--datasets",
+            "batch64loc_tp",
+            "batch64loc_au",
+            "--out_root",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/tool_maps",
+            "--tools",
+            "ELA",
+            "FFT",
+            "NPP",
+            "--workers",
+            "16",
+            "--gateway",
+            "http://127.0.0.1:5000/run"
+          ],
+          "returncode": 0,
+          "seconds": 4.895020385272801,
+          "peak_vram_mib": null,
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/logs/generate_tool_maps.log",
+          "log_tail": [
+            " 17%|█▋        | 33/192 [00:00<00:03, 52.55it/s]",
+            " 21%|██        | 40/192 [00:01<00:02, 56.87it/s]",
+            " 25%|██▌       | 48/192 [00:01<00:02, 63.27it/s]",
+            " 29%|██▊       | 55/192 [00:01<00:02, 64.44it/s]",
+            " 32%|███▏      | 62/192 [00:01<00:02, 55.26it/s]",
+            " 36%|███▋      | 70/192 [00:01<00:01, 61.26it/s]",
+            " 40%|████      | 77/192 [00:01<00:01, 60.97it/s]",
+            " 44%|████▍     | 84/192 [00:01<00:01, 63.29it/s]",
+            " 47%|████▋     | 91/192 [00:01<00:01, 62.80it/s]",
+            " 52%|█████▏    | 100/192 [00:01<00:01, 58.90it/s]",
+            " 56%|█████▌    | 107/192 [00:02<00:01, 47.40it/s]",
+            " 59%|█████▉    | 113/192 [00:02<00:02, 35.77it/s]",
+            " 62%|██████▎   | 120/192 [00:02<00:01, 41.30it/s]",
+            " 65%|██████▌   | 125/192 [00:02<00:02, 32.17it/s]",
+            " 68%|██████▊   | 130/192 [00:03<00:01, 32.52it/s]",
+            " 71%|███████   | 136/192 [00:03<00:01, 37.56it/s]",
+            " 74%|███████▍  | 143/192 [00:03<00:01, 40.21it/s]",
+            " 78%|███████▊  | 150/192 [00:03<00:00, 46.10it/s]",
+            " 82%|████████▏ | 158/192 [00:03<00:00, 51.16it/s]",
+            " 85%|████████▌ | 164/192 [00:03<00:00, 53.10it/s]",
+            " 90%|████████▉ | 172/192 [00:03<00:00, 58.23it/s]",
+            " 93%|█████████▎| 179/192 [00:03<00:00, 57.14it/s]",
+            " 97%|█████████▋| 187/192 [00:03<00:00, 62.39it/s]",
+            "100%|██████████| 192/192 [00:04<00:00, 47.40it/s]",
+            "[DONE] success=192 failed=0"
+          ]
+        },
+        "stop_services": {
+          "pgid": 205530,
+          "pids_at_start": [
+            205530
+          ],
+          "members_before_stop": [
+            {
+              "pid": 205530,
+              "ppid": 205527,
+              "pgid": 205530,
+              "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+            },
+            {
+              "pid": 205535,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+            },
+            {
+              "pid": 205536,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+            },
+            {
+              "pid": 205537,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+            },
+            {
+              "pid": 205538,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+            }
+          ],
+          "actions": [
+            "SIGTERM suite-owned pgid 205530"
+          ],
+          "remaining_after_kill": [],
+          "port_5000_released": true,
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          },
+          "gpu_zero": true
+        },
+        "gpu_zero_after": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "tool_indices": {
+          "counts": {
+            "ELA": 64,
+            "FFT": 64,
+            "NPP": 64
+          },
+          "missing": {
+            "ELA": 0,
+            "FFT": 0,
+            "NPP": 0
+          }
+        },
+        "tool_coverage": {
+          "expected": 192,
+          "present": 192,
+          "missing": 0
+        }
+      },
+      "agent": {
+        "status": "ok",
+        "seconds": 81.59338782541454,
+        "peak_vram_mib": 21020,
+        "samples": 64,
+        "result_counts": {
+          "batch64loc_tp": 32,
+          "batch64loc_au": 32
+        },
+        "expected_result_counts": {
+          "batch64loc_tp": 32,
+          "batch64loc_au": 32
+        },
+        "result_count_mismatches": {},
+        "prompt_lock": true,
+        "throughput_samples_per_s": 0.7843772847983819,
+        "mean_seconds_per_sample": 1.2748966847721022,
+        "command": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.with_prompts.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+            "--datasets",
+            "batch64loc_tp",
+            "batch64loc_au",
+            "--seed",
+            "42",
+            "--batch-size",
+            "64",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/meta_manifest.jsonl",
+            "--require-locked-prompts"
+          ],
+          "returncode": 0,
+          "seconds": 81.59338782541454,
+          "peak_vram_mib": 21020,
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/logs/agent_inference.log",
+          "log_tail": [
+            "",
+            " 89%|████████▉ | 57/64 [00:05<00:00, 44.96it/s]\u001b[A",
+            "100%|██████████| 64/64 [00:05<00:00, 10.84it/s]",
+            "(EngineCore pid=211086) WARNING 12-06 21:45:07 [jit_monitor.py:103] Triton kernel JIT compilation during inference: rotary_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.",
+            "",
+            "",
+            "  0%|          | 0/33 [00:00<?, ?it/s]\u001b[A",
+            "",
+            "  3%|▎         | 1/33 [00:00<00:18,  1.75it/s]\u001b[A",
+            "",
+            " 39%|███▉      | 13/33 [00:00<00:00, 24.95it/s]\u001b[A",
+            "",
+            " 61%|██████    | 20/33 [00:00<00:00, 26.08it/s]\u001b[A",
+            "",
+            "100%|██████████| 33/33 [00:01<00:00, 22.83it/s]\u001b[A",
+            "100%|██████████| 33/33 [00:01<00:00, 21.09it/s]",
+            "",
+            "GPU 0 Inference: 100%|██████████| 1/1 [00:26<00:00, 26.33s/it]",
+            "GPU 0 Inference: 100%|██████████| 1/1 [00:26<00:00, 26.33s/it]",
+            "(EngineCore pid=211086) INFO 12-06 21:45:09 [core.py:1178] [shutdown] EngineCore: trigger received signal=SIGTERM",
+            "(EngineCore pid=211086) INFO 12-06 21:45:09 [core.py:1297] [shutdown] EngineCore: start mode=abort timeout=0s",
+            "(EngineCore pid=211086) INFO 12-06 21:45:09 [core.py:1328] [shutdown] EngineCore: request processing complete; starting resource teardown",
+            "(EngineCore pid=211086) INFO 12-06 21:45:09 [core.py:1191] [shutdown] EngineCore: exiting busy loop",
+            "[Fixed Prompt Agent] results saved.",
+            "[Fixed Prompt Agent] prompt lock verified: 64 samples byte-identical"
+          ]
+        },
+        "gpu_zero_after": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "latency_probe": {
+        "status": "skipped"
+      },
+      "sam2": {
+        "status": "ok",
+        "seconds": 20.528222614899278,
+        "peak_vram_mib": 2258,
+        "pred_mask_files": 32,
+        "command": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.with_prompts.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+            "--datasets",
+            "batch64loc_tp",
+            "batch64loc_au",
+            "--seed",
+            "42",
+            "--skip-agent",
+            "--use-sam2",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/meta_manifest.jsonl"
+          ],
+          "returncode": 0,
+          "seconds": 20.528222614899278,
+          "peak_vram_mib": 2258,
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/logs/sam2_masks.log",
+          "log_tail": [
+            "[Fixed Prompt Agent] skipped",
+            "",
+            ">>> Starting SAM2 Mask Generation...",
+            "Mask Output: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/pred_masks",
+            "Found 32 samples requiring mask generation.",
+            "[SAM2 Generation] Done."
+          ]
+        },
+        "gpu_zero_after": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "extended_eval": {
+        "status": "ok",
+        "seconds": 2.8666410027071834,
+        "command": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+            "--results_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/extended_eval",
+            "--mode",
+            "localization",
+            "--bootstrap_n",
+            "100",
+            "--bootstrap_seed",
+            "42",
+            "--mask_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/pred_masks",
+            "--meta_manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/meta_manifest.jsonl"
+          ],
+          "returncode": 0,
+          "seconds": 2.8666410027071834,
+          "peak_vram_mib": null,
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/logs/extended_eval.log",
+          "log_tail": [
+            "",
+            "Evaluating manifest:   0%|          | 0/64 [00:00<?, ?it/s]/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py:587: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)",
+            "  image = Image.fromarray(mask.astype(np.uint8) * 255, mode=\"L\")",
+            "",
+            "Evaluating manifest:  55%|█████▍    | 35/64 [00:00<00:00, 266.76it/s]",
+            "Evaluating manifest:  97%|█████████▋| 62/64 [00:00<00:00, 58.33it/s] ",
+            "Evaluating manifest: 100%|██████████| 64/64 [00:00<00:00, 65.05it/s]",
+            "[extended] n=64 valid=64 TP=28 FP=4 TN=28 FN=4 BalACC=0.875 FakeF1=0.875 PixelF1=0.7411675445413957 BBoxIoU=0.6458321642260085",
+            "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 4, 'reason_counts': {}}, 'B3_detection_fp': {'count': 4, 'reason_counts': {}}, 'B4_detection_tn': {'count': 28, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 3, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 5, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 20, 'reason_counts': {}}}"
+          ]
+        },
+        "report": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output/extended_eval/diag_report.json",
+        "blocked_on_execution_faults": false,
+        "fatal_fault_count": 0,
+        "gpu_zero_after": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      }
+    },
+    "gpu_checks": {
+      "after_tool_maps": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "before_agent": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "after_agent": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "after_sam2": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "after_extended_eval": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      }
+    },
+    "disk": {
+      "before": {
+        "path": "/root/autodl-tmp",
+        "total_bytes": 161061273600,
+        "used_bytes": 54424121344,
+        "free_bytes": 106637152256,
+        "used_gib": 50.686,
+        "free_gib": 99.314
+      },
+      "after_agent": {
+        "path": "/root/autodl-tmp",
+        "total_bytes": 161061273600,
+        "used_bytes": 54587691008,
+        "free_bytes": 106473582592,
+        "used_gib": 50.839,
+        "free_gib": 99.161
+      },
+      "after_sam2": {
+        "path": "/root/autodl-tmp",
+        "total_bytes": 161061273600,
+        "used_bytes": 54587846656,
+        "free_bytes": 106473426944,
+        "used_gib": 50.839,
+        "free_gib": 99.161
+      },
+      "after_eval": {
+        "path": "/root/autodl-tmp",
+        "total_bytes": 161061273600,
+        "used_bytes": 54588092416,
+        "free_bytes": 106473181184,
+        "used_gib": 50.839,
+        "free_gib": 99.161
+      },
+      "after": {
+        "path": "/root/autodl-tmp",
+        "total_bytes": 161061273600,
+        "used_bytes": 54588092416,
+        "free_bytes": 106473181184,
+        "used_gib": 50.839,
+        "free_gib": 99.161
+      },
+      "per_image_bytes": {
+        "suite_832x": 3368321.421875,
+        "tool_maps": 2543256.3125,
+        "pred_masks": 1252.671875
+      },
+      "component_bytes": {
+        "suite_832x": 215572571,
+        "tool_maps": 162768404,
+        "pred_masks": 80171,
+        "results_json": 503777
+      }
+    },
+    "tool_artifacts_pre_generate": {
+      "any": false,
+      "expected_files": [],
+      "tool_root_files": [],
+      "expected_count": 192,
+      "existing_expected_count": 0
+    },
+    "tool_indices_after": {
+      "counts": {
+        "ELA": 64,
+        "FFT": 64,
+        "NPP": 64
+      },
+      "missing": {
+        "ELA": 0,
+        "FFT": 0,
+        "NPP": 0
+      }
+    },
+    "tool_coverage": {
+      "expected": 192,
+      "present": 192,
+      "missing": 0
+    },
+    "tool_cache_keys": {
+      "path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/tool_map_cache_keys.json",
+      "entries_total": 192,
+      "unique_cache_keys": 192,
+      "tool_versions": {
+        "ELA": "464bcc7afe20413e64b5c27c662566bfd7cc0980b5ae32e4474a10e66ca94122",
+        "FFT": "d64d8391b3fac7d08b337efde21d2b320a55ac4e9806617d88c9fe783ed0c05d",
+        "NPP": "ad66a53a913b2c0dfa7e0003391afd20c2241fc553d831abfb88b778bf7241df"
+      }
+    },
+    "stage1_process_cleanup": {
+      "child_groups": [
+        {
+          "label": "generate_tool_maps.py",
+          "pgid": 206157,
+          "pid": 206157,
+          "pids_at_start": [
+            206157
+          ],
+          "members_before_stop": [],
+          "alive_at_stop": false,
+          "actions": [],
+          "remaining_after_kill": [],
+          "zombie_after_kill": [],
+          "process_exitcode": 0
+        }
+      ],
+      "tool_services": [
+        {
+          "pgid": 205530,
+          "pids_at_start": [
+            205530
+          ],
+          "members_before_stop": [
+            {
+              "pid": 205530,
+              "ppid": 205527,
+              "pgid": 205530,
+              "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+            },
+            {
+              "pid": 205535,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+            },
+            {
+              "pid": 205536,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+            },
+            {
+              "pid": 205537,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+            },
+            {
+              "pid": 205538,
+              "ppid": 205530,
+              "pgid": 205530,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+            }
+          ],
+          "actions": [
+            "SIGTERM suite-owned pgid 205530"
+          ],
+          "remaining_after_kill": [],
+          "port_5000_released": true,
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          },
+          "gpu_zero": true
+        }
+      ]
+    },
+    "tool_coverage_preflight": {
+      "expected": 192,
+      "present": 192,
+      "missing": 0,
+      "indices": {
+        "counts": {
+          "ELA": 64,
+          "FFT": 64,
+          "NPP": 64
+        },
+        "missing": {
+          "ELA": 0,
+          "FFT": 0,
+          "NPP": 0
+        }
+      }
+    }
+  },
+  "capacity_audit": {
+    "design": {
+      "summary": {
+        "dataset": "batch64loc",
+        "out_root": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite",
+        "samples": 64,
+        "fake_samples": 32,
+        "real_samples": 32,
+        "manifest": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.json",
+        "meta_manifest": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/meta_manifest.jsonl",
+        "prompt_map": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/prompt_map.json",
+        "stem_collisions_resolved": 0,
+        "global_uniqueness": {
+          "samples": 64,
+          "stems": 64,
+          "tool_map_paths": 192,
+          "gt_mask_paths": 32,
+          "pred_mask_keys": 64,
+          "checks": {
+            "stem_no_extension_unique": true,
+            "exported_image_unique": true,
+            "gt_mask_path_unique": true,
+            "tool_map_path_unique": true,
+            "pred_mask_key_unique": true
+          }
+        },
+        "official_filter_dropped_count": 0
+      },
+      "samples": 64,
+      "real": 32,
+      "fake": 32,
+      "png_inputs": true,
+      "png_masks": true,
+      "native_formats": [
+        "PNG"
+      ]
+    },
+    "batch_size": 64,
+    "strict_mode": true,
+    "INFERENCE_USE_SAM2": "1",
+    "gpu_total_mib": 24564,
+    "gpu_total_query": {
+      "total_mib": 24564,
+      "query_ok": true,
+      "errors": []
+    },
+    "stage_summary": {
+      "tool_maps": {
+        "status": "ok",
+        "seconds": 14.92204234842211,
+        "peak_vram_mib": 4098,
+        "headroom_mib": 20466,
+        "gpu_check": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "agent": {
+        "status": "ok",
+        "seconds": 81.59338782541454,
+        "peak_vram_mib": 21020,
+        "headroom_mib": 3544,
+        "gpu_check": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "sam2": {
+        "status": "ok",
+        "seconds": 20.528222614899278,
+        "peak_vram_mib": 2258,
+        "headroom_mib": 22306,
+        "gpu_check": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "extended_eval": {
+        "status": "ok",
+        "seconds": 2.8666410027071834,
+        "peak_vram_mib": null,
+        "headroom_mib": null,
+        "gpu_check": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      }
+    },
+    "stage_gpu_checks": {
+      "tool_maps": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "agent": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "sam2": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "extended_eval": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      }
+    },
+    "failed_stage_gpu_checks": [],
+    "all_stage_gpu_idle_le_10mib_zero_apps_query_ok": true,
+    "agent_peak_vram_mib": 21020,
+    "agent_headroom_mib": 3544,
+    "sam2_peak_vram_mib": 2258,
+    "sam2_headroom_mib": 22306,
+    "tools_peak_vram_mib": 4098,
+    "prompt_injection": {
+      "injected": 64,
+      "misses": 0,
+      "path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite/832x/eval_dataset.with_prompts.json",
+      "verified": true,
+      "validation": {
+        "validated": true,
+        "source": "--prompt-map",
+        "checked_samples": 64,
+        "manifest_locked_samples": 0,
+        "unique_keys": 64
+      }
+    },
+    "fixed_prompt_coverage": true,
+    "agent_result_counts": {
+      "batch64loc_tp": 32,
+      "batch64loc_au": 32
+    },
+    "agent_batch_size_declared": 64,
+    "sam2_status": "ok",
+    "sam2_pred_mask_files": 32,
+    "extended_eval_status": "ok",
+    "extended_eval_returncode": 0,
+    "pipeline_returncode": 0
+  },
+  "passed": true,
+  "cleanup": {
+    "removed": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_suite",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_loc_output"
+    ]
+  }
+}

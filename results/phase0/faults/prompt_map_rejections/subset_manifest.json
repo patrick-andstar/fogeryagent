@@ -1,0 +1,197 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699_gt.png",
+    "_eval_user_prompt": "Perform a forgery detection. Classify the image as real or fake, and if tampered, output the coordinates of the bounding boxes."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-pla-70__tp-15-tif-1024x768-d60abe12f1.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          211,
+          223,
+          608,
+          488
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-pla-70__tp-15-tif-1024x768-d60abe12f1_gt.png",
+    "_eval_user_prompt": "Is there any part of this image that has been tampered with? Answer 'real' or 'fake' first, and if 'fake', provide the bounding box coordinates."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-69__tp-14-tif-1024x768-844dc1ef41.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          379,
+          250,
+          596,
+          572
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-69__tp-14-tif-1024x768-844dc1ef41_gt.png",
+    "_eval_user_prompt": "Please analyze whether this image is real or fake. If it's not authentic, show me the bounding boxes of the tampered zones."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          416,
+          624,
+          611,
+          818
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853_gt.png",
+    "_eval_user_prompt": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-art-56__tp-12-jpg-320x240-734e084b9d.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          330,
+          686,
+          502,
+          783
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-art-56__tp-12-jpg-320x240-734e084b9d_gt.png",
+    "_eval_user_prompt": "Classify this image as real or fake. If it is fake, provide the bounding boxes for the altered areas."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-33__tp-11-jpg-320x240-6b05d89598.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          387,
+          582,
+          582,
+          777
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-33__tp-11-jpg-320x240-6b05d89598_gt.png",
+    "_eval_user_prompt": "Determine if this image is real or fake. If manipulation is found, highlight the tampered regions with bounding boxes."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          372,
+          558,
+          567,
+          752
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b_gt.png",
+    "_eval_user_prompt": "I need a verdict: is this picture real or fake? Highlight any manipulated parts using bounding boxes if it is fake."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-14__tp-09-jpg-1920x1080-dd7f6f3eed.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          0,
+          3,
+          178,
+          442
+        ],
+        [
+          305,
+          344,
+          401,
+          429
+        ],
+        [
+          45,
+          458,
+          139,
+          543
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-arc-14__tp-09-jpg-1920x1080-dd7f6f3eed_gt.png",
+    "_eval_user_prompt": "Please analyze whether this image is real or fake. If it's not authentic, show me the bounding boxes of the tampered zones."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-99__tp-08-jpg-1920x1080-5cb2dfff49.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          134,
+          110,
+          368,
+          540
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-99__tp-08-jpg-1920x1080-5cb2dfff49_gt.png",
+    "_eval_user_prompt": "Check for manipulation. Start by stating if the image is real or fake, and then return the bounding boxes for any forged regions."
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b.png"
+    ],
+    "dataset": "smoke_phase0_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": [
+        [
+          67,
+          175,
+          442,
+          832
+        ]
+      ]
+    },
+    "mask_path": "smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b_gt.png",
+    "_eval_user_prompt": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes."
+  }
+]

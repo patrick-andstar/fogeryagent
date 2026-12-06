@@ -1,0 +1,6 @@
+[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/pipeline_benchmark.json
+       tool_maps: status=ok seconds=11.163488891907036 peak_vram=5142
+       agent: status=ok seconds=82.87286886386573 peak_vram=20918
+       latency_probe: status=ok seconds=93.01974910777062 peak_vram=20920
+       sam2: status=ok seconds=31.234890705905855 peak_vram=2258
+       extended_eval: status=ok seconds=2.620381117798388 peak_vram=None

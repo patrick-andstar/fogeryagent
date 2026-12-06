@@ -1,0 +1,154 @@
+{
+  "contract": "SIGTERM during Stage-1 generator must reap generator PGID and tool-service PGID, release port 5000, and leave the GPU idle",
+  "cmd": [
+    "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+    "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+    "--repo",
+    "/root/autodl-tmp/ForgeryVCR",
+    "--suite-root",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x",
+    "--manifest",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x/eval_dataset.json",
+    "--datasets",
+    "smoke_phase0_tp",
+    "smoke_phase0_au",
+    "--output-dir",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_output",
+    "--mode",
+    "cls_only",
+    "--no-use-sam2",
+    "--tool-workers",
+    "1",
+    "--bootstrap-n",
+    "0",
+    "--benchmark-json",
+    "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_benchmark.json",
+    "--eval-strict"
+  ],
+  "injected": true,
+  "returncode": 143,
+  "generator_pid": 202720,
+  "generator_pgid": 202720,
+  "generator_report": {
+    "label": "generate_tool_maps.py",
+    "pgid": 202720,
+    "pid": 202720,
+    "pids_at_start": [
+      202720
+    ],
+    "members_before_stop": [
+      {
+        "pid": 202720,
+        "ppid": 202073,
+        "pgid": 202720,
+        "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/data/prepare/generate_tool_maps.py --base_dir /root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x --datasets smoke_phase0_tp smoke_phase0_au --out_root /root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x/tool_maps --tools ELA FFT NPP --workers 1 --gateway http://127.0.0.1:5000/run"
+      }
+    ],
+    "alive_at_stop": true,
+    "actions": [
+      "SIGTERM child pgid 202720 (generate_tool_maps.py)"
+    ],
+    "remaining_after_kill": [],
+    "zombie_after_kill": [],
+    "process_exitcode": -15
+  },
+  "generator_remaining_members": [],
+  "service_pgid": 202079,
+  "service_stop_report": {
+    "pgid": 202079,
+    "pids_at_start": [
+      202079,
+      202081
+    ],
+    "members_before_stop": [
+      {
+        "pid": 202079,
+        "ppid": 202073,
+        "pgid": 202079,
+        "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+      },
+      {
+        "pid": 202084,
+        "ppid": 202079,
+        "pgid": 202079,
+        "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+      },
+      {
+        "pid": 202085,
+        "ppid": 202079,
+        "pgid": 202079,
+        "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+      },
+      {
+        "pid": 202086,
+        "ppid": 202079,
+        "pgid": 202079,
+        "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+      },
+      {
+        "pid": 202087,
+        "ppid": 202079,
+        "pgid": 202079,
+        "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+      }
+    ],
+    "actions": [
+      "SIGTERM suite-owned pgid 202079"
+    ],
+    "remaining_after_kill": [],
+    "port_5000_released": true,
+    "gpu_zero_after": {
+      "zero": true,
+      "idle": true,
+      "query_ok": true,
+      "memory_mib": 1,
+      "apps": [],
+      "threshold_mib": 10,
+      "history": [
+        {
+          "memory_mib": 1,
+          "apps": [],
+          "query_ok": true,
+          "idle": true
+        }
+      ]
+    },
+    "gpu_zero": true
+  },
+  "service_remaining_members": [],
+  "port_5000_free": true,
+  "gpu_after": {
+    "zero": true,
+    "idle": true,
+    "query_ok": true,
+    "memory_mib": 1,
+    "apps": [],
+    "threshold_mib": 10,
+    "history": [
+      {
+        "memory_mib": 1,
+        "apps": [],
+        "query_ok": true,
+        "idle": true
+      }
+    ]
+  },
+  "gpu_check_after_tool_maps": {
+    "zero": true,
+    "idle": true,
+    "query_ok": true,
+    "memory_mib": 1,
+    "apps": [],
+    "threshold_mib": 10,
+    "history": [
+      {
+        "memory_mib": 1,
+        "apps": [],
+        "query_ok": true,
+        "idle": true
+      }
+    ]
+  },
+  "passed": true,
+  "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm.log"
+}

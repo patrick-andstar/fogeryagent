@@ -1,0 +1,28 @@
+{
+  "returncode": 2,
+  "case": "empty GT mask + empty prediction mask",
+  "official_compat_pixel_iou": 1.0,
+  "official_compat_pixel_f1": 0.0,
+  "extended_fault_counts": {
+    "empty_pred_mask": 1,
+    "invalid_gt_mask_empty": 1
+  },
+  "extended_buckets": {
+    "B1_exec_or_parse_error": 1,
+    "B2_detection_fn": 0,
+    "B3_detection_fp": 0,
+    "B4_detection_tn": 0,
+    "B5_tp_no_valid_bbox": 0,
+    "B6_tp_low_bbox": 0,
+    "B7_tp_mid_bbox": 0,
+    "B8_tp_high_bbox_low_mask": 0,
+    "B9_tp_high_bbox_high_mask": 0
+  },
+  "extended_loc_n": 0,
+  "blocking": {
+    "strict": true,
+    "fatal_fault_count": 1,
+    "blocked": true
+  },
+  "note": "Official quirks reproduce IoU=1.0 / F1=0.0 on empty GT + empty pred; extended counts invalid_gt_mask_empty + empty_pred_mask, assigns B1, excludes from localisation and exits 2."
+}

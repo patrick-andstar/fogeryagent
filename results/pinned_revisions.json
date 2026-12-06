@@ -1,0 +1,49 @@
+{
+  "pinned_at_utc": "2026-12-06T09:00:00Z",
+  "huggingface_datasets": {
+    "ForgeryVCR-Team/ForgeryVCR": {
+      "revision": "386bfe916c2d225c8f59b511029909b57eb60486",
+      "lastModified": "2026-08-03T10:10:14.000Z"
+    },
+    "osunlp/MagicBrush": {
+      "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+      "lastModified": "2026-10-17T22:33:56.000Z"
+    },
+    "nebula/OpenSDI_test": {
+      "revision": "7e233eaf98fcfee4c74c788f0e34d06feb7ad0df",
+      "lastModified": "2025-03-26T14:51:43.000Z"
+    },
+    "KhangTruong/AutoSplice": {
+      "revision": "5fea60d8537e48d7094882fc5395d31c408dddb7",
+      "lastModified": "2026-11-01T03:49:15.000Z",
+      "note": "Tampered-only mirror (3,621 forged + masks, 0 authentic). Strictly fake-only evaluation."
+    },
+    "TheKernel01/Tiny-GenImage": {
+      "revision": "89c4fe9efd0ebc7ce5c7641ef57d578ccd639c69",
+      "lastModified": "2026-04-03T11:01:26.000Z"
+    }
+  },
+  "external_sources": {
+    "TruFor_official_weights": {
+      "url": "https://www.grip.unina.it/download/prog/TruFor/TruFor_weights.zip",
+      "hf_mirror_repo": "DaniilOr/detect",
+      "hf_mirror_revision": "23a7da7e2e7f5ac1342ee59d5676da282fc753f4",
+      "hf_mirror_file": "TruFor_weights.zip",
+      "md5": "7bee48f3476c75616c3c5721ab256ff8",
+      "repo": "https://github.com/grip-unina/TruFor",
+      "known_training_sets": ["CASIAv2", "IMD2020", "FantasticReality", "tampCOCO", "Flickr", "DPReview", "self-synthesized"]
+    },
+    "ImageForensicsOSN": {
+      "repo": "https://github.com/HighwayWu/ImageForensicsOSN",
+      "gdrive_dataset_id": "1uMNZdhX3bYAZNcVGlkCvrnj5lSLW1ld5",
+      "baidu_code": "nfsc"
+    },
+    "AutoSplice_official": {
+      "repo": "https://github.com/shanface33/AutoSplice_Dataset",
+      "gdrive_folder_id": "1QpBm4528ng877ytdBiRSnrH-rsrCeoIA",
+      "gdrive_zip_id": "16iEyzimyIj1rngeSoat21heMjYuGvxcX",
+      "gdrive_readme_id": "1RIw_knwval00XLQCSLhEFDgjUDv44tzs",
+      "baidu_code": "rt97"
+    }
+  }
+}

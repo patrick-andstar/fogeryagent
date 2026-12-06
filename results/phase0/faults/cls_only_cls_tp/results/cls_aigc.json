@@ -1,0 +1,42 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/fake.png"
+    ],
+    "dataset": "cls_aigc",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "cls"
+      },
+      {
+        "role": "assistant",
+        "content": "<answer>fake</answer>"
+      }
+    ]
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/real.png"
+    ],
+    "dataset": "cls_aigc",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "cls"
+      },
+      {
+        "role": "assistant",
+        "content": "<answer>real</answer>"
+      }
+    ]
+  }
+]

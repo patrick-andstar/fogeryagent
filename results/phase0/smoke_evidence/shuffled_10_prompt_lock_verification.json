@@ -1,0 +1,189 @@
+{
+  "contract": "reversed+sampled 10-image real-agent trajectories must match the main 29-image run byte-for-byte",
+  "inference_run": {
+    "cmd": [
+      "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+      "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+      "--repo",
+      "/root/autodl-tmp/ForgeryVCR",
+      "--manifest",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_shuffle_real_run/shuffled_10_manifest.json",
+      "--output_dir",
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_shuffle_real_run/output",
+      "--datasets",
+      "smoke_phase0_au",
+      "smoke_phase0_tp",
+      "--seed",
+      "42",
+      "--batch-size",
+      "10",
+      "--prompt-map",
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/prompt_map.json",
+      "--meta-manifest",
+      "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+      "--require-locked-prompts"
+    ],
+    "returncode": 0,
+    "seconds": 67.99021025095135,
+    "stderr_excerpt": [
+      "",
+      " 50%|█████     | 1/2 [00:00<00:00,  5.82it/s]\u001b[A",
+      "",
+      "100%|██████████| 2/2 [00:00<00:00,  5.30it/s]\u001b[A",
+      "100%|██████████| 2/2 [00:00<00:00,  5.37it/s]",
+      "",
+      "GPU 0 Inference: 100%|██████████| 1/1 [00:11<00:00, 11.11s/it]",
+      "GPU 0 Inference: 100%|██████████| 1/1 [00:11<00:00, 11.11s/it]"
+    ],
+    "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_shuffle_real_run/run_fixed_prompt_inference.log"
+  },
+  "subset_samples": 10,
+  "subset_datasets": [
+    "smoke_phase0_au",
+    "smoke_phase0_tp"
+  ],
+  "subset_order": [
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png",
+    "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png"
+  ],
+  "trajectory_mismatch_count": 0,
+  "mismatches": [],
+  "samples": [
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+      "stem": "smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699",
+      "main_run_first_user_text": "Perform a forgery detection. Classify the image as real or fake, and if tampered, output the coordinates of the bounding boxes.",
+      "main_run_sha256": "3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d",
+      "shuffled_run_first_user_text": "Perform a forgery detection. Classify the image as real or fake, and if tampered, output the coordinates of the bounding boxes.",
+      "shuffled_run_sha256": "3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853.png",
+      "stem": "smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853",
+      "main_run_first_user_text": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes.",
+      "main_run_sha256": "e17ed71d9bc52845f4deca6a6d7b16848c9937ed2baa7b415f556d17483d6c06",
+      "shuffled_run_first_user_text": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes.",
+      "shuffled_run_sha256": "e17ed71d9bc52845f4deca6a6d7b16848c9937ed2baa7b415f556d17483d6c06",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b.png",
+      "stem": "smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b",
+      "main_run_first_user_text": "I need a verdict: is this picture real or fake? Highlight any manipulated parts using bounding boxes if it is fake.",
+      "main_run_sha256": "8b55fcfdba6e244b998d53c54d687f5ccda5489b7643105ee20348d972bf5b3f",
+      "shuffled_run_first_user_text": "I need a verdict: is this picture real or fake? Highlight any manipulated parts using bounding boxes if it is fake.",
+      "shuffled_run_sha256": "8b55fcfdba6e244b998d53c54d687f5ccda5489b7643105ee20348d972bf5b3f",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b.png",
+      "stem": "smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b",
+      "main_run_first_user_text": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes.",
+      "main_run_sha256": "e17ed71d9bc52845f4deca6a6d7b16848c9937ed2baa7b415f556d17483d6c06",
+      "shuffled_run_first_user_text": "What is the status of this image, real or fake? If you detect manipulation, please provide the bounding boxes.",
+      "shuffled_run_sha256": "e17ed71d9bc52845f4deca6a6d7b16848c9937ed2baa7b415f556d17483d6c06",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47.png",
+      "stem": "smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47",
+      "main_run_first_user_text": "Determine if this image is real or fake. If manipulation is found, highlight the tampered regions with bounding boxes.",
+      "main_run_sha256": "1950138b8eacf03fe153f95277f5c24c56aa7bd5c1664b1eb52e6d1ee8b01949",
+      "shuffled_run_first_user_text": "Determine if this image is real or fake. If manipulation is found, highlight the tampered regions with bounding boxes.",
+      "shuffled_run_sha256": "1950138b8eacf03fe153f95277f5c24c56aa7bd5c1664b1eb52e6d1ee8b01949",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a.png",
+      "stem": "smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a",
+      "main_run_first_user_text": "Classify this image as real or fake. If it is fake, provide the bounding boxes for the altered areas.",
+      "main_run_sha256": "d575b773ccfd86e4af9413c86df82a74b72fe619d9a24d5936a872db6739e928",
+      "shuffled_run_first_user_text": "Classify this image as real or fake. If it is fake, provide the bounding boxes for the altered areas.",
+      "shuffled_run_sha256": "d575b773ccfd86e4af9413c86df82a74b72fe619d9a24d5936a872db6739e928",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png",
+      "stem": "smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe",
+      "main_run_first_user_text": "Is there any part of this image that has been tampered with? Answer 'real' or 'fake' first, and if 'fake', provide the bounding box coordinates.",
+      "main_run_sha256": "6795c78bbd32f711dccaf4f734297d9ecdc1ce87545f9eee6a7ea22c7c917afb",
+      "shuffled_run_first_user_text": "Is there any part of this image that has been tampered with? Answer 'real' or 'fake' first, and if 'fake', provide the bounding box coordinates.",
+      "shuffled_run_sha256": "6795c78bbd32f711dccaf4f734297d9ecdc1ce87545f9eee6a7ea22c7c917afb",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png",
+      "stem": "smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b",
+      "main_run_first_user_text": "Please analyze whether this image is real or fake. If it's not authentic, show me the bounding boxes of the tampered zones.",
+      "main_run_sha256": "c2c0e8458e5d80ba2cad8e5c0cc2f2c8e0737df02a3d659d6eb48149d6056f93",
+      "shuffled_run_first_user_text": "Please analyze whether this image is real or fake. If it's not authentic, show me the bounding boxes of the tampered zones.",
+      "shuffled_run_sha256": "c2c0e8458e5d80ba2cad8e5c0cc2f2c8e0737df02a3d659d6eb48149d6056f93",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png",
+      "stem": "smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d",
+      "main_run_first_user_text": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+      "main_run_sha256": "159528fbfabcf376d72db0180fe0b133f28d9c0f0d2290b56119a19f5a9ca569",
+      "shuffled_run_first_user_text": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+      "shuffled_run_sha256": "159528fbfabcf376d72db0180fe0b133f28d9c0f0d2290b56119a19f5a9ca569",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    },
+    {
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png",
+      "stem": "smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da",
+      "main_run_first_user_text": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+      "main_run_sha256": "159528fbfabcf376d72db0180fe0b133f28d9c0f0d2290b56119a19f5a9ca569",
+      "shuffled_run_first_user_text": "Is this image real or fake? Please output your judgment and, if forged, specify the bounding boxes.",
+      "shuffled_run_sha256": "159528fbfabcf376d72db0180fe0b133f28d9c0f0d2290b56119a19f5a9ca569",
+      "main_run_sha256 == shuffled_run_sha256": true,
+      "main_run_first_user_text == shuffled_run_first_user_text": true
+    }
+  ],
+  "all_sha256_equal": true,
+  "all_first_user_text_equal": true,
+  "prompt_lock_report": {
+    "contract": "first role=user trajectory content must equal the manifest-locked prompt byte-for-byte",
+    "expected_samples": 10,
+    "checked_samples": 10,
+    "mismatch_count": 0,
+    "missing_count": 0,
+    "extra_result_count": 0,
+    "per_dataset": {
+      "smoke_phase0_au": {
+        "expected": 4,
+        "checked": 4,
+        "mismatches": 0
+      },
+      "smoke_phase0_tp": {
+        "expected": 6,
+        "checked": 6,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "missing": [],
+    "extra_results": [],
+    "passed": true
+  },
+  "subset_prompt_lock_report_path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_shuffle_real_run/output/prompt_lock_verification.json",
+  "passed": true
+}

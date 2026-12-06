@@ -1,0 +1,11 @@
+--- 综合评估脚本 (Class + BBox + Pixel) ---
+JSON 结果: /root/autodl-tmp/ForgeryVCR/inference_outputs/forgeryvcr_grpo_v023_casia
+Mask 结果: /root/autodl-tmp/ForgeryVCR/inference_outputs/forgeryvcr_grpo_v023_casia/pred_masks
+正在加载 Ground Truth 映射...
+Evaluating Samples:   0%|          | 0/1720 [00:00<?, ?it/s]Evaluating Samples:  47%|████▋     | 808/1720 [00:00<00:00, 8032.86it/s]Evaluating Samples:  94%|█████████▎| 1612/1720 [00:07<00:00, 188.62it/s]Evaluating Samples: 100%|██████████| 1720/1720 [00:08<00:00, 208.43it/s]
+
+Dataset  Class_F1    ACC  Pixel_F1  Pixel_IoU  BBox_IoU
+ casia1    0.9161 0.9110    0.7378     0.6775    0.7184
+  Total    0.9161 0.9110    0.7378     0.6775    0.7184
+
+[DONE] evaluation report -> /root/autodl-tmp/ForgeryVCR/results/phase0/_regression_eval/official_evaluate/eval_metrics.tsv

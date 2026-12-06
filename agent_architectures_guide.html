@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 主流 Agent 架构全景指南（含 CV 与取证 Agent 映射）</title>
+<style>
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --secondary: #f1f5f9;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --border: #e2e8f0;
+    --ring: #94a3b8;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --info: #2563eb;
+    --success: #16a34a;
+    --warning: #d97706;
+    --destructive: #dc2626;
+    --code-background: #f8fafc;
+    --chart-1: #2563eb;
+    --chart-2: #0d9488;
+    --chart-3: #d97706;
+    --chart-4: #7c3aed;
+    --chart-5: #e11d48;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background: #0b0f17;
+      --foreground: #f1f5f9;
+      --card: #111827;
+      --secondary: #1a2232;
+      --muted: #1e293b;
+      --muted-foreground: #94a3b8;
+      --border: #263145;
+      --ring: #475569;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --info: #3b82f6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --destructive: #ef4444;
+      --code-background: #0d1320;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #fb7185;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --background: #0b0f17;
+    --foreground: #f1f5f9;
+    --card: #111827;
+    --secondary: #1a2232;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --border: #263145;
+    --ring: #475569;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --info: #3b82f6;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --destructive: #ef4444;
+    --code-background: #0d1320;
+    --chart-1: #60a5fa;
+    --chart-2: #2dd4bf;
+    --chart-3: #fbbf24;
+    --chart-4: #a78bfa;
+    --chart-5: #fb7185;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding: 28px 20px 56px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 4px 2px 6px;
+  }
+  .page-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .page-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .theme-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .theme-btn:hover {
+    border-color: var(--ring);
+    background: var(--secondary);
+  }
+
+  /* Top Nav Tabs */
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+  }
+  .nav-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    padding: 7px 8px;
+    border-radius: calc(var(--radius, 10px) - 3px);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .nav-btn:hover {
+    color: var(--foreground);
+    background: var(--secondary);
+  }
+  .nav-btn.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .panel { display: none; flex-direction: column; gap: 12px; }
+  .panel.active { display: flex; }
+
+  .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .box-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .box-sub {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+
+  /* Spectrum Cards */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .spec-card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 11px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .spec-card:hover { border-color: var(--ring); }
+  .spec-card.active {
+    border-color: var(--chart-1);
+    box-shadow: 0 0 0 1px var(--chart-1);
+  }
+  .spec-lvl {
+    font-size: 10px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .spec-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .spec-desc {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+  .meter-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: auto;
+  }
+  .meter-fill { height: 100%; border-radius: 3px; }
+
+  .spec-detail {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--secondary);
+    border-left: 3px solid var(--chart-1);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .spec-detail { grid-template-columns: 1fr; }
+  }
+  .kv-list { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+  .kv-row { display: flex; gap: 6px; }
+  .kv-k { color: var(--muted-foreground); font-weight: 600; flex-shrink: 0; }
+
+  /* Pill Switchers */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--foreground);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--ring); }
+  .pill.active {
+    background: color-mix(in srgb, var(--chart-1) 18%, var(--card));
+    border-color: var(--chart-1);
+    color: var(--chart-1);
+  }
+  .pill .dot-badge {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* Diagram container */
+  .svg-stage {
+    width: 100%;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px;
+    overflow-x: auto;
+  }
+  .svg-stage svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  /* Two-col & Three-col grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .mini-card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mini-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .t1 { background: color-mix(in srgb, var(--chart-1) 18%, transparent); color: var(--chart-1); }
+  .t2 { background: color-mix(in srgb, var(--chart-2) 18%, transparent); color: var(--chart-2); }
+  .t3 { background: color-mix(in srgb, var(--chart-3) 18%, transparent); color: var(--chart-3); }
+  .t4 { background: color-mix(in srgb, var(--chart-4) 18%, transparent); color: var(--chart-4); }
+  .t5 { background: color-mix(in srgb, var(--chart-5) 18%, transparent); color: var(--chart-5); }
+  .tok { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
+  .twarn { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
+
+  .code-block {
+    background: var(--code-background, var(--secondary));
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+  }
+
+  /* Tables */
+  .tbl-wrap { width: 100%; overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 700;
+    color: var(--muted-foreground);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .callout {
+    padding: 11px 13px;
+    border-radius: calc(var(--radius, 10px) - 2px);
+    background: color-mix(in srgb, var(--info, var(--chart-1)) 11%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--info, var(--chart-1)) 32%, var(--border));
+    font-size: 12px;
+  }
+  .callout strong { color: var(--foreground); }
+
+  /* Bar comparison */
+  .bar-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 38px;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .bar-track {
+    height: 7px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-val { height: 100%; border-radius: 4px; }
+
+  /* Toggle Switch */
+  .seg-ctrl {
+    display: inline-flex;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg-btn.active {
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  }
+
+  .bullets {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .muted { color: var(--muted-foreground); }
+  .hl { color: var(--chart-1); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Standalone Header -->
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">2026 主流 Agent 架构全景指南</h1>
+      <p class="page-desc">从确定性 Workflow 到 Agentic RL · 涵盖单/多智能体拓扑、MCP/A2A 协议栈、CV 视觉代理与图像取证 Agent（ForgeryVCR）映射</p>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button">切换深/浅色</button>
+  </header>
+
+  <!-- Main Navigation -->
+  <div class="nav-bar" role="tablist">
+    <button class="nav-btn active" data-tab="overview">1. 全景与四层栈</button>
+    <button class="nav-btn" data-tab="single">2. 单体六大模式</button>
+    <button class="nav-btn" data-tab="multi">3. 多体与协议栈</button>
+    <button class="nav-btn" data-tab="frontier">4. RL 与 CV 代理</button>
+    <button class="nav-btn" data-tab="forensic">5. 取证 Agent 升级</button>
+  </div>
+
+  <!-- ================= TAB 1: OVERVIEW ================= -->
+  <section class="panel active" id="tab-overview">
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">Agent 自主性光谱：从确定性工作流到端到端 Agentic RL</h3>
+        <span class="box-sub">点击下方任意阶段查看核心机制与选型建议</span>
+      </div>
+      <div class="spec-grid" id="spec-grid">
+        <div class="spec-card active" data-stage="0">
+          <span class="spec-lvl" style="color:var(--chart-2)">L1 · Workflow</span>
+          <h4 class="spec-name">确定性工作流</h4>
+          <p class="spec-desc">代码写死路径：串联、路由、并行、评审循环</p>
+          <div class="meter-bar"><div class="meter-fill" style="width:22%;background:var(--chart-2)"></div></div>
+        </div>
+        <div class="spec-card" data-stage="1">
+          <span class="spec-lvl" style="color:var(--chart-1)">L2 · Single Agent</span>
+          <h4 class="spec-name">单智能体闭环</h4>
+          <p class="spec-desc">ReAct / CodeAct / Plan-Execute / Reflexion / LATS</p>
+          <div class="meter-bar"><div class="meter-fill" style="width:55%;background:var(--chart-1)"></div></div>
+        </div>
+        <div class="spec-card" data-stage="2">
+          <span class="spec-lvl" style="color:var(--chart-3)">L3 · Multi-Agent</span>
+          <h4 class="spec-name">多智能体编排</h4>
+          <p class="spec-desc">Supervisor / Handoffs / 层级团队 / 对抗辩论</p>
+          <div class="meter-bar"><div class="meter-fill" style="width:82%;background:var(--chart-3)"></div></div>
+        </div>
+        <div class="spec-card" data-stage="3">
+          <span class="spec-lvl" style="color:var(--chart-4)">L4 · Agentic RL</span>
+          <h4 class="spec-name">内化策略原生代理</h4>
+          <p class="spec-desc">多轮 POMDP + GRPO + Thinking with Images</p>
+          <div class="meter-bar"><div class="meter-fill" style="width:100%;background:var(--chart-4)"></div></div>
+        </div>
+      </div>
+      <div class="spec-detail" id="spec-detail"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">2026 现代生产级 Agent 四层系统栈</h3>
+        <span class="box-sub">模型能力、上下文记忆、状态图编排与标准协议已形成正交分层</span>
+      </div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 680 250" width="680" height="250" aria-label="2026 Agent Four-Layer Stack">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+            </marker>
+          </defs>
+          <!-- Layer 1 -->
+          <rect x="16" y="12" width="648" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+          <text x="32" y="33" fill="var(--chart-1)" font-size="12" font-weight="700">L4 认知决策层（Brain / Policy）</text>
+          <text x="32" y="50" fill="var(--muted-foreground)" font-size="11">LLM / MLLM · Reasoning CoT · Tool-Integrated Reasoning (TIR) · Agentic RL (GRPO / ASPO) · 自适应停止</text>
+          <rect x="556" y="23" width="96" height="24" rx="5" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="604" y="39" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">决策与策略</text>
+
+          <!-- Layer 2 -->
+          <rect x="16" y="72" width="648" height="48" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+          <text x="32" y="93" fill="var(--chart-2)" font-size="12" font-weight="700">L3 编排与控制层（Stateful Graph &amp; Control）</text>
+          <text x="32" y="110" fill="var(--muted-foreground)" font-size="11">有环状态图（LangGraph）· Checkpointing 断点恢复 · 预算控制（Token/步数上限）· Human-in-the-Loop</text>
+          <rect x="556" y="83" width="96" height="24" rx="5" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="604" y="99" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">循环与容错</text>
+
+          <!-- Layer 3 -->
+          <rect x="16" y="132" width="648" height="48" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5"/>
+          <text x="32" y="153" fill="var(--chart-3)" font-size="12" font-weight="700">L2 上下文工程与三层记忆（Context Engineering &amp; Memory）</text>
+          <text x="32" y="170" fill="var(--muted-foreground)" font-size="11">Working（当前步）· Episodic（成败与反思日志）· Semantic（向量知识库）· 压缩剪枝</text>
+          <rect x="556" y="143" width="96" height="24" rx="5" fill="var(--secondary)" stroke="var(--border)"/>
+          <text x="604" y="159" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">防上下文腐烂</text>
+
+          <!-- Layer 4 -->
+          <rect x="16" y="192" width="316" height="46" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5"/>
+          <text x="32" y="212" fill="var(--chart-4)" font-size="12" font-weight="700">L1-纵轴：MCP 工具协议 + 代码沙盒</text>
+          <text x="32" y="228" fill="var(--muted-foreground)" font-size="10.5">USB-C 式工具接入 · Python/Docker 沙盒 · 视觉取证算子</text>
+
+          <rect x="348" y="192" width="316" height="46" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5"/>
+          <text x="364" y="212" fill="var(--chart-5)" font-size="12" font-weight="700">L1-横轴：A2A 代理通信协议</text>
+          <text x="364" y="228" fill="var(--muted-foreground)" font-size="10.5">Agent Card 能力发现 · 跨框架有状态 Task 协作</text>
+
+          <!-- Vertical arrows -->
+          <line x1="340" y1="60" x2="340" y2="71" stroke="var(--muted-foreground)" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <line x1="340" y1="120" x2="340" y2="131" stroke="var(--muted-foreground)" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <line x1="190" y1="180" x2="190" y2="191" stroke="var(--muted-foreground)" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <line x1="490" y1="180" x2="490" y2="191" stroke="var(--muted-foreground)" stroke-width="1.3" marker-end="url(#arr1)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>工程与科研的黄金铁律（Anthropic &amp; 顶会共识）：</strong>能用确定性 <strong>Workflow</strong> 稳定解决的不要强上自主 Agent；能用<strong>单智能体 + 优质工具</strong>解决的不要强上多智能体（多智能体会带来 10×–15× Token 放大与错误级联）；只有当任务存在<strong>信息不完备、必须边看反馈边改策略</strong>（如局部图像篡改主动探测）时，自主闭环 Agent 才具有不可替代的收益。
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: SINGLE AGENT ================= -->
+  <section class="panel" id="tab-single">
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">单智能体六大主流模式（交互式拓扑拆解）</h3>
+        <span class="box-sub">点击不同模式，实时切换数据流拓扑图、执行轨迹与 CV/取证映射</span>
+      </div>
+      <div class="pills" id="single-pills">
+        <button class="pill active" data-pattern="react"><span class="dot-badge" style="background:var(--chart-1)"></span>ReAct（ForgeryVCR）</button>
+        <button class="pill" data-pattern="codeact"><span class="dot-badge" style="background:var(--chart-3)"></span>CodeAct（DeepEyesV2）</button>
+        <button class="pill" data-pattern="plan"><span class="dot-badge" style="background:var(--chart-2)"></span>Plan-and-Execute</button>
+        <button class="pill" data-pattern="reflexion"><span class="dot-badge" style="background:var(--chart-4)"></span>Reflexion / 评审优化</button>
+        <button class="pill" data-pattern="lats"><span class="dot-badge" style="background:var(--chart-5)"></span>LATS / 树搜索</button>
+        <button class="pill" data-pattern="workflow"><span class="dot-badge" style="background:var(--muted-foreground)"></span>Workflow / Routing</button>
+      </div>
+
+      <div class="svg-stage" id="single-svg"></div>
+
+      <div class="grid-2" style="margin-top:12px" id="single-meta"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">六大模式核心权衡速查表</h3>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>架构模式</th>
+              <th>控制流归属</th>
+              <th>核心优势</th>
+              <th>主要短板</th>
+              <th>CV / 取证对应代表</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Workflow / Routing</strong></td>
+              <td>开发者代码写死</td>
+              <td>延迟最低、结果可控、极易复现</td>
+              <td>无法根据中间观测动态改策略</td>
+              <td>FLAME、FakeShield、IFDL-VLM</td>
+            </tr>
+            <tr>
+              <td><strong>ReAct</strong></td>
+              <td>模型逐轮自主决定</td>
+              <td>极度灵活，适合开放式证据探索</td>
+              <td>走一步看一步、易漂移、缺全局预算控制</td>
+              <td><strong>ForgeryVCR</strong>、Mini-o3、Pixel-Reasoner</td>
+            </tr>
+            <tr>
+              <td><strong>CodeAct</strong></td>
+              <td>模型写代码自主执行</td>
+              <td>支持循环/条件/任意算子组合，省多轮 Token</td>
+              <td>依赖安全沙盒，冷启动与错误处理复杂</td>
+              <td><strong>DeepEyesV2</strong>、ForenAgent</td>
+            </tr>
+            <tr>
+              <td><strong>Plan-and-Execute</strong></td>
+              <td>先全局规划再分步执行</td>
+              <td>长程不跑偏，可由小模型执行子步骤</td>
+              <td>初始计划出错时重规划成本高</td>
+              <td>分阶段探测调度器（预算规划）</td>
+            </tr>
+            <tr>
+              <td><strong>Reflexion</strong></td>
+              <td>生成 ↔ 验证/反思闭环</td>
+              <td>显著降幻觉、支持错题/冲突自我修正</td>
+              <td>延迟与 Token 翻倍，需可靠 Verifier</td>
+              <td>像素掩码不确定性回注精修</td>
+            </tr>
+            <tr>
+              <td><strong>LATS / Tree Search</strong></td>
+              <td>MCTS 多路径探索+回溯</td>
+              <td>Test-time Compute 换取极高复杂任务上限</td>
+              <td>推理开销极大，单卡吞吐受限</td>
+              <td>CVSearch（树搜索+剪枝）、Agent Q</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: MULTI-AGENT & PROTOCOLS ================= -->
+  <section class="panel" id="tab-multi">
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">多智能体（Multi-Agent）四大拓扑与编排</h3>
+        <span class="box-sub">点击切换拓扑，观察控制流与协作代价</span>
+      </div>
+      <div class="pills" id="multi-pills">
+        <button class="pill active" data-topo="supervisor">Supervisor 主管-工人</button>
+        <button class="pill" data-topo="handoff">Handoffs / Swarm 去中心化</button>
+        <button class="pill" data-topo="hierarchical">Hierarchical 层级团队</button>
+        <button class="pill" data-topo="debate">Debate 对抗辩论/仲裁</button>
+      </div>
+      <div class="svg-stage" id="multi-svg"></div>
+      <div class="grid-2" style="margin-top:10px" id="multi-meta"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-head">
+          <h3 class="box-title">协议层正交分工：MCP vs A2A</h3>
+        </div>
+        <div class="kv-list">
+          <div class="mini-card">
+            <div class="mini-title">MCP（Model Context Protocol）<span class="tag t1">纵向 · 工具轴</span></div>
+            <p class="box-sub">由 Anthropic 发起并纳入 Linux 基金会，被称为 <strong>AI 工具的 USB-C 接口</strong>。通过 JSON-RPC 标准化单个 Agent 对外部工具、文件系统、数据库、取证算子服务的调用（<code>tools/list</code>、<code>tools/call</code>）。</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">A2A（Agent-to-Agent Protocol）<span class="tag t4">横向 · 协作轴</span></div>
+            <p class="box-sub">由 Google 发起并与 ACP 汇流至 Linux 基金会。通过 <strong>Agent Card</strong> 声明身份与能力，以有状态 <strong>Task 生命周期</strong>（submitted → working → completed）连接跨团队、跨框架的独立智能体。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h3 class="box-title">三层记忆与上下文工程（Context Engineering）</h3>
+        </div>
+        <div class="kv-list">
+          <div class="mini-card">
+            <div class="mini-title">1. Working Memory（工作记忆）<span class="tag t2">瞬态</span></div>
+            <p class="box-sub">当前活跃上下文窗口：目标、当前探测步、最新视觉观测图与中间变量。</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">2. Episodic Memory（情景记忆）<span class="tag t3">回合日志</span></div>
+            <p class="box-sub">记录每次工具调用成败、报错特征、冲突反思轨迹，防止 Agent 重复踩坑。</p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">3. Semantic Memory（语义记忆）<span class="tag t5">长期知识</span></div>
+            <p class="box-sub">向量库/领域知识图谱 + <strong>上下文压缩与来源标注（Lineage Tagging）</strong>，对抗长对话“上下文腐烂”。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">2026 主流工程编排框架定位</h3>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mini-title">LangGraph <span class="tag t1">有环状态图</span></div>
+          <p class="box-sub">用 Typed State + Nodes + Conditional Edges 显式建模循环、断点持久化（Checkpointing）与人工审批，生产可控性最高。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">OpenAI Agents SDK <span class="tag t2">轻量 Handoffs</span></div>
+          <p class="box-sub">极简原语（Agent + Instructions + Tools + 原生 Handoff 函数）+ 内置 Session 自动上下文压缩，样板代码最少。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">Microsoft Agent Framework <span class="tag t3">企业融合</span></div>
+          <p class="box-sub">整合原 AutoGen（事件驱动多代理）与 Semantic Kernel，原生支持顺序/并发/Handoff/群聊与 OpenTelemetry 可观测性。</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">CrewAI <span class="tag t4">角色化团队</span></div>
+          <p class="box-sub">以“角色人设 + 任务目标”快速拼装业务流程 Crew，原型搭建快，适合清晰组织分工场景。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: FRONTIER & CV AGENTS ================= -->
+  <section class="panel" id="tab-frontier">
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">2025–2026 学术界核心范式跃迁：从 Prompt 驱动到 Agentic RL</h3>
+        <div class="seg-ctrl" id="paradigm-toggle">
+          <button class="seg-btn active" data-mode="rl">RL 内化型 Agentic MLLM（顶会主流）</button>
+          <button class="seg-btn" data-mode="prompt">Prompt 工程型 Agent</button>
+        </div>
+      </div>
+      <div id="paradigm-content"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="box">
+        <span class="tag t1">支柱 1 · 大脑进化</span>
+        <h4 style="margin:8px 0 6px;font-size:13.5px">Agentic RL（多轮 POMDP）</h4>
+        <ul class="bullets muted">
+          <li>从单轮文本 RLHF 升级为多轮环境交互 POMDP 优化</li>
+          <li>主流算法：<strong>GRPO / ASPO / 分层 RL</strong></li>
+          <li>核心难题：长程稀疏奖励下的<strong>信用分配（Credit Assignment）</strong>，催生步骤级奖励（Process RM / ToolRM）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag t2">支柱 2 · 能力破界</span>
+        <h4 style="margin:8px 0 6px;font-size:13.5px">Tool-Integrated Reasoning</h4>
+        <ul class="bullets muted">
+          <li>理论核心：<strong>Support Expansion（支撑集扩展）</strong>，让模型突破纯文本/低分辨率感知上限</li>
+          <li>把算术、代码、频域/噪声检测外包给确定性工具</li>
+          <li>代表演进：从静态调 API 到 RL 自适应决定“何时调、调几次”</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag t3">支柱 3 · 视觉画布</span>
+        <h4 style="margin:8px 0 6px;font-size:13.5px">Thinking with Images</h4>
+        <ul class="bullets muted">
+          <li><strong>工具驱动探索</strong>：Zoom-In / Crop / 视觉搜索（ForgeryVCR、Mini-o3）</li>
+          <li><strong>编程视觉操作</strong>：写 Python 加工图像（DeepEyesV2、ForenAgent）</li>
+          <li><strong>内生视觉想象</strong>：交错图文思考链 iMCoT / 中间草图生成</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">CV / 多模态视觉 Agent 的两大分支对比</h3>
+      </div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mini-title">分支 A：GUI / Computer-Use Agent（操作世界）<span class="tag t4">OSWorld / UI-TARS</span></div>
+          <ul class="bullets muted">
+            <li><strong>观测空间</strong>：纯屏幕像素截图，或混合 <code>AXTree / DOM + 截图</code>（如 OmniParser）</li>
+            <li><strong>动作空间</strong>：像素坐标 <code>click(x,y) / drag / type</code>、ADB/PyAutoGUI</li>
+            <li><strong>前沿方向</strong>：显式世界模型（如 VAGEN 的状态转移建模）+ 树搜索防不可逆误操作</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">分支 B：主动视觉感知 / 取证 Agent（解构图像）<span class="tag t1">ForgeryVCR / CVSearch</span></div>
+          <ul class="bullets muted">
+            <li><strong>观测空间</strong>：原图 + 局部高分辨率裁剪图 + <strong>低层物理伪影图</strong>（ELA/FFT/噪声残差）</li>
+            <li><strong>动作空间</strong>：区域缩放 <code>Zoom-In(bbox)</code>、取证算子切换、外接 <code>SAM2</code> 像素分割</li>
+            <li><strong>核心挑战</strong>：篡改线索肉眼不可见、工具间信号常冲突、单图探测存在严格时延预算</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: FORENSIC AGENT & UPGRADE ================= -->
+  <section class="panel" id="tab-forensic">
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">从 ForgeryVCR（纯 Visual ReAct）到你的主动取证 Agent 架构演进</h3>
+        <div class="seg-ctrl" id="forensic-toggle">
+          <button class="seg-btn active" data-fmode="baseline">基线：ForgeryVCR 原版架构</button>
+          <button class="seg-btn" data-fmode="upgrade">升级：毕设/顶会目标架构</button>
+        </div>
+      </div>
+      <div class="svg-stage" id="forensic-svg"></div>
+      <div id="forensic-notes" style="margin-top:10px"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <h3 class="box-title">互动选型器：你的具体问题该用哪种 Agent 架构？</h3>
+        <span class="box-sub">点击一个典型场景，看架构选型结论</span>
+      </div>
+      <div class="pills" id="decide-pills">
+        <button class="pill active" data-case="c1">局部图像篡改主动探测（本课题）</button>
+        <button class="pill" data-case="c2">固定多步骤审稿/报告流水线</button>
+        <button class="pill" data-case="c3">数据分析/复杂图像处理脚本</button>
+        <button class="pill" data-case="c4">多领域跨团队大型自动化系统</button>
+      </div>
+      <div class="callout" id="decide-out"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  /* ---------- STANDALONE THEME TOGGLE ---------- */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  function currentTheme() {
+    const attr = root.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function updateThemeBtn() {
+    if (!themeBtn) return;
+    themeBtn.textContent = currentTheme() === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      root.setAttribute('data-theme', currentTheme() === 'dark' ? 'light' : 'dark');
+      updateThemeBtn();
+    });
+    updateThemeBtn();
+  }
+
+  /* ---------- TAB SWITCHING ---------- */
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const panels = document.querySelectorAll('.panel');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      navBtns.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+    });
+  });
+
+  /* ---------- TAB 1: SPECTRUM DETAILS ---------- */
+  const stageData = [
+    {
+      title: 'L1 · Workflow（确定性工作流：Anthropic 基线）',
+      color: 'var(--chart-2)',
+      summary: '流程分支、调用顺序与重试次数全部写在代码里，LLM 只作为节点内的推理或分类函数（如 Prompt Chaining、Routing、Parallelization）。',
+      when: '任务路径可提前枚举、强追求低延迟、高一致性与可审计性。',
+      cv: 'FLAME（LAD → 粗掩码 → SAM2.1）、FakeShield、IFDL-VLM 均属于典型确定性取证流水线。',
+      limit: '无法在运行中根据“看不清”或“探针冲突”动态追加新步骤。'
+    },
+    {
+      title: 'L2 · Single-Agent Loop（单智能体工具闭环）',
+      color: 'var(--chart-1)',
+      summary: '赋予单个 LLM/MLLM 自主权：根据环境与工具返回的最新 Observation 决定下一步调什么工具、看哪块区域以及何时停止。',
+      when: '步骤数不可预测、高度依赖中间反馈的探索型任务（检索、调试、主动视觉取证）。',
+      cv: 'ForgeryVCR（Visual ReAct）、DeepEyesV2（Visual CodeAct）、CVSearch（Tree Search）。',
+      limit: '纯 Prompt 驱动容易陷入死循环或上下文漂移，需要步数预算与验证器兜底。'
+    },
+    {
+      title: 'L3 · Multi-Agent Orchestration（多智能体编排）',
+      color: 'var(--chart-3)',
+      summary: '按职责拆分为 Supervisor、Specialist Workers、Critic/Arbiter，借助 LangGraph 状态图或 A2A 协议协同完成超复杂或可并行任务。',
+      when: '单上下文窗口装不下、子任务天然可并行，或需要“对抗辩论/独立仲裁”降幻觉。',
+      cv: 'UniShield（多代理协同检测定位）；取证场景中可拆分“探针专家”与“冲突仲裁器”。',
+      limit: 'Token 开销常放大 10×–15×，且跨代理交接容易丢失底层细节与放大误差。'
+    },
+    {
+      title: 'L4 · Native Agentic RL（原生内化策略代理）',
+      color: 'var(--chart-4)',
+      summary: '不再仅靠外部 Prompt 哄模型调工具，而是把多轮工具交互建模为 POMDP，通过 SFT + GRPO/ASPO 强化学习把规划、缩放、纠错内化进模型权重。',
+      when: '希望 4B–8B 小模型在单卡上也能稳定执行多轮工具调用，或冲击顶会方法创新。',
+      cv: 'ForgeryVCR（Qwen3-VL-4B + GRPO）、DeepEyesV2（Qwen2.5-VL-7B + VeRL）、Mini-o3、VAGEN。',
+      limit: '多轮 RL 训练显存吃紧，奖励设计不当易引发“刷工具调用”或奖励黑客。'
+    }
+  ];
+
+  const specCards = document.querySelectorAll('.spec-card');
+  const specDetail = document.getElementById('spec-detail');
+  function renderStage(idx) {
+    const d = stageData[idx];
+    specCards.forEach(c => c.classList.toggle('active', Number(c.dataset.stage) === idx));
+    specDetail.style.borderLeftColor = d.color;
+    specDetail.innerHTML = `
+      <div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:4px">${d.title}</div>
+        <div class="muted" style="font-size:12px">${d.summary}</div>
+      </div>
+      <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">何时选用：</span><span>${d.when}</span></div>
+        <div class="kv-row"><span class="kv-k">CV/取证例：</span><span>${d.cv}</span></div>
+        <div class="kv-row"><span class="kv-k">核心边界：</span><span class="muted">${d.limit}</span></div>
+      </div>
+    `;
+  }
+  specCards.forEach(c => c.addEventListener('click', () => renderStage(Number(c.dataset.stage))));
+  renderStage(0);
+
+  /* ---------- TAB 2: SINGLE AGENT PATTERNS ---------- */
+  const singlePatterns = {
+    react: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-1)"/></marker></defs>
+        <rect x="14" y="60" width="96" height="46" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.4"/>
+        <text x="62" y="80" text-anchor="middle" fill="var(--foreground)" font-size="11.5" font-weight="700">输入图像</text>
+        <text x="62" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Initial Obs</text>
+
+        <rect x="144" y="52" width="142" height="62" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.8"/>
+        <text x="215" y="75" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">MLLM 策略大脑</text>
+        <text x="215" y="92" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">Thought → 选工具/停止</text>
+        <text x="215" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">(&lt;think&gt; + &lt;tool_call&gt;)</text>
+
+        <rect x="334" y="18" width="146" height="48" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="407" y="39" text-anchor="middle" fill="var(--chart-2)" font-size="11.5" font-weight="700">外部工具执行器</text>
+        <text x="407" y="55" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">ELA / FFT / NPP / Zoom-In</text>
+
+        <rect x="334" y="108" width="146" height="46" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5"/>
+        <text x="407" y="128" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">视觉观测回注</text>
+        <text x="407" y="144" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">新取证图 / 局部高清块</text>
+
+        <rect x="526" y="60" width="120" height="46" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="586" y="80" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">自主终止输出</text>
+        <text x="586" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">真伪 + BBox → SAM2</text>
+
+        <line x1="110" y1="83" x2="142" y2="83" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#ar-r)"/>
+        <path d="M286 70 L332 45" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#ar-r)"/>
+        <line x1="407" y1="66" x2="407" y2="106" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#ar-r)"/>
+        <path d="M334 131 L215 131 L215 116" fill="none" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-r)"/>
+        <line x1="286" y1="83" x2="524" y2="83" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#ar-r)"/>
+        <text x="498" y="76" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">证据充分</text>
+        <text x="272" y="146" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">多轮循环（如 max 8 turns）</text>
+      </svg>`,
+      trace: `Turn 1: [Image] → <think>人物边缘光照可疑</think>
+        <tool_call>{"name":"ELA"}</tool_call>
+Obs 1:  <tool_response>[ELA_map.png]</tool_response>
+Turn 2: <think>右上角压缩残差异常，放大核实</think>
+        <tool_call>{"name":"Zoom-In","bbox":[410,90,620,310]}</tool_call>
+Obs 2:  <tool_response>[crop_hd.png]</tool_response>
+Turn 3: <answer>Tampered, bbox=[428,105,602,295]</answer> → SAM2`,
+      pros: '最自然地实现“边看边查”；工具集固定时极易做 SFT/GRPO 强化学习（如 ForgeryVCR 4B 模型即可稳定掌握）。',
+      cons: '缺乏全局规划与预算意识，长轮次后上下文变长容易注意力分散；单向后处理（如 SAM2）误差无法回传。',
+      cv: 'ForgeryVCR（ACM MM 2026 Oral）、Mini-o3（ICLR 2026）、Pixel-Reasoner（NeurIPS 2025）均为 RL 强化的 Visual ReAct。'
+    },
+    codeact: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-3)"/></marker></defs>
+        <rect x="16" y="56" width="144" height="58" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.8"/>
+        <text x="88" y="79" text-anchor="middle" fill="var(--chart-3)" font-size="12" font-weight="700">Agent 编写代码</text>
+        <text x="88" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">Python 替代 JSON 工具</text>
+
+        <rect x="210" y="24" width="210" height="56" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="315" y="47" text-anchor="middle" fill="var(--chart-1)" font-size="11.5" font-weight="700">安全代码沙盒（Docker / Jupyter）</text>
+        <text x="315" y="64" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">OpenCV / SciPy / FFT / 多步循环与绘图</text>
+
+        <rect x="210" y="106" width="210" height="48" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="315" y="127" text-anchor="middle" fill="var(--chart-2)" font-size="11.5" font-weight="700">执行输出 / 报错 / 生成图回注</text>
+        <text x="315" y="143" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">stdout + 图像帧 + Traceback 自修复</text>
+
+        <rect x="476" y="56" width="168" height="58" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="560" y="79" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">综合推理与定位输出</text>
+        <text x="560" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">可动态调用任意库/SAM2</text>
+
+        <path d="M160 72 L208 54" fill="none" stroke="var(--chart-3)" stroke-width="1.5" marker-end="url(#ar-c)"/>
+        <line x1="315" y1="80" x2="315" y2="104" stroke="var(--chart-3)" stroke-width="1.5" marker-end="url(#ar-c)"/>
+        <path d="M210 130 L88 130 L88 116" fill="none" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-c)"/>
+        <path d="M420 58 L474 78" fill="none" stroke="var(--chart-3)" stroke-width="1.5" marker-end="url(#ar-c)"/>
+        <text x="148" y="145" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">出错自动 debug / 调参重算</text>
+      </svg>`,
+      trace: `Turn 1: <think>常规 ELA 对比度偏弱，写代码做多质量因子差分+高频滤波</think>
+        \`\`\`python
+        diff = ela_residual(img, q=85) - ela_residual(img, q=95)
+        crop = img.crop((320, 140, 580, 400))
+        save_side_by_side(diff, crop, "probe1.png")
+        \`\`\`
+Obs 1:  [probe1.png] + std_ratio=3.42 (异常显著)
+Turn 2: 结合统计量与高清局部图确认篡改并调用 SAM2 精割`,
+      pros: '动作空间无限扩展：一次代码块可串联裁剪、滤波、统计检验与画图，大幅减少往返轮次与 JSON 胶水代码。',
+      cons: '必须隔离沙盒防止安全风险；对小模型代码生成能力要求高，容易出现语法/路径报错拖慢单图延迟。',
+      cv: 'DeepEyesV2（ICLR 2026，代码沙盒+搜索统一循环）、ForenAgent（ECCV 2026，Code-in-the-Loop 取证）。'
+    },
+    plan: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-2)"/></marker></defs>
+        <rect x="16" y="54" width="138" height="60" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <text x="85" y="78" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="700">Planner 规划器</text>
+        <text x="85" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">拆解有序步骤与预算</text>
+
+        <rect x="196" y="22" width="234" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="313" y="42" text-anchor="middle" fill="var(--chart-1)" font-size="11.5" font-weight="700">任务队列（Step 1 → Step 2 → Step K）</text>
+        <text x="313" y="58" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">宏观路径清晰 · 显式成本上限</text>
+
+        <rect x="196" y="102" width="234" height="50" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5"/>
+        <text x="313" y="123" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">Executor 执行器（可轻量/无 LLM）</text>
+        <text x="313" y="139" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">按步调用算子并收集结构化证据</text>
+
+        <rect x="478" y="54" width="166" height="60" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="561" y="78" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">Re-planner / 汇总器</text>
+        <text x="561" y="96" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">达标则结束，异常则重规划</text>
+
+        <path d="M154 70 L194 48" fill="none" stroke="var(--chart-2)" stroke-width="1.5" marker-end="url(#ar-p)"/>
+        <line x1="313" y1="70" x2="313" y2="100" stroke="var(--chart-2)" stroke-width="1.5" marker-end="url(#ar-p)"/>
+        <path d="M430 124 L476 92" fill="none" stroke="var(--chart-2)" stroke-width="1.5" marker-end="url(#ar-p)"/>
+        <path d="M561 114 L561 164 L85 164 L85 116" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-p)"/>
+        <text x="320" y="159" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">若证据不足或出现冲突 → 触发动态 Re-plan</text>
+      </svg>`,
+      trace: `Plan (Budget=3):
+  [1] 全局低成本粗扫 (ELA + 频域) 锁定 Top-2 可疑框
+  [2] 对置信度最高框做 2× 原图 Zoom-In + 噪声残差核验
+  [3] 若两探针一致则交 SAM2 输出；否则消耗第 3 步做跨区域对比
+Execute → Step 1 完成 → Step 2 发现冲突 → Re-plan 追加局部噪声对比`,
+      pros: '解耦“宏观规划”与“微观执行”，显著减少大模型反复思考的延迟，天然适合显式预算（Budget-Constrained）调度。',
+      cons: '如果第一步全局看图漏掉了极小篡改区域，初始计划就可能偏航，高度依赖 Re-plan 触发条件设计。',
+      cv: '极度契合你任务书难点一：“探测次数受限条件下的最优探测顺序与范围规划”。'
+    },
+    reflexion: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-4)"/></marker></defs>
+        <rect x="20" y="54" width="150" height="58" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.6"/>
+        <text x="95" y="77" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">Generator / Actor</text>
+        <text x="95" y="95" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">输出初判、BBox 与掩码</text>
+
+        <rect x="234" y="54" width="174" height="58" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.8"/>
+        <text x="321" y="77" text-anchor="middle" fill="var(--chart-4)" font-size="12" font-weight="700">Evaluator / Reflector</text>
+        <text x="321" y="95" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">查边界不确定性 &amp; 证据冲突</text>
+
+        <rect x="112" y="130" width="236" height="36" rx="7" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <text x="230" y="152" text-anchor="middle" fill="var(--chart-3)" font-size="11" font-weight="700">Episodic Memory（反思与冲突记录）</text>
+
+        <rect x="476" y="54" width="164" height="58" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="558" y="77" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">通过验证 · 最终输出</text>
+        <text x="558" y="95" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">高置信精修 Mask + 证据链</text>
+
+        <line x1="170" y1="83" x2="232" y2="83" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#ar-x)"/>
+        <line x1="408" y1="83" x2="474" y2="83" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#ar-x)"/>
+        <path d="M321 112 L321 128" fill="none" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#ar-x)"/>
+        <path d="M112 148 L95 148 L95 114" fill="none" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-x)"/>
+        <text x="441" y="75" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">Pass</text>
+        <text x="364" y="124" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">Fail / 存疑</text>
+      </svg>`,
+      trace: `Draft 1:  BBox=[120,80,310,260] → SAM2 Mask (边界熵=0.41 偏高)
+Reflect:  [冲突警告] ELA 在左边界无响应，但噪声残差强烈；掩码外溢到背景
+Memory:   写入“左边界过分割，需改用高频/噪声探针局部复核”
+Draft 2:  Zoom-In 左边界 + 负样本点提示 SAM2 → 精修 Mask (IoU +12%)`,
+      pros: '通过语言/数值级“反思反馈”实现自我纠错，特别擅长修复初判幻觉与边界粗定位误差。',
+      cons: '若 Evaluator 本身判断不准，可能把对的结果改错（过度反思）；多轮复核增加推理耗时。',
+      cv: '正是 ForgeryVCR 缺失的关键一环：把 SAM2 输出掩码质量回注给 Agent 形成真正的像素级闭环。'
+    },
+    lats: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-5)"/></marker></defs>
+        <rect x="260" y="10" width="140" height="34" rx="7" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.8"/>
+        <text x="330" y="31" text-anchor="middle" fill="var(--chart-5)" font-size="11.5" font-weight="700">Root：全图初始状态</text>
+
+        <rect x="26" y="72" width="182" height="36" rx="7" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+        <text x="117" y="94" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">分支 A：区域 1 (V=0.21 剪枝)</text>
+
+        <rect x="239" y="72" width="182" height="36" rx="7" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.8"/>
+        <text x="330" y="94" text-anchor="middle" fill="var(--chart-1)" font-size="10.5" font-weight="700">分支 B：区域 2 (V=0.84 展开)</text>
+
+        <rect x="452" y="72" width="182" height="36" rx="7" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+        <text x="543" y="94" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">分支 C：区域 3 (V=0.45 待定)</text>
+
+        <rect x="174" y="132" width="144" height="34" rx="7" fill="var(--card)" stroke="var(--success)" stroke-width="1.6"/>
+        <text x="246" y="153" text-anchor="middle" fill="var(--success)" font-size="10.5" font-weight="700">B1：FFT+Zoom (确认篡改)</text>
+
+        <rect x="342" y="132" width="144" height="34" rx="7" fill="var(--card)" stroke="var(--border)" stroke-width="1.3"/>
+        <text x="414" y="153" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">B2：ELA 核验 (回溯更新)</text>
+
+        <line x1="290" y1="44" x2="145" y2="70" stroke="var(--muted-foreground)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <line x1="330" y1="44" x2="330" y2="70" stroke="var(--chart-5)" stroke-width="1.6" marker-end="url(#ar-l)"/>
+        <line x1="370" y1="44" x2="515" y2="70" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+        <line x1="305" y1="108" x2="255" y2="130" stroke="var(--chart-5)" stroke-width="1.6" marker-end="url(#ar-l)"/>
+        <line x1="355" y1="108" x2="405" y2="130" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+      </svg>`,
+      trace: `MCTS Cycle:
+  1. Selection:   按 UCT 选中高异常得分/高不确定性区域分支 B
+  2. Expansion:   并行派生多个探测动作（Zoom-In / FFT / 噪声）
+  3. Evaluation:  价值函数打分（异常显著度 + 语义一致度）
+  4. Backprop:    回传分值，剪掉低价值区域 A，必要时回溯至 C`,
+      pros: '允许同时探索多条视觉假设并支持“走错回溯”，是 Test-time Compute 换取高精度上限的终极形态。',
+      cons: '计算与显存开销随分支因子指数增长；在 24–48GB 单卡实时取证中必须配强剪枝策略（否则单图耗时过长）。',
+      cv: 'CVSearch（ICML 2026，认知视觉搜索 + 分支剪枝）、ZoomEye（树状缩放探索）、Agent Q（MCTS GUI 代理）。'
+    },
+    workflow: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="ar-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--muted-foreground)"/></marker></defs>
+        <rect x="20" y="64" width="122" height="48" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="81" y="85" text-anchor="middle" fill="var(--foreground)" font-size="11.5" font-weight="700">入口 Router</text>
+        <text x="81" y="101" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">按图像类型分流</text>
+
+        <rect x="190" y="22" width="196" height="40" rx="7" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.4"/>
+        <text x="288" y="46" text-anchor="middle" fill="var(--chart-2)" font-size="11" font-weight="600">路径 A：传统篡改专用流</text>
+
+        <rect x="190" y="70" width="196" height="40" rx="7" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.4"/>
+        <text x="288" y="94" text-anchor="middle" fill="var(--chart-1)" font-size="11" font-weight="600">路径 B：AI 局部编辑专用流</text>
+
+        <rect x="190" y="118" width="196" height="40" rx="7" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <text x="288" y="142" text-anchor="middle" fill="var(--chart-3)" font-size="11" font-weight="600">路径 C：低置信度人工/重扫流</text>
+
+        <rect x="442" y="64" width="198" height="48" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="541" y="85" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">固定后处理与融合输出</text>
+        <text x="541" y="101" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">确定性延迟 · 零死循环风险</text>
+
+        <path d="M142 82 L188 44" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+        <line x1="142" y1="88" x2="188" y2="90" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+        <path d="M142 96 L188 136" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+        <path d="M386 42 L440 80" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+        <line x1="386" y1="90" x2="440" y2="88" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+        <path d="M386 138 L440 96" fill="none" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#ar-w)"/>
+      </svg>`,
+      trace: `if router.classify(img) == "AI_inpaint":
+    mask = flame_sam2(img)
+elif router.classify(img) == "Traditional_splice":
+    mask = noise_rgb_dual_stream(img)
+return postprocess(mask)   # 全程确定性代码控制`,
+      pros: '最稳、最快、成本完全可预测，是生产系统与论文消融实验里必不可少的“非自主对照基线”。',
+      cons: '没有真正的主动探测能力：面对复杂混合篡改或细微局部伪影时，无法按中间证据调整策略。',
+      cv: 'FLAME（ICML 2026）、FakeShield（ICLR 2025）、IFDL-VLM（CVPR 2026 Findings）。'
+    }
+  };
+
+  const sPills = document.querySelectorAll('#single-pills .pill');
+  const sSvg = document.getElementById('single-svg');
+  const sMeta = document.getElementById('single-meta');
+  function renderSingle(key) {
+    const p = singlePatterns[key];
+    sPills.forEach(b => b.classList.toggle('active', b.dataset.pattern === key));
+    sSvg.innerHTML = p.svg;
+    sMeta.innerHTML = `
+      <div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px">典型执行轨迹（Trace）</div>
+        <pre class="code-block">${p.trace}</pre>
+      </div>
+      <div class="kv-list" style="justify-content:space-between">
+        <div class="mini-card">
+          <div class="mini-title">核心优势 <span class="tag tok">Pro</span></div>
+          <div class="muted" style="font-size:12px">${p.pros}</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">主要瓶颈 <span class="tag twarn">Con</span></div>
+          <div class="muted" style="font-size:12px">${p.cons}</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">CV / 取证映射 <span class="tag t1">Domain</span></div>
+          <div style="font-size:12px">${p.cv}</div>
+        </div>
+      </div>
+    `;
+  }
+  sPills.forEach(b => b.addEventListener('click', () => renderSingle(b.dataset.pattern)));
+  renderSingle('react');
+
+  /* ---------- TAB 3: MULTI-AGENT TOPOLOGIES ---------- */
+  const multiTopos = {
+    supervisor: {
+      svg: `
+      <svg viewBox="0 0 660 155" width="660" height="155">
+        <defs><marker id="am1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-1)"/></marker></defs>
+        <rect x="242" y="12" width="176" height="44" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.8"/>
+        <text x="330" y="32" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">Supervisor 总控代理</text>
+        <text x="330" y="48" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">拆解派发 · 汇总状态 · 异常处理</text>
+
+        <rect x="34" y="96" width="166" height="44" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.4"/>
+        <text x="117" y="116" text-anchor="middle" fill="var(--chart-2)" font-size="11.5" font-weight="700">Worker A（检索/频域）</text>
+        <text x="117" y="132" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">独立上下文窗口</text>
+
+        <rect x="247" y="96" width="166" height="44" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <text x="330" y="116" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">Worker B（噪声/定位）</text>
+        <text x="330" y="132" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">独立上下文窗口</text>
+
+        <rect x="460" y="96" width="166" height="44" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.4"/>
+        <text x="543" y="116" text-anchor="middle" fill="var(--chart-4)" font-size="11.5" font-weight="700">Worker C（语义/分割）</text>
+        <text x="543" y="132" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">独立上下文窗口</text>
+
+        <line x1="275" y1="56" x2="135" y2="94" stroke="var(--chart-1)" stroke-width="1.4" marker-end="url(#am1)"/>
+        <line x1="330" y1="56" x2="330" y2="94" stroke="var(--chart-1)" stroke-width="1.4" marker-end="url(#am1)"/>
+        <line x1="385" y1="56" x2="525" y2="94" stroke="var(--chart-1)" stroke-width="1.4" marker-end="url(#am1)"/>
+      </svg>`,
+      mech: '中心主管统一接收请求、拆解为独立子任务并行派发给专家 Worker，最后汇总裁决。',
+      trade: '控制流最清晰、容错与可审计性高；但主管容易成为瓶颈，且跨 Worker 同步常带来 10×+ Token 开销。'
+    },
+    handoff: {
+      svg: `
+      <svg viewBox="0 0 660 155" width="660" height="155">
+        <defs><marker id="am2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-2)"/></marker></defs>
+        <rect x="26" y="54" width="162" height="50" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <text x="107" y="76" text-anchor="middle" fill="var(--chart-2)" font-size="11.5" font-weight="700">Agent A：初筛分诊</text>
+        <text x="107" y="93" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">transfer_to_forensic()</text>
+
+        <rect x="249" y="54" width="162" height="50" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.8"/>
+        <text x="330" y="76" text-anchor="middle" fill="var(--chart-1)" font-size="11.5" font-weight="700">Agent B：局部探测</text>
+        <text x="330" y="93" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">transfer_to_segment()</text>
+
+        <rect x="472" y="54" width="162" height="50" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.8"/>
+        <text x="553" y="76" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">Agent C：掩码精修</text>
+        <text x="553" y="93" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">或交回 Agent B 重查</text>
+
+        <line x1="188" y1="79" x2="247" y2="79" stroke="var(--chart-2)" stroke-width="1.6" marker-end="url(#am2)"/>
+        <line x1="411" y1="79" x2="470" y2="79" stroke="var(--chart-2)" stroke-width="1.6" marker-end="url(#am2)"/>
+        <path d="M553 104 L553 136 L330 136 L330 106" fill="none" stroke="var(--chart-2)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#am2)"/>
+        <text x="441" y="131" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">点对点直接交接控制权（无中心主管）</text>
+      </svg>`,
+      mech: 'OpenAI Agents SDK / Swarm 主推模式：把“移交控制权”封装为原生工具调用，各 Agent 按需点对点接力。',
+      trade: '延迟低、结构极其轻盈；但必须加最大跳数护栏，否则容易出现 A↔B 互相踢皮球死循环。'
+    },
+    hierarchical: {
+      svg: `
+      <svg viewBox="0 0 660 155" width="660" height="155">
+        <defs><marker id="am3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-3)"/></marker></defs>
+        <rect x="248" y="8" width="164" height="34" rx="7" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.8"/>
+        <text x="330" y="29" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">顶层协调器（Director）</text>
+
+        <rect x="86" y="60" width="180" height="34" rx="7" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="176" y="81" text-anchor="middle" fill="var(--chart-1)" font-size="11" font-weight="700">感知取证组 Supervisor</text>
+
+        <rect x="394" y="60" width="180" height="34" rx="7" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="484" y="81" text-anchor="middle" fill="var(--chart-2)" font-size="11" font-weight="700">语义核验组 Supervisor</text>
+
+        <rect x="26" y="114" width="136" height="32" rx="6" fill="var(--card)" stroke="var(--border)"/>
+        <text x="94" y="134" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">频域 / 噪声 Worker</text>
+        <rect x="178" y="114" width="136" height="32" rx="6" fill="var(--card)" stroke="var(--border)"/>
+        <text x="246" y="134" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">SAM2 精割 Worker</text>
+        <rect x="346" y="114" width="136" height="32" rx="6" fill="var(--card)" stroke="var(--border)"/>
+        <text x="414" y="134" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">物理光照检查 Worker</text>
+        <rect x="498" y="114" width="136" height="32" rx="6" fill="var(--card)" stroke="var(--border)"/>
+        <text x="566" y="134" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">外部事实检索 Worker</text>
+
+        <line x1="295" y1="42" x2="200" y2="58" stroke="var(--chart-3)" stroke-width="1.4" marker-end="url(#am3)"/>
+        <line x1="365" y1="42" x2="460" y2="58" stroke="var(--chart-3)" stroke-width="1.4" marker-end="url(#am3)"/>
+        <line x1="146" y1="94" x2="104" y2="112" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+        <line x1="206" y1="94" x2="238" y2="112" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+        <line x1="454" y1="94" x2="422" y2="112" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+        <line x1="514" y1="94" x2="556" y2="112" stroke="var(--muted-foreground)" stroke-width="1.3"/>
+      </svg>`,
+      mech: '模拟企业组织架构的多层管理树，每个子团队封装自己的局部上下文与私有工具，仅向上汇报结构化摘要。',
+      trade: '有效隔离上下文污染，适合超大型端到端工程；但单图取证任务中往往过重，容易被审稿人批为“过度设计”。'
+    },
+    debate: {
+      svg: `
+      <svg viewBox="0 0 660 155" width="660" height="155">
+        <defs><marker id="am4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-4)"/></marker></defs>
+        <rect x="26" y="20" width="186" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.6"/>
+        <text x="119" y="40" text-anchor="middle" fill="var(--chart-1)" font-size="11.5" font-weight="700">正方：低层信号证据代理</text>
+        <text x="119" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">ELA/FFT/噪声异常举证</text>
+
+        <rect x="26" y="92" width="186" height="46" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.6"/>
+        <text x="119" y="112" text-anchor="middle" fill="var(--chart-5)" font-size="11.5" font-weight="700">反方：语义/合理性审查代理</text>
+        <text x="119" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">质疑压缩误报/场景合理性</text>
+
+        <rect x="272" y="52" width="154" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.8"/>
+        <text x="349" y="75" text-anchor="middle" fill="var(--chart-4)" font-size="12" font-weight="700">Arbiter 仲裁者</text>
+        <text x="349" y="92" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">对比证据权重与置信度</text>
+
+        <rect x="478" y="52" width="158" height="54" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.5"/>
+        <text x="557" y="75" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">可追溯裁决结论</text>
+        <text x="557" y="92" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">若僵持则触发补测探针</text>
+
+        <path d="M212 46 L270 70" fill="none" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#am4)"/>
+        <path d="M212 114 L270 88" fill="none" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#am4)"/>
+        <line x1="426" y1="79" x2="476" y2="79" stroke="var(--chart-4)" stroke-width="1.5" marker-end="url(#am4)"/>
+        <line x1="119" y1="66" x2="119" y2="90" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      </svg>`,
+      mech: '正反角色围绕同一可疑区域分别举证和质询，交由独立的 Judge/Arbiter 裁决，非常契合“多源矛盾证据消解”。',
+      trade: '在降低误报（如高压缩真图被误判篡改）与提高可解释性上效果显著；需控制辩论轮数（1–2 轮）以控延迟。'
+    }
+  };
+
+  const mPills = document.querySelectorAll('#multi-pills .pill');
+  const mSvg = document.getElementById('multi-svg');
+  const mMeta = document.getElementById('multi-meta');
+  function renderMulti(key) {
+    const t = multiTopos[key];
+    mPills.forEach(b => b.classList.toggle('active', b.dataset.topo === key));
+    mSvg.innerHTML = t.svg;
+    mMeta.innerHTML = `
+      <div class="mini-card">
+        <div class="mini-title">协作机制</div>
+        <div class="muted" style="font-size:12px">${t.mech}</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">工程与科研权衡</div>
+        <div class="muted" style="font-size:12px">${t.trade}</div>
+      </div>
+    `;
+  }
+  mPills.forEach(b => b.addEventListener('click', () => renderMulti(b.dataset.topo)));
+  renderMulti('supervisor');
+
+  /* ---------- TAB 4: RL vs PROMPT TOGGLE ---------- */
+  const paradigmData = {
+    rl: {
+      desc: '代表 2025–2026 CVPR / ICML / ICLR / ACM MM 的主流研究范式：把工具调用与多轮探索通过 SFT + GRPO/RL 直接内化进 4B–8B 开源模型权重。',
+      bars: [
+        { k: '小模型工具稳定性', v: 92, c: 'var(--chart-1)' },
+        { k: '单图推理成本控制', v: 86, c: 'var(--chart-2)' },
+        { k: '顶会学术认可度', v: 95, c: 'var(--chart-3)' },
+        { k: '工程零训练敏捷度', v: 42, c: 'var(--chart-4)' }
+      ],
+      note: '典型案例：ForgeryVCR（Qwen3-VL-4B + GRPO）、DeepEyesV2（Qwen2.5-VL-7B + VeRL）、Mini-o3。'
+    },
+    prompt: {
+      desc: '通过外部框架（LangGraph / Agents SDK）+ 长 System Prompt 驱动 GPT/Claude/Gemini 等强闭源或大参数开源模型完成工具循环。',
+      bars: [
+        { k: '小模型工具稳定性', v: 46, c: 'var(--chart-1)' },
+        { k: '单图推理成本控制', v: 55, c: 'var(--chart-2)' },
+        { k: '顶会学术认可度', v: 52, c: 'var(--chart-3)' },
+        { k: '工程零训练敏捷度', v: 96, c: 'var(--chart-4)' }
+      ],
+      note: '顶会避坑：纯 Prompt 拼装易被批为“套壳工程”；若走免训练路线，必须有扎实的数学/策略创新（如 CVSearch 的认知搜索与剪枝理论）。'
+    }
+  };
+
+  const pBtns = document.querySelectorAll('#paradigm-toggle .seg-btn');
+  const pContent = document.getElementById('paradigm-content');
+  function renderParadigm(mode) {
+    const d = paradigmData[mode];
+    pBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    pContent.innerHTML = `
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <p style="margin:0 0 8px;font-size:12.5px">${d.desc}</p>
+          <div class="callout">${d.note}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          ${d.bars.map(b => `
+            <div class="bar-row">
+              <span class="muted">${b.k}</span>
+              <div class="bar-track"><div class="bar-val" style="width:${b.v}%;background:${b.c}"></div></div>
+              <span style="font-family:var(--font-mono,monospace);text-align:right;font-weight:600">${b.v}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+  pBtns.forEach(b => b.addEventListener('click', () => renderParadigm(b.dataset.mode)));
+  renderParadigm('rl');
+
+  /* ---------- TAB 5: FORENSIC AGENT UPGRADE ---------- */
+  const forensicModes = {
+    baseline: {
+      svg: `
+      <svg viewBox="0 0 660 175" width="660" height="175">
+        <defs><marker id="af1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--chart-1)"/></marker></defs>
+        <rect x="14" y="56" width="90" height="52" rx="8" fill="var(--card)" stroke="var(--border)"/>
+        <text x="59" y="79" text-anchor="middle" fill="var(--foreground)" font-size="11.5" font-weight="700">待检图像</text>
+        <text x="59" y="95" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">832px 输入</text>
+
+        <rect x="136" y="20" width="290" height="132" rx="10" fill="none" stroke="var(--chart-1)" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="281" y="37" text-anchor="middle" fill="var(--chart-1)" font-size="11" font-weight="700">Visual ReAct 循环（Qwen3-VL-4B, ≤8 turns）</text>
+
+        <rect x="154" y="52" width="118" height="48" rx="7" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="213" y="73" text-anchor="middle" fill="var(--foreground)" font-size="11" font-weight="700">4B 策略模型</text>
+        <text x="213" y="89" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">走一步看一步</text>
+
+        <rect x="298" y="52" width="114" height="48" rx="7" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="355" y="73" text-anchor="middle" fill="var(--chart-2)" font-size="11" font-weight="700">固定 4 工具</text>
+        <text x="355" y="89" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">ELA/FFT/NPP/Zoom</text>
+
+        <text x="281" y="132" text-anchor="middle" fill="var(--warning)" font-size="10">⚠ 无预算规划 · 无冲突仲裁 · NPP 非商业许可</text>
+
+        <rect x="466" y="56" width="178" height="52" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.6"/>
+        <text x="555" y="77" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">单向 SAM2 后处理</text>
+        <text x="555" y="94" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">BBox 歪了不回传（P-IoU 0.338）</text>
+
+        <line x1="104" y1="82" x2="152" y2="76" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#af1)"/>
+        <line x1="272" y1="70" x2="296" y2="70" stroke="var(--chart-1)" stroke-width="1.4" marker-end="url(#af1)"/>
+        <line x1="298" y1="86" x2="274" y2="86" stroke="var(--chart-1)" stroke-width="1.4" marker-end="url(#af1)"/>
+        <line x1="426" y1="82" x2="464" y2="82" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#af1)"/>
+      </svg>`,
+      html: `
+        <div class="grid-3">
+          <div class="mini-card"><div class="mini-title">架构本质</div><div class="muted" style="font-size:12px">RL 训练的单模型 <strong>Visual ReAct</strong>，把证据图直接回注上下文。</div></div>
+          <div class="mini-card"><div class="mini-title">已知短板</div><div class="muted" style="font-size:12px">① 工具奖励不含预算惩罚；② SAM2 开环误差传递；③ 多探针冲突直接混喂。</div></div>
+          <div class="mini-card"><div class="mini-title">工程底座优势</div><div class="muted" style="font-size:12px">4B 体量单卡友好，完整 SFT/GRPO/评测代码与 9 基准双覆盖现成可用。</div></div>
+        </div>
+      `
+    },
+    upgrade: {
+      svg: `
+      <svg viewBox="0 0 660 190" width="660" height="190">
+        <defs><marker id="af2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L10 5L0 9z" fill="var(--success)"/></marker></defs>
+        <rect x="14" y="18" width="144" height="54" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.7"/>
+        <text x="86" y="40" text-anchor="middle" fill="var(--chart-2)" font-size="11.5" font-weight="700">① 预算规划器</text>
+        <text x="86" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">收益-延迟权衡 · 早停</text>
+
+        <rect x="192" y="18" width="150" height="54" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.7"/>
+        <text x="267" y="40" text-anchor="middle" fill="var(--chart-1)" font-size="11.5" font-weight="700">② 合规探针工具箱</text>
+        <text x="267" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">ELA / FFT / SRM / Zoom-In</text>
+
+        <rect x="376" y="18" width="146" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.7"/>
+        <text x="449" y="40" text-anchor="middle" fill="var(--chart-4)" font-size="11.5" font-weight="700">③ 证据冲突仲裁器</text>
+        <text x="449" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">多源置信度校准与溯源</text>
+
+        <rect x="550" y="18" width="96" height="54" rx="8" fill="var(--card)" stroke="var(--success)" stroke-width="1.7"/>
+        <text x="598" y="40" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">最终输出</text>
+        <text x="598" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">精修 Mask+链</text>
+
+        <rect x="192" y="114" width="330" height="54" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.7"/>
+        <text x="357" y="136" text-anchor="middle" fill="var(--chart-3)" font-size="11.5" font-weight="700">④ 像素级 Reflexion 闭环（SAM2 不确定性回注）</text>
+        <text x="357" y="153" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">检测掩码边界高熵/分歧区域 → 自动触发预算内二次局部 Zoom-In 与正负点精修</text>
+
+        <line x1="158" y1="45" x2="190" y2="45" stroke="var(--success)" stroke-width="1.5" marker-end="url(#af2)"/>
+        <line x1="342" y1="45" x2="374" y2="45" stroke="var(--success)" stroke-width="1.5" marker-end="url(#af2)"/>
+        <line x1="522" y1="45" x2="548" y2="45" stroke="var(--success)" stroke-width="1.5" marker-end="url(#af2)"/>
+        <path d="M449 72 L449 112" fill="none" stroke="var(--success)" stroke-width="1.5" marker-end="url(#af2)"/>
+        <path d="M192 141 L86 141 L86 74" fill="none" stroke="var(--success)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#af2)"/>
+        <text x="135" y="135" text-anchor="middle" fill="var(--muted-foreground)" font-size="9.5">未达标且预算有余</text>
+      </svg>`,
+      html: `
+        <div class="grid-3">
+          <div class="mini-card"><div class="mini-title">Plan-and-Execute 融入</div><div class="muted" style="font-size:12px">引入步数/耗时成本惩罚，画“精度–探测预算”帕累托曲线，解决任务书难点一。</div></div>
+          <div class="mini-card"><div class="mini-title">Reflexion 像素闭环</div><div class="muted" style="font-size:12px">将 SAM2 从开环尾巴变为闭环验证器，针对高熵边界精准二次补测，直击 0.338 P-IoU。</div></div>
+          <div class="mini-card"><div class="mini-title">Arbiter 冲突消解</div><div class="muted" style="font-size:12px">当低层探针与视觉语义打架时，按探针历史可靠性与局部一致性裁决，解决难点二。</div></div>
+        </div>
+      `
+    }
+  };
+
+  const fBtns = document.querySelectorAll('#forensic-toggle .seg-btn');
+  const fSvg = document.getElementById('forensic-svg');
+  const fNotes = document.getElementById('forensic-notes');
+  function renderForensic(mode) {
+    const d = forensicModes[mode];
+    fBtns.forEach(b => b.classList.toggle('active', b.dataset.fmode === mode));
+    fSvg.innerHTML = d.svg;
+    fNotes.innerHTML = d.html;
+  }
+  fBtns.forEach(b => b.addEventListener('click', () => renderForensic(b.dataset.fmode)));
+  renderForensic('baseline');
+
+  /* ---------- DECISION HELPER ---------- */
+  const decideMap = {
+    c1: '<strong>推荐：RL-Trained Visual ReAct + Budget Planning + Pixel Reflexion + Conflict Arbiter。</strong>以 ForgeryVCR 为底座，先保证单智能体工具闭环稳健，再叠预算控制与掩码反馈闭环，兼顾单卡算力与顶会学术深度。',
+    c2: '<strong>推荐：L1 Workflow（Prompt Chaining + Evaluator-Optimizer）。</strong>步骤明确且追求稳定交付时，确定性流水线配 1 轮评审修正即可达到极高性价比，无需上重型自主代理。',
+    c3: '<strong>推荐：Visual / General CodeAct（沙盒代码代理）。</strong>需要自由组合 OpenCV/Pandas/SciPy 逻辑、写循环与条件判断时，让模型直接生成并执行 Python 代码远比堆几十个 JSON 工具高效。',
+    c4: '<strong>推荐：LangGraph 有环状态图 + Supervisor/Handoffs + MCP（接工具）+ A2A（接跨团队代理）。</strong>需要持久化断点、人工审批、权限隔离与三层记忆防上下文腐烂。'
+  };
+  const dPills = document.querySelectorAll('#decide-pills .pill');
+  const dOut = document.getElementById('decide-out');
+  function renderDecide(c) {
+    dPills.forEach(b => b.classList.toggle('active', b.dataset.case === c));
+    dOut.innerHTML = decideMap[c];
+  }
+  dPills.forEach(b => b.addEventListener('click', () => renderDecide(b.dataset.case)));
+  renderDecide('c1');
+})();
+</script>
+</body>
+</html>

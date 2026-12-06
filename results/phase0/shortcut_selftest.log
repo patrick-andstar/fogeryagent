@@ -1,0 +1,305 @@
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/impute/_base.py:647: UserWarning: Skipping features without any observed values: [10 11]. At least one non-missing value is needed for imputation with strategy='median'.
+  warnings.warn(
+/root/autodl-tmp/envs/forgeryvcr/lib/python3.12/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+[DONE] shortcut audit -> /tmp/fvcr_shortcut_selftest_o7foky6p/out.json
+       max AUC=1.0 risk=True risky=['hist_gbdt', 'logistic_regression', 'random_forest']
+[DONE] shortcut audit -> /tmp/fvcr_shortcut_selftest_o7foky6p/out_single.json
+       max AUC=None risk=None risky=[]
+[DONE] shortcut audit -> /tmp/fvcr_shortcut_selftest_o7foky6p/out_one.json
+       samples=1 estimable=False reason=insufficient_samples
+[SELF-TEST] PASS

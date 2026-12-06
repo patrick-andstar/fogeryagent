@@ -1,0 +1,26 @@
+[BRANCH] 1_normal_tp_fn_fp_tn_and_unique_stems: passed=True
+[BRANCH] 2_duplicate_source_basenames: passed=True
+[BRANCH] 3_tiny_gt_mask_official_filter_vs_diagnostic: passed=True
+[BRANCH] 4_full_image_aigc_cls_only_no_sam2: passed=True
+[BRANCH] 5_missing_sam2_mask_blocked: passed=True
+[BRANCH] 6_missing_tool_map_detected: passed=True
+[BRANCH] 7_fixed_prompt_lock_shuffle_subset: passed=True
+[BRANCH] 8_unreadable_sam2_mask_blocked: passed=True
+[BRANCH] 9_missing_inference_result_blocked: passed=True
+[BRANCH] 10_jpg_png_stem_collision_rejected: passed=True
+[BRANCH] 11_tiny_gt_diagnostic_scoring: passed=True
+[BRANCH] 12_cls_only_cls_tp_not_b5: passed=True
+[BRANCH] 13_two_fake_same_name_independent_masks: passed=True
+[BRANCH] 14_latency_29_warm_p50_p95: passed=True
+[BRANCH] 15_synthetic_clean_degraded_adapter: passed=True
+[BRANCH] 16_batch64_vram_capacity: passed=True
+[BRANCH] 18_prompt_map_missing_empty_incomplete_rejected: passed=True
+[BRANCH] 19_gpu_idle_gate_10mib_and_query_failure: passed=True
+[BRANCH] 20_stage1_exception_pgid_cleanup: passed=True
+[BRANCH] 23_stage1_sigterm_generator_cleanup: passed=True
+[BRANCH] 21_tool_cache_tamper_blocked: passed=True
+[BRANCH] 24_tool_cache_unsigned_reuse_blocked: passed=True
+[BRANCH] 22_native_resolution_gt_diagnostics: passed=True
+[BRANCH] 17_tool_map_cache_key_contract: passed=True
+[DONE] smoke benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/smoke_benchmark.json
+       all_passed=True failures=[]

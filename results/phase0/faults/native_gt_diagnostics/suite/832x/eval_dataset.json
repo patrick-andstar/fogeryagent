@@ -1,0 +1,13 @@
+[
+  {
+    "images": [
+      "native_gt_tp/native_gt__native-vanished-group__native-vanished-2x2-b60aeb0b17.png"
+    ],
+    "dataset": "native_gt_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "mask_path": "native_gt_tp/native_gt__native-vanished-group__native-vanished-2x2-b60aeb0b17_gt.png"
+  }
+]

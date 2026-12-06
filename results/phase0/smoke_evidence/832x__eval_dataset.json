@@ -1,0 +1,62 @@
+[
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__fake-00__full-image-00.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__fake-01__full-image-01.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__fake-02__full-image-02.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__fake-03__full-image-03.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__real-00__full-image-00.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "smoke_aigc/smoke_aigc__real-01__full-image-01.png"
+    ],
+    "dataset": "smoke_aigc",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  }
+]

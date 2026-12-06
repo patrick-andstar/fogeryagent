@@ -1,0 +1,13 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/native_gt_diagnostics/suite/832x/native_gt_tp/native_gt__native-vanished-group__native-vanished-2x2-b60aeb0b17.png"
+    ],
+    "dataset": "native_gt_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "mask_path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/native_gt_diagnostics/suite/832x/native_gt_tp/native_gt__native-vanished-group__native-vanished-2x2-b60aeb0b17_gt.png"
+  }
+]

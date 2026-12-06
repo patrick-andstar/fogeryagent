@@ -1,0 +1,32 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/832x/collision_au/collision__group__same-f69c0d0fd0.png"
+    ],
+    "dataset": "collision_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/832x/collision_au/collision__group__same-a4947e2f57.png"
+    ],
+    "dataset": "collision_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  },
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/832x/collision_au/collision__group__same-f69c0d0fd0.png"
+    ],
+    "dataset": "collision_au",
+    "is_tampered": false,
+    "bbox_objects": {
+      "bbox": []
+    }
+  }
+]

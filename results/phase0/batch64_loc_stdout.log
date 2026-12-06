@@ -1,0 +1,2 @@
+[DONE] 64-image localisation capacity gate -> /root/autodl-tmp/ForgeryVCR/results/phase0/batch64_loc_pipeline_benchmark.json
+       passed=True agent_peak=21020 sam2_peak=2258 gpu_idle=True

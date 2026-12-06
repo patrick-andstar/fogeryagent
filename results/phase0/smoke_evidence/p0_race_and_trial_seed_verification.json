@@ -1,0 +1,51 @@
+{
+  "trial_seed_test": {
+    "trial_seed": 17,
+    "injected_prompt": "Prompt for trial 17",
+    "validation": {
+      "validated": true,
+      "source": "--prompt-map",
+      "checked_samples": 1,
+      "manifest_locked_samples": 1,
+      "unique_keys": 1
+    },
+    "matching_seed_cli_rc": 0,
+    "mismatched_seed_42_cli_rc": 1,
+    "passed": true
+  },
+  "signal_race_tests": [
+    {
+      "signal": "SIGTERM",
+      "mode": "generator",
+      "parent_returncode": 143,
+      "pgid": 213069,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGTERM",
+      "mode": "service",
+      "parent_returncode": 143,
+      "pgid": 213078,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGINT",
+      "mode": "generator",
+      "parent_returncode": 130,
+      "pgid": 213088,
+      "alive_after_exit": false,
+      "passed": true
+    },
+    {
+      "signal": "SIGINT",
+      "mode": "service",
+      "parent_returncode": 130,
+      "pgid": 213097,
+      "alive_after_exit": false,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

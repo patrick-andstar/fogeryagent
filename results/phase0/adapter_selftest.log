@@ -1,0 +1,20 @@
+[SELF-TEST] PASS
+  - prompt mapping deterministic
+  - duplicate basename -> unique stems/images
+  - Korus tri-value binarisation
+  - tiny mask official-drop vs diagnostic-keep
+  - Columbia edge/region mask audit
+  - OpenSDID key parsing
+  - MagicBrush Turn-1 source/target pairing
+  - synthetic composite degradation
+  - pure-classification AIGC manifest
+  - MagicBrush target/mask size assertion
+  - extension-less stem uniqueness + hash suffix after truncation
+  - explicit clean/degraded real+fake table with pixel SHA-256 audit
+  - MagicBrush parquet strict test split + turn_index + native bytes
+  - OpenSDID integer label + mask geometry + stratified selection
+  - OpenSDID rejects key without real/fake component
+  - OpenSDID rejects non-integer string label
+  - OpenSDID rejects real row with non-empty mask
+  - OpenSDID rejects missing/under-quota strata by default
+  - OpenSDID pixel/perceptual base-image clustering

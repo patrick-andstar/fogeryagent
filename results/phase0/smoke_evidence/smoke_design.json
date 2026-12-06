@@ -1,0 +1,375 @@
+{
+  "summary": {
+    "dataset": "smoke_phase0",
+    "out_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0",
+    "samples": 29,
+    "fake_samples": 18,
+    "real_samples": 11,
+    "manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+    "meta_manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+    "prompt_map": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/prompt_map.json",
+    "stem_collisions_resolved": 0,
+    "global_uniqueness": {
+      "samples": 29,
+      "stems": 29,
+      "tool_map_paths": 87,
+      "gt_mask_paths": 18,
+      "pred_mask_keys": 29,
+      "checks": {
+        "stem_no_extension_unique": true,
+        "exported_image_unique": true,
+        "gt_mask_path_unique": true,
+        "tool_map_path_unique": true,
+        "pred_mask_key_unique": true
+      }
+    },
+    "official_filter_dropped_count": 1
+  },
+  "real_specs": [
+    {
+      "index": 0,
+      "extension": "jpg",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "index": 1,
+      "extension": "png",
+      "size": [
+        640,
+        480
+      ]
+    },
+    {
+      "index": 2,
+      "extension": "jpg",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "index": 3,
+      "extension": "tif",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "index": 4,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 5,
+      "extension": "jpg",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "index": 6,
+      "extension": "png",
+      "size": [
+        384,
+        256
+      ]
+    },
+    {
+      "index": 7,
+      "extension": "jpg",
+      "size": [
+        800,
+        600
+      ]
+    },
+    {
+      "index": 8,
+      "extension": "png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "index": 9,
+      "extension": "tif",
+      "size": [
+        960,
+        540
+      ]
+    }
+  ],
+  "fake_specs": [
+    {
+      "index": 0,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 1,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 2,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 3,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 4,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 5,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    },
+    {
+      "index": 6,
+      "extension": "jpg",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "index": 7,
+      "extension": "jpg",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "index": 8,
+      "extension": "jpg",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "index": 9,
+      "extension": "jpg",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "index": 10,
+      "extension": "jpg",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "index": 11,
+      "extension": "jpg",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "index": 12,
+      "extension": "jpg",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "index": 13,
+      "extension": "jpg",
+      "size": [
+        320,
+        240
+      ]
+    },
+    {
+      "index": 14,
+      "extension": "tif",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "index": 15,
+      "extension": "tif",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "index": 16,
+      "extension": "png",
+      "size": [
+        832,
+        832
+      ]
+    }
+  ],
+  "duplicate_basename_pair": {
+    "real": "dup.png",
+    "fake": "dup.png",
+    "stems": [
+      "smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe",
+      "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d"
+    ]
+  },
+  "tiny_mask": {
+    "dataset": "smoke_phase0",
+    "dataset_role": "fake",
+    "sample_id": "tp-tiny-mask-832",
+    "source_group_id": "casia-tp:sec:91",
+    "pair_id": "casia-tp:sec:91",
+    "label": "fake",
+    "is_tampered": true,
+    "stem": "smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699",
+    "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+    "exported_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+    "native_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/native/smoke_phase0/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+    "original_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/raw/fake/tp_16_tiny.png",
+    "original_id": null,
+    "native_width": 832,
+    "native_height": 832,
+    "native_aspect_ratio": 1.0,
+    "native_format": "PNG",
+    "native_mode": "RGB",
+    "native_size_bytes": 844931,
+    "native_pixel_sha256": "eae3e44988e8565b192e13db002279f03bcdedd95663561818e034b05440d88a",
+    "native_path_sha256": "137c86ea08be581654087c4b78384522bbfae5aac0e98814cbd2288ca8605667",
+    "jpeg_qtable_mean": null,
+    "jpeg_qtable_std": null,
+    "jpeg_qtable_count": 0,
+    "has_jpeg_qtable": false,
+    "clean_source_path": null,
+    "clean_pixel_sha256": null,
+    "degraded_pixel_sha256": null,
+    "gt_mask_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699_gt.png",
+    "mask_audit": {
+      "raw_values": [
+        0,
+        255
+      ],
+      "raw_histogram": {
+        "0": 692215,
+        "255": 9
+      },
+      "polarity": "bright_foreground",
+      "foreground_rule": ">127",
+      "three_value_like": false,
+      "edge_like": true,
+      "native_width": 832,
+      "native_height": 832,
+      "native_foreground_pixels": 9,
+      "native_foreground_ratio": 1.300157174556213e-05,
+      "native_connected_components": 1,
+      "native_component_areas": [
+        9
+      ],
+      "native_diagnostic_bboxes": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "native_official_bboxes": [],
+      "at_832_foreground_pixels": 9,
+      "at_832_foreground_ratio": 1.300157174556213e-05,
+      "at_832_connected_components": 1,
+      "at_832_component_areas": [
+        9
+      ],
+      "at_832_diagnostic_bboxes": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "at_832_official_bboxes": [],
+      "official_filter_dropped": true,
+      "foreground_lost_at_832": false
+    },
+    "diag_bboxes_832": [
+      [
+        414,
+        414,
+        417,
+        417
+      ]
+    ],
+    "native_diag_bboxes": [
+      [
+        414,
+        414,
+        417,
+        417
+      ]
+    ],
+    "bbox_objects": {
+      "bbox": []
+    },
+    "prompt_id": 7,
+    "fixed_prompt": "Perform a forgery detection. Classify the image as real or fake, and if tampered, output the coordinates of the bounding boxes.",
+    "prompt_trial_seed": 42,
+    "smoke_role": "tiny_gt_mask"
+  },
+  "formats": [
+    "JPEG",
+    "PNG",
+    "TIF"
+  ],
+  "resolutions": [
+    "1024x768",
+    "1920x1080",
+    "256x256",
+    "320x240",
+    "384x256",
+    "512x512",
+    "640x480",
+    "800x600",
+    "832x832",
+    "960x540"
+  ]
+}

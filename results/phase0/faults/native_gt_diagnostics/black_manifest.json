@@ -1,0 +1,13 @@
+[
+  {
+    "images": [
+      "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/native_gt_diagnostics/black_suite/832x/native_black_tp/native_black__native-black-group__native-black-gt-b6d5269718.png"
+    ],
+    "dataset": "native_black_tp",
+    "is_tampered": true,
+    "bbox_objects": {
+      "bbox": []
+    },
+    "mask_path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/native_gt_diagnostics/black_suite/832x/native_black_tp/native_black__native-black-group__native-black-gt-b6d5269718_gt.png"
+  }
+]

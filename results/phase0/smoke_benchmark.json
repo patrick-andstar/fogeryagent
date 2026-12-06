@@ -1,0 +1,4135 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-06T13:27:27.411672+00:00",
+    "repo": "/root/autodl-tmp/ForgeryVCR",
+    "work_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0",
+    "aigc_work_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc",
+    "results_root": "/root/autodl-tmp/ForgeryVCR/results/phase0",
+    "main_output": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+    "aigc_output": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+    "bootstrap_n": 100
+  },
+  "disk": {
+    "before": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54265585664,
+      "free_bytes": 106795687936,
+      "used_gib": 50.539,
+      "free_gib": 99.461
+    },
+    "after_main_suite_build": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54318354432,
+      "free_bytes": 106742919168,
+      "used_gib": 50.588,
+      "free_gib": 99.412
+    },
+    "after_aigc_suite_build": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54321836032,
+      "free_bytes": 106739437568,
+      "used_gib": 50.591,
+      "free_gib": 99.409
+    },
+    "after_main_run": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54392258560,
+      "free_bytes": 106669015040,
+      "used_gib": 50.657,
+      "free_gib": 99.343
+    },
+    "after_aigc_run": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54405251072,
+      "free_bytes": 106656022528,
+      "used_gib": 50.669,
+      "free_gib": 99.331
+    },
+    "after_batch64": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54405251072,
+      "free_bytes": 106656022528,
+      "used_gib": 50.669,
+      "free_gib": 99.331
+    },
+    "breakdown": {
+      "main_samples": 29,
+      "aigc_samples": 6,
+      "original_bytes_total": 15675332,
+      "original_bytes_per_image": 540528.6896551724,
+      "at_832_bytes_total": 21257594,
+      "at_832_bytes_per_image": 733020.4827586206,
+      "three_tool_maps_bytes_total": 69405120,
+      "three_tool_maps_bytes_per_image": 2393280.0,
+      "pred_masks_bytes_total": 58155,
+      "pred_masks_bytes_per_image": 2005.344827586207,
+      "results_output_bytes_total": 347332
+    },
+    "after_cleanup": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54265589760,
+      "free_bytes": 106795683840,
+      "used_gib": 50.539,
+      "free_gib": 99.461
+    }
+  },
+  "branches": {
+    "1_normal_tp_fn_fp_tn_and_unique_stems": {
+      "passed": true,
+      "real_run_confusion": {
+        "TP": 18,
+        "FP": 3,
+        "TN": 8,
+        "FN": 0,
+        "invalid_count": 0,
+        "samples": 29
+      },
+      "controlled": {
+        "passed": true,
+        "requested": {
+          "TP": 1,
+          "FN": 1,
+          "FP": 1,
+          "TN": 1
+        },
+        "observed": {
+          "TP": 1,
+          "FN": 1,
+          "FP": 1,
+          "TN": 1,
+          "invalid_count": 0,
+          "buckets": {
+            "B1_exec_or_parse_error": 0,
+            "B2_detection_fn": 1,
+            "B3_detection_fp": 1,
+            "B4_detection_tn": 1,
+            "B5_tp_no_valid_bbox": 0,
+            "B6_tp_low_bbox": 1,
+            "B7_tp_mid_bbox": 0,
+            "B8_tp_high_bbox_low_mask": 0,
+            "B9_tp_high_bbox_high_mask": 0
+          }
+        },
+        "run": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+            "--results_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/results",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/manifest.json",
+            "--mask_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/masks",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/eval",
+            "--mode",
+            "localization",
+            "--bootstrap_n",
+            "0",
+            "--no-strict-exec-errors"
+          ],
+          "returncode": 0,
+          "seconds": 1.2959198774769902,
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/run.log",
+          "log_tail": [
+            "",
+            "Evaluating manifest:   0%|          | 0/4 [00:00<?, ?it/s]",
+            "Evaluating manifest: 100%|██████████| 4/4 [00:00<00:00, 81.65it/s]",
+            "[extended] n=4 valid=4 TP=1 FP=1 TN=1 FN=1 BalACC=0.5 FakeF1=0.5 PixelF1=0.0 BBoxIoU=0.0",
+            "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 1, 'reason_counts': {}}, 'B3_detection_fp': {'count': 1, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 1, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 0, 'reason_counts': {}}}"
+          ]
+        },
+        "report": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/eval/diag_report.json"
+      },
+      "unique_stem_check": true
+    },
+    "2_duplicate_source_basenames": {
+      "passed": true,
+      "source_basenames": [
+        "dup.png",
+        "dup.png"
+      ],
+      "stems": [
+        "smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe",
+        "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d"
+      ],
+      "tool_maps": [
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe_ELA.png",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/FFT/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe_FFT.png",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/NPP/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe_NPP.png",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_tp/ELA/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d_ELA.png",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_tp/FFT/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d_FFT.png",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_tp/NPP/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d_NPP.png"
+      ],
+      "pred_masks": [
+        "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/pred_masks/smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png"
+      ],
+      "distinct_pred_mask_count": 1
+    },
+    "3_tiny_gt_mask_official_filter_vs_diagnostic": {
+      "passed": true,
+      "sample": "smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699",
+      "official_filter_dropped": true,
+      "foreground_pixels_832": 9,
+      "official_bboxes_832": [],
+      "diagnostic_bboxes_832": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ]
+    },
+    "4_full_image_aigc_cls_only_no_sam2": {
+      "passed": true,
+      "confusion": {
+        "TP": 4,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "invalid_count": 0
+      },
+      "localization_all_qualified": {
+        "n": 0,
+        "Pixel_F1": null,
+        "Pixel_IoU": null,
+        "BBox_IoU": null,
+        "Instance_Recall@0.5": null,
+        "Avg_Missed_Boxes": null,
+        "Avg_Extra_Boxes": null,
+        "Union_Box_Pixel_IoU": null
+      },
+      "model_box_rate": {
+        "returned_bbox_count": 4,
+        "returned_bbox_rate": 0.6666666666666666,
+        "mean_returned_bbox_count": 1.0,
+        "mean_returned_bbox_area_ratio": 0.08482947716346154
+      },
+      "sam2_stage": {
+        "status": "skipped",
+        "reason": "use_sam2 disabled"
+      },
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+          "--repo",
+          "/root/autodl-tmp/ForgeryVCR",
+          "--suite-root",
+          "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x",
+          "--datasets",
+          "smoke_aigc",
+          "--exp-name",
+          "smoke_phase0_aigc",
+          "--output-dir",
+          "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+          "--mode",
+          "cls_only",
+          "--no-use-sam2",
+          "--latency-probe",
+          "0",
+          "--bootstrap-n",
+          "0",
+          "--benchmark-json",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_aigc_pipeline_benchmark.json"
+        ],
+        "returncode": 0,
+        "seconds": 80.06845447141677,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_aigc_pipeline.log",
+        "log_tail": [
+          "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/pipeline_benchmark.json",
+          "       tool_maps: status=ok seconds=8.22132551111281 peak_vram=3576",
+          "       agent: status=ok seconds=69.34339518006891 peak_vram=20918",
+          "       latency_probe: status=skipped seconds=None peak_vram=None",
+          "       sam2: status=skipped seconds=None peak_vram=None",
+          "       extended_eval: status=ok seconds=1.7837513759732246 peak_vram=None"
+        ]
+      }
+    },
+    "5_missing_sam2_mask_blocked": {
+      "passed": true,
+      "injected": {
+        "stem": "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d",
+        "dataset": "smoke_phase0_tp",
+        "removed": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/masks/smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png"
+      },
+      "returncode": 2,
+      "fault_counts": {
+        "missing_sam2_mask_file": 1
+      },
+      "blocking": {
+        "strict": true,
+        "fatal_fault_count": 1,
+        "fatal_fault_keys": {
+          "missing_sam2_mask_file": 1
+        },
+        "blocked_on_execution_faults": true,
+        "blocked": true
+      },
+      "sample": {
+        "stem": "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d",
+        "bucket": "B1_exec_or_parse_error",
+        "bucket_reason": "missing_sam2_mask_file",
+        "missing_sam2_mask_file": true,
+        "loc_scored": false
+      },
+      "report": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/eval/diag_report.json",
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/controlled_tp_fn_fp_tn/manifest.json",
+          "--mask_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/masks",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0"
+        ],
+        "returncode": 2,
+        "seconds": 1.2921525286510587,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_sam2_mask/run.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/4 [00:00<?, ?it/s]",
+          "Evaluating manifest: 100%|██████████| 4/4 [00:00<00:00, 111.07it/s]",
+          "[BLOCKED] execution faults detected (missing SAM2 masks / invalid GT masks); see diag_report.json",
+          "[extended] n=4 valid=4 TP=1 FP=1 TN=1 FN=1 BalACC=0.5 FakeF1=0.5 PixelF1=0.0 BBoxIoU=0.0",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 1, 'reason_counts': {'missing_sam2_mask_file': 1}}, 'B2_detection_fn': {'count': 1, 'reason_counts': {}}, 'B3_detection_fp': {'count': 1, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 0, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 0, 'reason_counts': {}}}"
+        ]
+      }
+    },
+    "6_missing_tool_map_detected": {
+      "passed": true,
+      "injected_missing": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png",
+      "check_setup_returncode": 1,
+      "pipeline_preflight_blocked": true,
+      "pipeline_preflight_error": "tool-map coverage failure: 1 missing of 87 expected; first missing: ['/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png']",
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_tool_map.log",
+      "log_tail": [
+        "[ OK ] model config: weights/ForgeryVCR/GRPO/config.json",
+        "[ OK ] tokenizer config: weights/ForgeryVCR/GRPO/tokenizer_config.json",
+        "[ OK ] model weights: safetensors found",
+        "[ OK ] evaluation manifest: datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "[ OK ] evaluation manifest: 29 records and all referenced files exist",
+        "[ OK ] ELA map index: datasets/test_suites/smoke_phase0/832x/tool_maps_ELA.json",
+        "[FAIL] ELA map index: 1 referenced file(s) missing: /root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png",
+        "[ OK ] ELA map coverage matches all manifest images",
+        "[ OK ] FFT map index: datasets/test_suites/smoke_phase0/832x/tool_maps_FFT.json",
+        "[ OK ] FFT map index: 29 records and all referenced files exist",
+        "[ OK ] FFT map coverage matches all manifest images",
+        "[ OK ] NPP map index: datasets/test_suites/smoke_phase0/832x/tool_maps_NPP.json",
+        "[ OK ] NPP map index: 29 records and all referenced files exist",
+        "[ OK ] NPP map coverage matches all manifest images",
+        "",
+        "== Optional SAM2 mask generation ==",
+        "[ OK ] Python package: sam2",
+        "[ OK ] SAM2 checkpoint: weights/sam2-hiera-large/sam2_hiera_large.pt",
+        "",
+        "Setup check failed: 1 required item(s) missing."
+      ]
+    },
+    "7_fixed_prompt_lock_shuffle_subset": {
+      "passed": true,
+      "manifest_samples": 29,
+      "trajectory_samples": 29,
+      "trajectory_prompt_mismatches": 0,
+      "shuffled_subset_samples": 10,
+      "shuffled_subset_mismatches": 0,
+      "missing_prompt_mapping_raises": true,
+      "unlocked_prompt_manifest_rejected": true,
+      "shuffled_real_inference": {
+        "passed": true,
+        "returncode": 0,
+        "samples": 10,
+        "trajectory_mismatch_count": 0,
+        "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/shuffled_10_prompt_lock_verification.json",
+        "prompt_lock_report": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_shuffle_real_run/output/prompt_lock_verification.json",
+        "all_sha256_equal": true,
+        "all_first_user_text_equal": true
+      },
+      "main_29_first_user_evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/main_29_trajectory_first_user_prompts.json",
+      "prompt_lock_report": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/prompt_lock_verification.json",
+      "mismatch_examples": []
+    },
+    "8_unreadable_sam2_mask_blocked": {
+      "passed": true,
+      "injected": {
+        "stem": "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d",
+        "dataset": "smoke_phase0_tp",
+        "path": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/masks/smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png"
+      },
+      "returncode": 2,
+      "fault_counts": {
+        "unreadable_sam2_mask_file": 1
+      },
+      "blocking": {
+        "strict": true,
+        "fatal_fault_count": 1,
+        "fatal_fault_keys": {
+          "unreadable_sam2_mask_file": 1
+        },
+        "blocked_on_execution_faults": true,
+        "blocked": true
+      },
+      "sample": {
+        "bucket": "B1_exec_or_parse_error",
+        "bucket_reason": "unreadable_sam2_mask_file",
+        "loc_scored": false,
+        "unreadable": true
+      },
+      "pipeline_returncode": 2,
+      "pipeline_benchmark": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline/pipeline_benchmark.json",
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0",
+          "--mask_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/masks"
+        ],
+        "returncode": 2,
+        "seconds": 1.209356153383851,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/eval.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/4 [00:00<?, ?it/s]",
+          "Evaluating manifest: 100%|██████████| 4/4 [00:00<00:00, 79.86it/s]",
+          "[BLOCKED] execution faults detected (missing SAM2 masks / invalid GT masks); see diag_report.json",
+          "[extended] n=4 valid=4 TP=1 FP=1 TN=1 FN=1 BalACC=0.5 FakeF1=0.5 PixelF1=0.0 BBoxIoU=0.0",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 1, 'reason_counts': {'unreadable_sam2_mask_file': 1}}, 'B2_detection_fn': {'count': 1, 'reason_counts': {}}, 'B3_detection_fp': {'count': 1, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 0, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 0, 'reason_counts': {}}}"
+        ]
+      },
+      "pipeline_run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+          "--repo",
+          "/root/autodl-tmp/ForgeryVCR",
+          "--suite-root",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/suite_placeholder",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_sam2_mask/manifest.json",
+          "--output-dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline",
+          "--datasets",
+          "smoke_phase0_tp",
+          "smoke_phase0_au",
+          "--mode",
+          "localization",
+          "--use-sam2",
+          "--eval-only",
+          "--reuse-output",
+          "--bootstrap-n",
+          "0",
+          "--eval-strict"
+        ],
+        "returncode": 2,
+        "seconds": 2.1147568793967366,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline.log",
+        "log_tail": [
+          "[ERROR] extended evaluator failed or blocked on execution faults (exit=2); see /root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline/extended_eval/diag_report.json",
+          "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline/pipeline_benchmark.json",
+          "       tool_maps: status=skipped seconds=None peak_vram=None",
+          "       agent: status=skipped seconds=None peak_vram=None",
+          "       latency_probe: status=skipped seconds=None peak_vram=None",
+          "       sam2: status=skipped seconds=None peak_vram=None",
+          "       extended_eval: status=blocked_on_execution_faults seconds=1.6572632668539882 peak_vram=None"
+        ]
+      }
+    },
+    "9_missing_inference_result_blocked": {
+      "passed": true,
+      "removed": {
+        "dataset": "smoke_phase0_au",
+        "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8.png"
+      },
+      "returncode": 2,
+      "fault_counts": {
+        "invalid_response": 1,
+        "missing_result": 1
+      },
+      "blocking": {
+        "strict": true,
+        "fatal_fault_count": 1,
+        "fatal_fault_keys": {
+          "missing_result": 1
+        },
+        "blocked_on_execution_faults": true,
+        "blocked": true
+      },
+      "missing_result_sample_count": 1,
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_inference_result/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_inference_result/manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_inference_result/eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0",
+          "--mask_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_inference_result/masks"
+        ],
+        "returncode": 2,
+        "seconds": 1.5409245090559125,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/missing_inference_result/eval.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/4 [00:00<?, ?it/s]",
+          "Evaluating manifest: 100%|██████████| 4/4 [00:00<00:00, 81.76it/s]",
+          "[BLOCKED] execution faults detected (missing SAM2 masks / invalid GT masks); see diag_report.json",
+          "[extended] n=4 valid=3 TP=1 FP=0 TN=1 FN=1 BalACC=0.75 FakeF1=0.6666666666666666 PixelF1=0.0 BBoxIoU=0.0",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 1, 'reason_counts': {'missing_result': 1}}, 'B2_detection_fn': {'count': 1, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 1, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 0, 'reason_counts': {}}}"
+        ]
+      }
+    },
+    "10_jpg_png_stem_collision_rejected": {
+      "passed": true,
+      "jpg_stem": "collision__group__same-f69c0d0fd0",
+      "png_stem": "collision__group__same-a4947e2f57",
+      "exporter_stems": [
+        "collision__group__same-f69c0d0fd0",
+        "collision__group__same-a4947e2f57"
+      ],
+      "duplicate_manifest_returncode": 1,
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/empty_results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/duplicate_stem_manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/duplicate_eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0",
+          "--no-strict-exec-errors"
+        ],
+        "returncode": 1,
+        "seconds": 1.1377703780308366,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stem_collision/duplicate_eval.log",
+        "log_tail": [
+          "Traceback (most recent call last):",
+          "  File \"/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py\", line 2901, in <module>",
+          "    raise SystemExit(main())",
+          "                     ^^^^^^",
+          "  File \"/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py\", line 2867, in main",
+          "    report = evaluate(",
+          "             ^^^^^^^^^",
+          "  File \"/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py\", line 1434, in evaluate",
+          "    entries = load_manifest(manifest_path)",
+          "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "  File \"/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py\", line 182, in load_manifest",
+          "    raise ValueError(",
+          "ValueError: manifest violates global-stem uniqueness: 1 duplicated stems (collision__group__same-f69c0d0fd0 x2); pred_masks/tool_maps would collide, refusing to evaluate."
+        ]
+      }
+    },
+    "11_tiny_gt_diagnostic_scoring": {
+      "passed": true,
+      "stem": "smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699",
+      "official_bbox_iou": 0.0,
+      "diagnostic_bbox_iou": 0.2857142857142857,
+      "diag_gt_bboxes": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "native_diag_gt_bboxes": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "official_filter_dropped": true,
+      "diagnostic_totals": {
+        "n": 1,
+        "BBox_IoU": 0.2857142857142857,
+        "Instance_Recall@0.5": 0.0,
+        "Avg_Missed_Boxes": 1.0,
+        "Avg_Extra_Boxes": 1.0,
+        "Union_Box_Pixel_IoU": 0.2857142857142857
+      },
+      "pure_fake_metrics": {
+        "pure_fake_only": true,
+        "ACC": null,
+        "Balanced_ACC": null,
+        "FPR": null,
+        "Real_Spec": null,
+        "Fake_F1": null,
+        "AUC": null,
+        "Fake_Recall": 1.0,
+        "FN_rate": 0.0,
+        "Invalid_fake_rate": 0.0,
+        "inapplicable_reason": "pure_fake_dataset_no_authentic_samples",
+        "applicable": [
+          "Fake_Recall",
+          "FN_rate",
+          "Invalid_fake_rate"
+        ]
+      },
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tiny_gt_diag_scoring/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tiny_gt_diag_scoring/manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tiny_gt_diag_scoring/eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0",
+          "--mask_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tiny_gt_diag_scoring/masks",
+          "--meta_manifest",
+          "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+          "--no-strict-exec-errors"
+        ],
+        "returncode": 0,
+        "seconds": 1.103309347294271,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tiny_gt_diag_scoring/eval.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/1 [00:00<?, ?it/s]/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py:587: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)",
+          "  image = Image.fromarray(mask.astype(np.uint8) * 255, mode=\"L\")",
+          "",
+          "Evaluating manifest: 100%|██████████| 1/1 [00:00<00:00, 29.66it/s]",
+          "[extended] n=1 valid=1 TP=1 FP=0 TN=0 FN=0 BalACC=None FakeF1=None PixelF1=1.0 BBoxIoU=0.0",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 0, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 1, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 0, 'reason_counts': {}}}"
+        ]
+      }
+    },
+    "12_cls_only_cls_tp_not_b5": {
+      "passed": true,
+      "buckets": {
+        "B1_exec_or_parse_error": 0,
+        "B2_detection_fn": 0,
+        "B3_detection_fp": 0,
+        "B4_detection_tn": 1,
+        "CLS_TP": 1
+      },
+      "classification_outcomes": {
+        "B1_exec_or_parse_error": 0,
+        "B2_detection_fn": 0,
+        "B3_detection_fp": 0,
+        "B4_detection_tn": 1,
+        "CLS_TP": 1
+      },
+      "localization_n": 0,
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/eval",
+          "--mode",
+          "cls_only",
+          "--bootstrap_n",
+          "0",
+          "--no-strict-exec-errors"
+        ],
+        "returncode": 0,
+        "seconds": 1.2201308850198984,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/cls_only_cls_tp/eval.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/2 [00:00<?, ?it/s]",
+          "Evaluating manifest: 100%|██████████| 2/2 [00:00<00:00, 536.05it/s]",
+          "[extended] n=2 valid=2 TP=1 FP=0 TN=1 FN=0 BalACC=1.0 FakeF1=1.0 PixelF1=None BBoxIoU=None",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'CLS_TP': {'count': 1, 'reason_counts': {}}}"
+        ]
+      }
+    },
+    "13_two_fake_same_name_independent_masks": {
+      "passed": true,
+      "stems": [
+        "two_fake__same-source__dup-fake-0-3896e4bb43",
+        "two_fake__same-source__dup-fake-1-a6588689e8"
+      ],
+      "predicted_masks": [
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/masks/two_fake_tp/two_fake__same-source__dup-fake-0-3896e4bb43.png",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/masks/two_fake_tp/two_fake__same-source__dup-fake-1-a6588689e8.png"
+      ],
+      "localization_n": 2,
+      "uniqueness": {
+        "samples": 2,
+        "stems": 2,
+        "tool_map_paths": 6,
+        "gt_mask_paths": 2,
+        "pred_mask_keys": 2,
+        "checks": {
+          "stem_no_extension_unique": true,
+          "exported_image_unique": true,
+          "gt_mask_path_unique": true,
+          "tool_map_path_unique": true,
+          "pred_mask_key_unique": true
+        }
+      },
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+          "--results_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/results",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/manifest.json",
+          "--output_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/eval",
+          "--mode",
+          "localization",
+          "--bootstrap_n",
+          "0",
+          "--mask_dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/masks",
+          "--no-strict-exec-errors"
+        ],
+        "returncode": 0,
+        "seconds": 1.2593328589573503,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/two_fake_same_name/eval.log",
+        "log_tail": [
+          "",
+          "Evaluating manifest:   0%|          | 0/2 [00:00<?, ?it/s]",
+          "Evaluating manifest: 100%|██████████| 2/2 [00:00<00:00, 39.01it/s]",
+          "[extended] n=2 valid=2 TP=2 FP=0 TN=0 FN=0 BalACC=None FakeF1=None PixelF1=1.0 BBoxIoU=0.9238168526356291",
+          "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 0, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 0, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 2, 'reason_counts': {}}}"
+        ]
+      }
+    },
+    "14_latency_29_warm_p50_p95": {
+      "passed": true,
+      "n": 29,
+      "warm_n": 28,
+      "warmup_seconds": 8.484013242647052,
+      "full": {
+        "mean": 1.2432384653787674,
+        "p50": 0.8473012829199433,
+        "p95": 1.4967648614197966,
+        "min": 0.8078062664717436,
+        "max": 8.484013242647052
+      },
+      "warm": {
+        "mean": 0.9846393661906144,
+        "p50": 0.8472048919647932,
+        "p90": 1.2466059539467096,
+        "p95": 1.3591632563155143,
+        "min": 0.8078062664717436,
+        "max": 1.5507234670221806
+      },
+      "records": [
+        {
+          "index": 0,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8.png",
+          "seconds": 8.484013242647052
+        },
+        {
+          "index": 1,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_ani_0067__au-01-png-640x480-95efbdf0da.png",
+          "seconds": 0.8325615907087922
+        },
+        {
+          "index": 2,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_arc_0034__au-02-jpg-320x240-c1d153b220.png",
+          "seconds": 1.2193744275718927
+        },
+        {
+          "index": 3,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0001__au-03-tif-1024x768-58f13a6961.png",
+          "seconds": 0.8219648273661733
+        },
+        {
+          "index": 4,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_art_0067__au-04-png-832x832-c4bcdc4e4d.png",
+          "seconds": 1.1936696413904428
+        },
+        {
+          "index": 5,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_cha_0034__au-05-jpg-512x512-a83471dc26.png",
+          "seconds": 1.2434667870402336
+        },
+        {
+          "index": 6,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0001__au-06-png-384x256-1793129a09.png",
+          "seconds": 1.2228433871641755
+        },
+        {
+          "index": 7,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_nat_0067__au-07-jpg-800x600-d472c4067b.png",
+          "seconds": 1.1908110091462731
+        },
+        {
+          "index": 8,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_pla_0034__au-08-png-256x256-d9a9c9e05b.png",
+          "seconds": 1.2227136306464672
+        },
+        {
+          "index": 9,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__casia-au-Au_sec_0001__au-09-tif-960x540-320833a1dd.png",
+          "seconds": 0.8078062664717436
+        },
+        {
+          "index": 10,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_au/smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe.png",
+          "seconds": 1.253930676728487
+        },
+        {
+          "index": 11,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d.png",
+          "seconds": 0.8130994765087962
+        },
+        {
+          "index": 12,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-ani-55__tp-00-png-832x832-cc183b6d60.png",
+          "seconds": 0.8291827524080873
+        },
+        {
+          "index": 13,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-95__tp-01-png-832x832-ad999d0f8a.png",
+          "seconds": 0.8250780580565333
+        },
+        {
+          "index": 14,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-pla-75__tp-02-png-832x832-f2c25af886.png",
+          "seconds": 0.8140961863100529
+        },
+        {
+          "index": 15,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-73__tp-03-png-832x832-3ef8e1755c.png",
+          "seconds": 0.8345397366210818
+        },
+        {
+          "index": 16,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-80__tp-04-png-832x832-ed84fecb47.png",
+          "seconds": 0.8265075664967299
+        },
+        {
+          "index": 17,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-18__tp-05-png-832x832-c62d65d43a.png",
+          "seconds": 0.8473012829199433
+        },
+        {
+          "index": 18,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-73__tp-06-jpg-1920x1080-467efd2403.png",
+          "seconds": 0.8405466256663203
+        },
+        {
+          "index": 19,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-nat-33__tp-07-jpg-1920x1080-afd3039b4b.png",
+          "seconds": 0.8471085010096431
+        },
+        {
+          "index": 20,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-99__tp-08-jpg-1920x1080-5cb2dfff49.png",
+          "seconds": 1.0442357789725065
+        },
+        {
+          "index": 21,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-arc-14__tp-09-jpg-1920x1080-dd7f6f3eed.png",
+          "seconds": 1.5507234670221806
+        },
+        {
+          "index": 22,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-20__tp-10-jpg-320x240-77ad9a7f8b.png",
+          "seconds": 0.8406672226265073
+        },
+        {
+          "index": 23,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-33__tp-11-jpg-320x240-6b05d89598.png",
+          "seconds": 0.8531922521069646
+        },
+        {
+          "index": 24,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-art-56__tp-12-jpg-320x240-734e084b9d.png",
+          "seconds": 0.8199301343411207
+        },
+        {
+          "index": 25,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-92__tp-13-jpg-320x240-b6725bf853.png",
+          "seconds": 0.8412604685872793
+        },
+        {
+          "index": 26,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-txt-69__tp-14-tif-1024x768-844dc1ef41.png",
+          "seconds": 1.4158269530162215
+        },
+        {
+          "index": 27,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-pla-70__tp-15-tif-1024x768-d60abe12f1.png",
+          "seconds": 0.8565468927845359
+        },
+        {
+          "index": 28,
+          "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+          "seconds": 0.8609166536480188
+        }
+      ]
+    },
+    "15_synthetic_clean_degraded_adapter": {
+      "passed": true,
+      "returncode": 0,
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/adapter_selftest.log",
+      "log_tail": [
+        "[SELF-TEST] PASS",
+        "  - prompt mapping deterministic",
+        "  - duplicate basename -> unique stems/images",
+        "  - Korus tri-value binarisation",
+        "  - tiny mask official-drop vs diagnostic-keep",
+        "  - Columbia edge/region mask audit",
+        "  - OpenSDID key parsing",
+        "  - MagicBrush Turn-1 source/target pairing",
+        "  - synthetic composite degradation",
+        "  - pure-classification AIGC manifest",
+        "  - MagicBrush target/mask size assertion",
+        "  - extension-less stem uniqueness + hash suffix after truncation",
+        "  - explicit clean/degraded real+fake table with pixel SHA-256 audit",
+        "  - MagicBrush parquet strict test split + turn_index + native bytes",
+        "  - OpenSDID integer label + mask geometry + stratified selection",
+        "  - OpenSDID rejects key without real/fake component",
+        "  - OpenSDID rejects non-integer string label",
+        "  - OpenSDID rejects real row with non-empty mask",
+        "  - OpenSDID rejects missing/under-quota strata by default",
+        "  - OpenSDID pixel/perceptual base-image clustering"
+      ]
+    },
+    "16_batch64_vram_capacity": {
+      "passed": true,
+      "samples": 64,
+      "batch_size": 64,
+      "gpu_total_mib": 24564,
+      "agent_peak_vram_mib": 20980,
+      "headroom_mib": 3584,
+      "agent_status": "ok",
+      "gpu_zero_after": true,
+      "result_counts": {
+        "batch64_tp": 32,
+        "batch64_au": 32
+      },
+      "benchmark": "/root/autodl-tmp/ForgeryVCR/results/phase0/batch64_pipeline_benchmark.json",
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+          "--repo",
+          "/root/autodl-tmp/ForgeryVCR",
+          "--suite-root",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_suite/832x",
+          "--datasets",
+          "batch64_tp",
+          "batch64_au",
+          "--exp-name",
+          "batch64_vram",
+          "--output-dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_output",
+          "--mode",
+          "cls_only",
+          "--no-use-sam2",
+          "--latency-probe",
+          "0",
+          "--batch-size",
+          "64",
+          "--bootstrap-n",
+          "0",
+          "--no-eval-strict",
+          "--benchmark-json",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/batch64_pipeline_benchmark.json"
+        ],
+        "returncode": 0,
+        "seconds": 109.68385431542993,
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/batch64_pipeline.log",
+        "log_tail": [
+          "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/faults/batch64_output/pipeline_benchmark.json",
+          "       tool_maps: status=ok seconds=14.730670843273401 peak_vram=4098",
+          "       agent: status=ok seconds=92.19752987567335 peak_vram=20980",
+          "       latency_probe: status=skipped seconds=None peak_vram=None",
+          "       sam2: status=skipped seconds=None peak_vram=None",
+          "       extended_eval: status=ok seconds=1.8046392872929573 peak_vram=None"
+        ]
+      }
+    },
+    "18_prompt_map_missing_empty_incomplete_rejected": {
+      "passed": true,
+      "pipeline": {
+        "missing_file": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_file",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.23784190602600574,
+          "stderr_excerpt": [
+            "[ERROR] explicit --prompt-map: --prompt-map not found: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_file.log"
+        },
+        "empty_object": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_empty_object",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.2429663622751832,
+          "stderr_excerpt": [
+            "[ERROR] explicit --prompt-map: --prompt-map must be a non-empty JSON object keyed by pair_id: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_empty_object.log"
+        },
+        "missing_sample_mapping": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_sample_mapping",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/incomplete_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.23888786882162094,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapping_key_missing_or_not_dict'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_missing_sample_mapping.log"
+        },
+        "numeric_prompt_value": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_numeric_prompt_value",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/numeric_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.23882825952023268,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'int', 'value': 123}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_numeric_prompt_value.log"
+        },
+        "whitespace_prompt_value": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_whitespace_prompt_value",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/whitespace_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.25267462246119976,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'str', 'value': '   '}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_whitespace_prompt_value.log"
+        },
+        "manifest_lock_conflict": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/locked_manifest.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_manifest_lock_conflict",
+            "--eval-only",
+            "--reuse-output",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/conflict_prompt_map.json",
+            "--bootstrap-n",
+            "0"
+          ],
+          "returncode": 1,
+          "seconds": 0.25057131703943014,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 29 manifest samples; first: [{'index': 28, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapped_prompt_conflicts_with_manifest_lock', 'mapped_sha256': 'eee00194afdb13cc57022922717aa72fe954c25973cf74de2380bb3a771d56db', 'manifest_sha256': '3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/pipeline_manifest_lock_conflict.log"
+        }
+      },
+      "fixed_prompt_inference": {
+        "missing_file": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_file",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.483600240200758,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map not found: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/missing_prompt_map.json"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_file.log"
+        },
+        "empty_object": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_empty_object",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.331954875960946,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map must be a non-empty JSON object keyed by pair_id: /root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/empty_prompt_map.json"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_empty_object.log"
+        },
+        "missing_sample_mapping": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_sample_mapping",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/incomplete_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.590075303800404,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapping_key_missing_or_not_dict'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_missing_sample_mapping.log"
+        },
+        "numeric_prompt_value": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_numeric_prompt_value",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/numeric_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.503667900338769,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'int', 'value': 123}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_numeric_prompt_value.log"
+        },
+        "whitespace_prompt_value": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_whitespace_prompt_value",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/whitespace_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.8909032056108117,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'prompt_not_nonempty_string', 'value_type': 'str', 'value': '   '}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_whitespace_prompt_value.log"
+        },
+        "manifest_lock_conflict": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/subset_manifest.json",
+            "--output_dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_manifest_lock_conflict",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--skip-agent",
+            "--prompt-map",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/conflict_prompt_map.json",
+            "--meta-manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+          ],
+          "returncode": 1,
+          "seconds": 2.6540164165198803,
+          "stderr_excerpt": [
+            "[ERROR] --prompt-map failed strict validation for 1 of 10 manifest samples; first: [{'index': 0, 'stem': 'smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699', 'pair_id': 'casia-tp:sec:91', 'key': 'casia-tp:sec:91', 'trial_seed': '42', 'reason': 'mapped_prompt_conflicts_with_manifest_lock', 'mapped_sha256': 'eee00194afdb13cc57022922717aa72fe954c25973cf74de2380bb3a771d56db', 'manifest_sha256': '3b84ebc84c540f38cbf1422ddb558f672d99e04f098a8d1b4e06965c0d48696d'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/prompt_map_rejections/fixed_manifest_lock_conflict.log"
+        }
+      },
+      "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/prompt_map_cli_rejection.json"
+    },
+    "19_gpu_idle_gate_10mib_and_query_failure": {
+      "passed": true,
+      "threshold_mib": 10,
+      "busy_20mib": {
+        "zero": false,
+        "idle": false,
+        "query_ok": true,
+        "memory_mib": 20,
+        "apps": [],
+        "threshold_mib": 10,
+        "errors": [],
+        "reason": "gpu_not_idle",
+        "history": [
+          {
+            "memory_mib": 20,
+            "apps": [],
+            "query_ok": true,
+            "idle": false
+          }
+        ]
+      },
+      "query_failure": {
+        "zero": false,
+        "idle": false,
+        "query_ok": false,
+        "memory_mib": null,
+        "apps": [],
+        "threshold_mib": 10,
+        "errors": [
+          "memory query exit=1: simulated nvidia-smi failure",
+          "compute-apps query exit=1: simulated nvidia-smi failure"
+        ],
+        "reason": "gpu_query_failed",
+        "history": [
+          {
+            "memory_mib": null,
+            "apps": [],
+            "query_ok": false,
+            "idle": false
+          }
+        ]
+      }
+    },
+    "20_stage1_exception_pgid_cleanup": {
+      "passed": true,
+      "returncode": 1,
+      "stage": {
+        "status": "error",
+        "error": "RuntimeError: injected Stage 1 failure after tool services started (FVCR_STAGE1_RAISE_AFTER_START=1)",
+        "seconds": 4.442418618127704,
+        "peak_vram_mib": 1,
+        "stop_services": {
+          "pgid": 202039,
+          "pids_at_start": [
+            202039,
+            202041
+          ],
+          "members_before_stop": [
+            {
+              "pid": 202039,
+              "ppid": 202031,
+              "pgid": 202039,
+              "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+            },
+            {
+              "pid": 202045,
+              "ppid": 202039,
+              "pgid": 202039,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+            },
+            {
+              "pid": 202046,
+              "ppid": 202039,
+              "pgid": 202039,
+              "command": "env ROCM_VISIBLE_DEVICES=0 CUDA_VISIBLE_DEVICES=0 /root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+            },
+            {
+              "pid": 202047,
+              "ppid": 202039,
+              "pgid": 202039,
+              "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+            }
+          ],
+          "actions": [
+            "SIGTERM suite-owned pgid 202039"
+          ],
+          "remaining_after_kill": [],
+          "port_5000_released": true,
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          },
+          "gpu_zero": true
+        },
+        "log_tail": [
+          "--- Starting ForgeryVCR forensic services (logs in /root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_injected_failure/logs/tool_services) ---",
+          "[INFO] python=/root/autodl-tmp/envs/forgeryvcr/bin/python  instances=1",
+          "[INFO] Press Ctrl+C to stop all services.",
+          "[STARTING] npp (ports 5010-5010)",
+          "[STARTING] fft (ports 5020-5020)",
+          "[STARTING] ela (port 5003)",
+          "[STARTING] API gateway (port 5000)",
+          "[WAITING] loading forensic services...",
+          "Terminated",
+          "",
+          "--- Stopping all services ---",
+          "All services stopped."
+        ]
+      },
+      "pgid": 202039,
+      "remaining_members": [],
+      "port_5000_free": true,
+      "gpu_after": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+          "--repo",
+          "/root/autodl-tmp/ForgeryVCR",
+          "--suite-root",
+          "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+          "--datasets",
+          "smoke_phase0_tp",
+          "smoke_phase0_au",
+          "--output-dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_injected_failure",
+          "--mode",
+          "cls_only",
+          "--no-use-sam2",
+          "--bootstrap-n",
+          "0",
+          "--benchmark-json",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_injected_failure_benchmark.json",
+          "--eval-strict"
+        ],
+        "returncode": 1,
+        "seconds": 4.71545931790024,
+        "stderr_excerpt": [
+          "[ERROR] injected Stage 1 failure after tool services started (FVCR_STAGE1_RAISE_AFTER_START=1)"
+        ],
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_injected_failure.log"
+      }
+    },
+    "23_stage1_sigterm_generator_cleanup": {
+      "contract": "SIGTERM during Stage-1 generator must reap generator PGID and tool-service PGID, release port 5000, and leave the GPU idle",
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x",
+        "--manifest",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x/eval_dataset.json",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_output",
+        "--mode",
+        "cls_only",
+        "--no-use-sam2",
+        "--tool-workers",
+        "1",
+        "--bootstrap-n",
+        "0",
+        "--benchmark-json",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_benchmark.json",
+        "--eval-strict"
+      ],
+      "injected": true,
+      "returncode": 143,
+      "generator_pid": 202720,
+      "generator_pgid": 202720,
+      "generator_report": {
+        "label": "generate_tool_maps.py",
+        "pgid": 202720,
+        "pid": 202720,
+        "pids_at_start": [
+          202720
+        ],
+        "members_before_stop": [
+          {
+            "pid": 202720,
+            "ppid": 202073,
+            "pgid": 202720,
+            "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/data/prepare/generate_tool_maps.py --base_dir /root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x --datasets smoke_phase0_tp smoke_phase0_au --out_root /root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm_suite/832x/tool_maps --tools ELA FFT NPP --workers 1 --gateway http://127.0.0.1:5000/run"
+          }
+        ],
+        "alive_at_stop": true,
+        "actions": [
+          "SIGTERM child pgid 202720 (generate_tool_maps.py)"
+        ],
+        "remaining_after_kill": [],
+        "zombie_after_kill": [],
+        "process_exitcode": -15
+      },
+      "generator_remaining_members": [],
+      "service_pgid": 202079,
+      "service_stop_report": {
+        "pgid": 202079,
+        "pids_at_start": [
+          202079,
+          202081
+        ],
+        "members_before_stop": [
+          {
+            "pid": 202079,
+            "ppid": 202073,
+            "pgid": 202079,
+            "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+          },
+          {
+            "pid": 202084,
+            "ppid": 202079,
+            "pgid": 202079,
+            "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+          },
+          {
+            "pid": 202085,
+            "ppid": 202079,
+            "pgid": 202079,
+            "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+          },
+          {
+            "pid": 202086,
+            "ppid": 202079,
+            "pgid": 202079,
+            "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+          },
+          {
+            "pid": 202087,
+            "ppid": 202079,
+            "pgid": 202079,
+            "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+          }
+        ],
+        "actions": [
+          "SIGTERM suite-owned pgid 202079"
+        ],
+        "remaining_after_kill": [],
+        "port_5000_released": true,
+        "gpu_zero_after": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "gpu_zero": true
+      },
+      "service_remaining_members": [],
+      "port_5000_free": true,
+      "gpu_after": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "gpu_check_after_tool_maps": {
+        "zero": true,
+        "idle": true,
+        "query_ok": true,
+        "memory_mib": 1,
+        "apps": [],
+        "threshold_mib": 10,
+        "history": [
+          {
+            "memory_mib": 1,
+            "apps": [],
+            "query_ok": true,
+            "idle": true
+          }
+        ]
+      },
+      "passed": true,
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/stage1_sigterm.log",
+      "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/stage1_sigterm_cleanup.json"
+    },
+    "21_tool_cache_tamper_blocked": {
+      "passed": true,
+      "results": {
+        "cache_key_tamper": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--eval-only",
+            "--skip-tool-maps",
+            "--reuse-output",
+            "--bootstrap-n",
+            "0",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_tamper/cache_key_output"
+          ],
+          "returncode": 1,
+          "seconds": 1.5035378569737077,
+          "stderr_excerpt": [
+            "[ERROR] tool-map cache key/file validation failed during skip_tool_maps_reuse: 1 mismatch(es); first: [{'tool_map_path': '/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png', 'field': 'input_pixel_sha256', 'recorded': '0000000000000000000000000000000000000000000000000000000000000000', 'expected': '6f62b569fe157f94b5fd9ff2c31b0cfc008b25ea9c61f0713cb7dee4e96d2be8'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_tamper/cache_key_tamper.log"
+        },
+        "tool_file_tamper": {
+          "cmd": [
+            "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+            "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+            "--repo",
+            "/root/autodl-tmp/ForgeryVCR",
+            "--suite-root",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+            "--manifest",
+            "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+            "--datasets",
+            "smoke_phase0_tp",
+            "smoke_phase0_au",
+            "--eval-only",
+            "--skip-tool-maps",
+            "--reuse-output",
+            "--bootstrap-n",
+            "0",
+            "--output-dir",
+            "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_tamper/tool_file_output"
+          ],
+          "returncode": 1,
+          "seconds": 1.4434682615101337,
+          "stderr_excerpt": [
+            "[ERROR] tool-map cache key/file validation failed during skip_tool_maps_reuse: 1 mismatch(es); first: [{'tool_map_path': '/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png', 'field': 'tool_map_sha256', 'recorded': 'd0e5b34954751c445caa624f3a98636f7575a6a2b3692d3d092f59a6aa2b42a5', 'expected': 'd0182431575ee8e89a11370874764057d28961157f1911450daca551e5e8c060'}]"
+          ],
+          "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_tamper/tool_file_tamper.log"
+        }
+      },
+      "restored": true,
+      "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/tool_cache_tamper_block.json"
+    },
+    "24_tool_cache_unsigned_reuse_blocked": {
+      "contract": "ordinary Stage 1 must block and must not write a new cache key when old tool maps exist without tool_map_cache_keys.json; explicit --force-regenerate-tool-maps clears old maps/indices",
+      "old_tool_map_count": 87,
+      "old_tool_maps_sample": [
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/ELA/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_ELA.png",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/FFT/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_FFT.png",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/tool_maps/smoke_phase0_au/NPP/smoke_phase0__casia-au-Au_ani_0001__au-00-jpg-1920x1080-44e949eae8_NPP.png"
+      ],
+      "cache_key_written": false,
+      "service_port_bound_after_run": false,
+      "run": {
+        "cmd": [
+          "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+          "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+          "--repo",
+          "/root/autodl-tmp/ForgeryVCR",
+          "--suite-root",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x",
+          "--manifest",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/832x/eval_dataset.json",
+          "--datasets",
+          "smoke_phase0_tp",
+          "smoke_phase0_au",
+          "--output-dir",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/output",
+          "--bootstrap-n",
+          "0"
+        ],
+        "returncode": 2,
+        "seconds": 0.3248419286683202,
+        "stderr_excerpt": [
+          "[ERROR] [BLOCKED] existing tool maps without tool_map_cache_keys.json signature (87/87 expected files, 87 files under tool root); refusing silent reuse. Re-run with --force-regenerate-tool-maps to delete old maps/indices and regenerate from scratch."
+        ],
+        "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/unsigned_reuse.log"
+      },
+      "force_cleanup": {
+        "removed": [
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps_ELA.json",
+          "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_map_cache_keys.json"
+        ],
+        "tool_root": "/root/autodl-tmp/ForgeryVCR/results/phase0/faults/tool_cache_unsigned/force_cleanup_fixture/832x/tool_maps"
+      },
+      "force_cleared": true,
+      "passed": true,
+      "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/tool_cache_unsigned_reuse_block.json"
+    },
+    "22_native_resolution_gt_diagnostics": {
+      "passed": true,
+      "vanished": {
+        "passed": true,
+        "native_size": [
+          2000,
+          2000
+        ],
+        "target_position": [
+          4,
+          4
+        ],
+        "at_832_foreground_pixels": 0,
+        "native_diag_bboxes": [
+          [
+            4,
+            4,
+            6,
+            6
+          ]
+        ],
+        "answer": "<answer>fake, <|box_start|>(3,3),(4,4)<|box_end|></answer>",
+        "report": {
+          "returncode": 0,
+          "official": {
+            "pred_is_fake": true,
+            "pred_bboxes": [
+              [
+                2,
+                2,
+                3,
+                3
+              ]
+            ],
+            "bbox_iou": 0.0,
+            "pixel_iou": 0.0,
+            "pixel_f1": 0.0,
+            "gt_mask_found": true,
+            "pred_mask_found": true
+          },
+          "extended": {
+            "gt_vanished_after_832_resize": true,
+            "invalid_native_gt": false,
+            "bucket": "B6_tp_low_bbox",
+            "bucket_reason": null,
+            "bbox_iou": 0.0,
+            "native_diag_bbox_iou": 0.14285714285714285,
+            "native_diag_pixel_f1": 0.25,
+            "native_diag_pixel_iou": 0.14285714285714285
+          },
+          "native_aggregate": {
+            "n": 1,
+            "BBox_IoU": 0.14285714285714285,
+            "Pixel_F1": 0.25,
+            "Pixel_IoU": 0.14285714285714285
+          }
+        }
+      },
+      "native_black": {
+        "passed": true,
+        "returncode": 2,
+        "extended": {
+          "invalid_native_gt": true,
+          "bucket": "B1_exec_or_parse_error",
+          "bucket_reason": "invalid_gt_mask"
+        },
+        "blocking": {
+          "strict": true,
+          "fatal_fault_count": 1,
+          "fatal_fault_keys": {
+            "invalid_gt_mask_empty": 1
+          },
+          "blocked_on_execution_faults": true,
+          "blocked": true
+        }
+      },
+      "evidence": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_evidence/native_gt_diagnostics.json"
+    },
+    "17_tool_map_cache_key_contract": {
+      "passed": true,
+      "path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_map_cache_keys.json",
+      "entries_total": 87,
+      "unique_cache_keys": 87,
+      "tool_versions": {
+        "ELA": "464bcc7afe20413e64b5c27c662566bfd7cc0980b5ae32e4474a10e66ca94122",
+        "FFT": "d64d8391b3fac7d08b337efde21d2b320a55ac4e9806617d88c9fe783ed0c05d",
+        "NPP": "ad66a53a913b2c0dfa7e0003391afd20c2241fc553d831abfb88b778bf7241df"
+      }
+    }
+  },
+  "pipeline": {
+    "main": {
+      "metadata": {
+        "generated_at_utc": "2026-12-06T13:27:45.974529+00:00",
+        "repo": "/root/autodl-tmp/ForgeryVCR",
+        "suite_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+        "manifest_used": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.with_prompts.json",
+        "output_dir": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+        "datasets": [
+          "smoke_phase0_tp",
+          "smoke_phase0_au"
+        ],
+        "mode": "localization",
+        "use_sam2": true,
+        "exp_name": "smoke_phase0",
+        "seed": 42,
+        "tool_instances": 1,
+        "batch_size": 64,
+        "meta_manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+        "prompt_injection": {
+          "injected": 29,
+          "misses": 0,
+          "path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.with_prompts.json",
+          "verified": true,
+          "validation": {
+            "validated": true,
+            "source": "--prompt-map",
+            "checked_samples": 29,
+            "manifest_locked_samples": 0,
+            "unique_keys": 29
+          }
+        }
+      },
+      "counts": {
+        "manifest_samples": 29
+      },
+      "listings_created": {},
+      "tool_indices_before": {
+        "counts": {
+          "ELA": 29,
+          "FFT": 29,
+          "NPP": 29
+        },
+        "missing": {
+          "ELA": 29,
+          "FFT": 29,
+          "NPP": 29
+        }
+      },
+      "stages": {
+        "tool_maps": {
+          "status": "ok",
+          "health": {
+            "ok": true,
+            "attempts": 5
+          },
+          "seconds": 11.163488891907036,
+          "peak_vram_mib": 5142,
+          "generate_tool_maps": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/data/prepare/generate_tool_maps.py",
+              "--base_dir",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+              "--datasets",
+              "smoke_phase0_tp",
+              "smoke_phase0_au",
+              "--out_root",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_maps",
+              "--tools",
+              "ELA",
+              "FFT",
+              "NPP",
+              "--workers",
+              "16",
+              "--gateway",
+              "http://127.0.0.1:5000/run"
+            ],
+            "returncode": 0,
+            "seconds": 2.6230672085657716,
+            "peak_vram_mib": null,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/logs/generate_tool_maps.log",
+            "log_tail": [
+              "[INFO] tools=['ELA', 'FFT', 'NPP'] datasets=['smoke_phase0_tp', 'smoke_phase0_au']",
+              "[INFO] 87 to render, 0 already cached, 16 workers",
+              "",
+              "  0%|          | 0/87 [00:00<?, ?it/s]",
+              "  1%|          | 1/87 [00:00<00:18,  4.58it/s]",
+              "  7%|▋         | 6/87 [00:00<00:03, 21.92it/s]",
+              " 10%|█         | 9/87 [00:00<00:03, 23.74it/s]",
+              " 16%|█▌        | 14/87 [00:00<00:02, 31.08it/s]",
+              " 23%|██▎       | 20/87 [00:00<00:01, 38.76it/s]",
+              " 29%|██▊       | 25/87 [00:00<00:01, 34.17it/s]",
+              " 39%|███▉      | 34/87 [00:00<00:01, 48.37it/s]",
+              " 47%|████▋     | 41/87 [00:01<00:00, 48.73it/s]",
+              " 54%|█████▍    | 47/87 [00:01<00:00, 49.92it/s]",
+              " 63%|██████▎   | 55/87 [00:01<00:00, 57.57it/s]",
+              " 72%|███████▏  | 63/87 [00:01<00:00, 61.64it/s]",
+              " 80%|████████  | 70/87 [00:01<00:00, 60.69it/s]",
+              " 89%|████████▊ | 77/87 [00:01<00:00, 62.89it/s]",
+              " 98%|█████████▊| 85/87 [00:01<00:00, 65.92it/s]",
+              "100%|██████████| 87/87 [00:01<00:00, 48.76it/s]",
+              "[DONE] success=87 failed=0"
+            ]
+          },
+          "stop_services": {
+            "pgid": 185176,
+            "pids_at_start": [
+              185176,
+              185178,
+              185179
+            ],
+            "members_before_stop": [
+              {
+                "pid": 185176,
+                "ppid": 185173,
+                "pgid": 185176,
+                "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+              },
+              {
+                "pid": 185181,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+              },
+              {
+                "pid": 185182,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+              },
+              {
+                "pid": 185183,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+              },
+              {
+                "pid": 185184,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+              }
+            ],
+            "actions": [
+              "SIGTERM suite-owned pgid 185176"
+            ],
+            "remaining_after_kill": [],
+            "port_5000_released": true,
+            "gpu_zero_after": {
+              "zero": true,
+              "idle": true,
+              "query_ok": true,
+              "memory_mib": 1,
+              "apps": [],
+              "threshold_mib": 10,
+              "history": [
+                {
+                  "memory_mib": 1,
+                  "apps": [],
+                  "query_ok": true,
+                  "idle": true
+                }
+              ]
+            },
+            "gpu_zero": true
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          },
+          "tool_indices": {
+            "counts": {
+              "ELA": 29,
+              "FFT": 29,
+              "NPP": 29
+            },
+            "missing": {
+              "ELA": 0,
+              "FFT": 0,
+              "NPP": 0
+            }
+          },
+          "tool_coverage": {
+            "expected": 87,
+            "present": 87,
+            "missing": 0
+          }
+        },
+        "agent": {
+          "status": "ok",
+          "seconds": 82.87286886386573,
+          "peak_vram_mib": 20918,
+          "samples": 29,
+          "result_counts": {
+            "smoke_phase0_tp": 18,
+            "smoke_phase0_au": 11
+          },
+          "expected_result_counts": {
+            "smoke_phase0_tp": 18,
+            "smoke_phase0_au": 11
+          },
+          "result_count_mismatches": {},
+          "prompt_lock": true,
+          "throughput_samples_per_s": 0.34993358378407236,
+          "mean_seconds_per_sample": 2.857685133236749,
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+              "--repo",
+              "/root/autodl-tmp/ForgeryVCR",
+              "--manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.with_prompts.json",
+              "--output_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+              "--datasets",
+              "smoke_phase0_tp",
+              "smoke_phase0_au",
+              "--seed",
+              "42",
+              "--batch-size",
+              "64",
+              "--prompt-map",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/prompt_map.json",
+              "--meta-manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+              "--require-locked-prompts"
+            ],
+            "returncode": 0,
+            "seconds": 82.87286886386573,
+            "peak_vram_mib": 20918,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/logs/agent_inference.log",
+            "log_tail": [
+              "",
+              " 21%|██        | 6/29 [00:02<00:05,  3.94it/s]\u001b[A",
+              "",
+              " 31%|███       | 9/29 [00:02<00:02,  6.79it/s]\u001b[A",
+              "",
+              " 72%|███████▏  | 21/29 [00:02<00:00, 22.46it/s]\u001b[A",
+              "100%|██████████| 29/29 [00:02<00:00, 11.11it/s]",
+              "(EngineCore pid=188318) WARNING 12-06 21:29:11 [jit_monitor.py:103] Triton kernel JIT compilation during inference: rotary_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.",
+              "",
+              "",
+              "  0%|          | 0/15 [00:00<?, ?it/s]\u001b[A",
+              "",
+              "  7%|▋         | 1/15 [00:00<00:03,  4.25it/s]\u001b[A",
+              "",
+              " 40%|████      | 6/15 [00:00<00:00, 12.69it/s]\u001b[A",
+              "100%|██████████| 15/15 [00:00<00:00, 26.80it/s]",
+              "",
+              "GPU 0 Inference: 100%|██████████| 1/1 [00:16<00:00, 16.60s/it]",
+              "GPU 0 Inference: 100%|██████████| 1/1 [00:16<00:00, 16.60s/it]",
+              "(EngineCore pid=188318) INFO 12-06 21:29:12 [core.py:1178] [shutdown] EngineCore: trigger received signal=SIGTERM",
+              "(EngineCore pid=188318) INFO 12-06 21:29:12 [core.py:1297] [shutdown] EngineCore: start mode=abort timeout=0s",
+              "(EngineCore pid=188318) INFO 12-06 21:29:12 [core.py:1328] [shutdown] EngineCore: request processing complete; starting resource teardown",
+              "(EngineCore pid=188318) INFO 12-06 21:29:12 [core.py:1191] [shutdown] EngineCore: exiting busy loop",
+              "[Fixed Prompt Agent] results saved.",
+              "[Fixed Prompt Agent] prompt lock verified: 29 samples byte-identical"
+            ]
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        },
+        "latency_probe": {
+          "status": "ok",
+          "seconds": 93.01974910777062,
+          "peak_vram_mib": 20920,
+          "latency": {
+            "mean": 1.2432384653787674,
+            "p50": 0.8473012829199433,
+            "p90": 1.2863099319860338,
+            "p95": 1.4967648614197966,
+            "min": 0.8078062664717436,
+            "max": 8.484013242647052,
+            "sum": 36.053915495984256
+          },
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/ext_eval/latency_probe.py",
+              "--repo",
+              "/root/autodl-tmp/ForgeryVCR",
+              "--suite-root",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+              "--manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.with_prompts.json",
+              "--model-path",
+              "/root/autodl-tmp/ForgeryVCR/weights/ForgeryVCR/GRPO",
+              "--output",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/latency_probe.json",
+              "--n",
+              "0",
+              "--seed",
+              "42"
+            ],
+            "returncode": 0,
+            "seconds": 93.01974910777062,
+            "peak_vram_mib": 20920,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/logs/latency_probe.log",
+            "log_tail": [
+              "[latency] 11/29 1.254s",
+              "[latency] 12/29 0.813s",
+              "[latency] 13/29 0.829s",
+              "[latency] 14/29 0.825s",
+              "[latency] 15/29 0.814s",
+              "[latency] 16/29 0.835s",
+              "[latency] 17/29 0.827s",
+              "[latency] 18/29 0.847s",
+              "[latency] 19/29 0.841s",
+              "[latency] 20/29 0.847s",
+              "[latency] 21/29 1.044s",
+              "[latency] 22/29 1.551s",
+              "[latency] 23/29 0.841s",
+              "[latency] 24/29 0.853s",
+              "[latency] 25/29 0.820s",
+              "[latency] 26/29 0.841s",
+              "[latency] 27/29 1.416s",
+              "[latency] 28/29 0.857s",
+              "[latency] 29/29 0.861s",
+              "[DONE] latency probe -> /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/latency_probe.json",
+              "       p50=0.847s p95=1.497s",
+              "(EngineCore pid=189374) INFO 12-06 21:30:47 [core.py:1178] [shutdown] EngineCore: trigger received signal=SIGTERM",
+              "(EngineCore pid=189374) INFO 12-06 21:30:47 [core.py:1297] [shutdown] EngineCore: start mode=abort timeout=0s",
+              "(EngineCore pid=189374) INFO 12-06 21:30:47 [core.py:1328] [shutdown] EngineCore: request processing complete; starting resource teardown",
+              "(EngineCore pid=189374) INFO 12-06 21:30:47 [core.py:1191] [shutdown] EngineCore: exiting busy loop"
+            ]
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        },
+        "sam2": {
+          "status": "ok",
+          "seconds": 31.234890705905855,
+          "peak_vram_mib": 2258,
+          "pred_mask_files": 21,
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/ext_eval/run_fixed_prompt_inference.py",
+              "--repo",
+              "/root/autodl-tmp/ForgeryVCR",
+              "--manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.with_prompts.json",
+              "--output_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+              "--datasets",
+              "smoke_phase0_tp",
+              "smoke_phase0_au",
+              "--seed",
+              "42",
+              "--skip-agent",
+              "--use-sam2",
+              "--prompt-map",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/prompt_map.json",
+              "--meta-manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+            ],
+            "returncode": 0,
+            "seconds": 31.234890705905855,
+            "peak_vram_mib": 2258,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/logs/sam2_masks.log",
+            "log_tail": [
+              "[Fixed Prompt Agent] skipped",
+              "",
+              ">>> Starting SAM2 Mask Generation...",
+              "Mask Output: /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/pred_masks",
+              "Found 21 samples requiring mask generation.",
+              "[SAM2 Generation] Done."
+            ]
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        },
+        "extended_eval": {
+          "status": "ok",
+          "seconds": 2.620381117798388,
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+              "--results_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+              "--manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+              "--output_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/extended_eval",
+              "--mode",
+              "localization",
+              "--bootstrap_n",
+              "100",
+              "--bootstrap_seed",
+              "42",
+              "--mask_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/pred_masks",
+              "--meta_manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl"
+            ],
+            "returncode": 0,
+            "seconds": 2.620381117798388,
+            "peak_vram_mib": null,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/logs/extended_eval.log",
+            "log_tail": [
+              "",
+              "Evaluating manifest:   0%|          | 0/29 [00:00<?, ?it/s]/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py:587: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)",
+              "  image = Image.fromarray(mask.astype(np.uint8) * 255, mode=\"L\")",
+              "",
+              "Evaluating manifest:  45%|████▍     | 13/29 [00:00<00:00, 123.74it/s]",
+              "Evaluating manifest:  90%|████████▉ | 26/29 [00:00<00:00, 39.06it/s] ",
+              "Evaluating manifest: 100%|██████████| 29/29 [00:00<00:00, 40.60it/s]",
+              "[extended] n=29 valid=29 TP=18 FP=3 TN=8 FN=0 BalACC=0.8636363636363636 FakeF1=0.923076923076923 PixelF1=0.7176000032723111 BBoxIoU=0.7118881222234108",
+              "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 3, 'reason_counts': {}}, 'B4_detection_tn': {'count': 8, 'reason_counts': {}}, 'B5_tp_no_valid_bbox': {'count': 0, 'reason_counts': {}}, 'B6_tp_low_bbox': {'count': 4, 'reason_counts': {}}, 'B7_tp_mid_bbox': {'count': 0, 'reason_counts': {}}, 'B8_tp_high_bbox_low_mask': {'count': 0, 'reason_counts': {}}, 'B9_tp_high_bbox_high_mask': {'count': 14, 'reason_counts': {}}}"
+            ]
+          },
+          "report": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/extended_eval/diag_report.json",
+          "blocked_on_execution_faults": false,
+          "fatal_fault_count": 0,
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        }
+      },
+      "gpu_checks": {
+        "after_tool_maps": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "before_agent": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_agent": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_latency_probe": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_sam2": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_extended_eval": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "disk": {
+        "before": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54321876992,
+          "free_bytes": 106739396608,
+          "used_gib": 50.591,
+          "free_gib": 99.409
+        },
+        "after_agent": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54391922688,
+          "free_bytes": 106669350912,
+          "used_gib": 50.656,
+          "free_gib": 99.344
+        },
+        "after_sam2": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54392074240,
+          "free_bytes": 106669199360,
+          "used_gib": 50.657,
+          "free_gib": 99.343
+        },
+        "after_eval": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54392225792,
+          "free_bytes": 106669047808,
+          "used_gib": 50.657,
+          "free_gib": 99.343
+        },
+        "after": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54392225792,
+          "free_bytes": 106669047808,
+          "used_gib": 50.657,
+          "free_gib": 99.343
+        },
+        "per_image_bytes": {
+          "suite_832x": 3126300.4827586208,
+          "tool_maps": 2393280.0,
+          "pred_masks": 2005.344827586207
+        },
+        "component_bytes": {
+          "suite_832x": 90662714,
+          "tool_maps": 69405120,
+          "pred_masks": 58155,
+          "results_json": 321773
+        }
+      },
+      "tool_artifacts_pre_generate": {
+        "any": false,
+        "expected_files": [],
+        "tool_root_files": [],
+        "expected_count": 87,
+        "existing_expected_count": 0
+      },
+      "tool_indices_after": {
+        "counts": {
+          "ELA": 29,
+          "FFT": 29,
+          "NPP": 29
+        },
+        "missing": {
+          "ELA": 0,
+          "FFT": 0,
+          "NPP": 0
+        }
+      },
+      "tool_coverage": {
+        "expected": 87,
+        "present": 87,
+        "missing": 0
+      },
+      "tool_cache_keys": {
+        "path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/tool_map_cache_keys.json",
+        "entries_total": 87,
+        "unique_cache_keys": 87,
+        "tool_versions": {
+          "ELA": "464bcc7afe20413e64b5c27c662566bfd7cc0980b5ae32e4474a10e66ca94122",
+          "FFT": "d64d8391b3fac7d08b337efde21d2b320a55ac4e9806617d88c9fe783ed0c05d",
+          "NPP": "ad66a53a913b2c0dfa7e0003391afd20c2241fc553d831abfb88b778bf7241df"
+        }
+      },
+      "stage1_process_cleanup": {
+        "child_groups": [
+          {
+            "label": "generate_tool_maps.py",
+            "pgid": 185803,
+            "pid": 185803,
+            "pids_at_start": [
+              185803
+            ],
+            "members_before_stop": [],
+            "alive_at_stop": false,
+            "actions": [],
+            "remaining_after_kill": [],
+            "zombie_after_kill": [],
+            "process_exitcode": 0
+          }
+        ],
+        "tool_services": [
+          {
+            "pgid": 185176,
+            "pids_at_start": [
+              185176,
+              185178,
+              185179
+            ],
+            "members_before_stop": [
+              {
+                "pid": 185176,
+                "ppid": 185173,
+                "pgid": 185176,
+                "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+              },
+              {
+                "pid": 185181,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+              },
+              {
+                "pid": 185182,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+              },
+              {
+                "pid": 185183,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+              },
+              {
+                "pid": 185184,
+                "ppid": 185176,
+                "pgid": 185176,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+              }
+            ],
+            "actions": [
+              "SIGTERM suite-owned pgid 185176"
+            ],
+            "remaining_after_kill": [],
+            "port_5000_released": true,
+            "gpu_zero_after": {
+              "zero": true,
+              "idle": true,
+              "query_ok": true,
+              "memory_mib": 1,
+              "apps": [],
+              "threshold_mib": 10,
+              "history": [
+                {
+                  "memory_mib": 1,
+                  "apps": [],
+                  "query_ok": true,
+                  "idle": true
+                }
+              ]
+            },
+            "gpu_zero": true
+          }
+        ]
+      },
+      "tool_coverage_preflight": {
+        "expected": 87,
+        "present": 87,
+        "missing": 0,
+        "indices": {
+          "counts": {
+            "ELA": 29,
+            "FFT": 29,
+            "NPP": 29
+          },
+          "missing": {
+            "ELA": 0,
+            "FFT": 0,
+            "NPP": 0
+          }
+        }
+      }
+    },
+    "main_run": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x",
+        "--datasets",
+        "smoke_phase0_tp",
+        "smoke_phase0_au",
+        "--exp-name",
+        "smoke_phase0",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0",
+        "--mode",
+        "localization",
+        "--use-sam2",
+        "--latency-probe",
+        "-1",
+        "--bootstrap-n",
+        "100",
+        "--benchmark-json",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_pipeline_benchmark.json"
+      ],
+      "returncode": 0,
+      "seconds": 222.07075129728764,
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_main_pipeline.log",
+      "log_tail": [
+        "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0/pipeline_benchmark.json",
+        "       tool_maps: status=ok seconds=11.163488891907036 peak_vram=5142",
+        "       agent: status=ok seconds=82.87286886386573 peak_vram=20918",
+        "       latency_probe: status=ok seconds=93.01974910777062 peak_vram=20920",
+        "       sam2: status=ok seconds=31.234890705905855 peak_vram=2258",
+        "       extended_eval: status=ok seconds=2.620381117798388 peak_vram=None"
+      ]
+    },
+    "aigc": {
+      "metadata": {
+        "generated_at_utc": "2026-12-06T13:31:29.357631+00:00",
+        "repo": "/root/autodl-tmp/ForgeryVCR",
+        "suite_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x",
+        "manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/eval_dataset.json",
+        "manifest_used": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/eval_dataset.json",
+        "output_dir": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+        "datasets": [
+          "smoke_aigc"
+        ],
+        "mode": "cls_only",
+        "use_sam2": false,
+        "exp_name": "smoke_phase0_aigc",
+        "seed": 42,
+        "tool_instances": 1,
+        "batch_size": 64,
+        "meta_manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/meta_manifest.jsonl",
+        "prompt_injection": {
+          "injected": 0,
+          "reason": "no prompt map"
+        }
+      },
+      "counts": {
+        "manifest_samples": 6
+      },
+      "listings_created": {},
+      "tool_indices_before": {
+        "counts": {
+          "ELA": 6,
+          "FFT": 6,
+          "NPP": 6
+        },
+        "missing": {
+          "ELA": 6,
+          "FFT": 6,
+          "NPP": 6
+        }
+      },
+      "stages": {
+        "tool_maps": {
+          "status": "ok",
+          "health": {
+            "ok": true,
+            "attempts": 4
+          },
+          "seconds": 8.22132551111281,
+          "peak_vram_mib": 3576,
+          "generate_tool_maps": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/data/prepare/generate_tool_maps.py",
+              "--base_dir",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x",
+              "--datasets",
+              "smoke_aigc",
+              "--out_root",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/tool_maps",
+              "--tools",
+              "ELA",
+              "FFT",
+              "NPP",
+              "--workers",
+              "16",
+              "--gateway",
+              "http://127.0.0.1:5000/run"
+            ],
+            "returncode": 0,
+            "seconds": 1.567562866024673,
+            "peak_vram_mib": null,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/logs/generate_tool_maps.log",
+            "log_tail": [
+              "[INFO] tools=['ELA', 'FFT', 'NPP'] datasets=['smoke_aigc']",
+              "[INFO] 18 to render, 0 already cached, 16 workers",
+              "",
+              "  0%|          | 0/18 [00:00<?, ?it/s]",
+              "  6%|▌         | 1/18 [00:00<00:02,  6.67it/s]",
+              " 28%|██▊       | 5/18 [00:00<00:00, 22.67it/s]",
+              " 44%|████▍     | 8/18 [00:00<00:00, 23.12it/s]",
+              " 72%|███████▏  | 13/18 [00:00<00:00, 18.36it/s]",
+              "100%|██████████| 18/18 [00:00<00:00, 24.75it/s]",
+              "[DONE] success=18 failed=0"
+            ]
+          },
+          "stop_services": {
+            "pgid": 190798,
+            "pids_at_start": [
+              190798,
+              190800
+            ],
+            "members_before_stop": [
+              {
+                "pid": 190798,
+                "ppid": 190795,
+                "pgid": 190798,
+                "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+              },
+              {
+                "pid": 190803,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+              },
+              {
+                "pid": 190804,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+              },
+              {
+                "pid": 190805,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+              },
+              {
+                "pid": 190806,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+              }
+            ],
+            "actions": [
+              "SIGTERM suite-owned pgid 190798"
+            ],
+            "remaining_after_kill": [],
+            "port_5000_released": true,
+            "gpu_zero_after": {
+              "zero": true,
+              "idle": true,
+              "query_ok": true,
+              "memory_mib": 1,
+              "apps": [],
+              "threshold_mib": 10,
+              "history": [
+                {
+                  "memory_mib": 1,
+                  "apps": [],
+                  "query_ok": true,
+                  "idle": true
+                }
+              ]
+            },
+            "gpu_zero": true
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          },
+          "tool_indices": {
+            "counts": {
+              "ELA": 6,
+              "FFT": 6,
+              "NPP": 6
+            },
+            "missing": {
+              "ELA": 0,
+              "FFT": 0,
+              "NPP": 0
+            }
+          },
+          "tool_coverage": {
+            "expected": 18,
+            "present": 18,
+            "missing": 0
+          }
+        },
+        "agent": {
+          "status": "ok",
+          "seconds": 69.34339518006891,
+          "peak_vram_mib": 20918,
+          "samples": 6,
+          "result_counts": {
+            "smoke_aigc": 6
+          },
+          "expected_result_counts": {
+            "smoke_aigc": 6
+          },
+          "result_count_mismatches": {},
+          "prompt_lock": false,
+          "throughput_samples_per_s": 0.08652590465781744,
+          "mean_seconds_per_sample": 11.557232530011484,
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/eval/inference.py",
+              "--model_path",
+              "/root/autodl-tmp/ForgeryVCR/weights/ForgeryVCR/GRPO",
+              "--output_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+              "--datasets",
+              "smoke_aigc",
+              "--seed",
+              "42"
+            ],
+            "returncode": 0,
+            "seconds": 69.34339518006891,
+            "peak_vram_mib": 20918,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/logs/agent_inference.log",
+            "log_tail": [
+              "",
+              "  0%|          | 0/6 [00:00<?, ?it/s]\u001b[A",
+              "",
+              " 17%|█▋        | 1/6 [00:00<00:02,  2.48it/s]\u001b[A",
+              "",
+              " 33%|███▎      | 2/6 [00:00<00:01,  3.68it/s]\u001b[A",
+              "",
+              " 83%|████████▎ | 5/6 [00:00<00:00,  8.67it/s]\u001b[A",
+              "100%|██████████| 6/6 [00:00<00:00,  7.94it/s]",
+              "",
+              "",
+              "  0%|          | 0/2 [00:00<?, ?it/s]\u001b[A",
+              "",
+              " 50%|█████     | 1/2 [00:00<00:00,  6.23it/s]\u001b[A",
+              "",
+              "100%|██████████| 2/2 [00:00<00:00,  5.40it/s]\u001b[A",
+              "100%|██████████| 2/2 [00:00<00:00,  5.50it/s]",
+              "",
+              "GPU 0 Inference: 100%|██████████| 1/1 [00:10<00:00, 10.45s/it]",
+              "GPU 0 Inference: 100%|██████████| 1/1 [00:10<00:00, 10.45s/it]",
+              "(EngineCore pid=192334) INFO 12-06 21:32:41 [core.py:1178] [shutdown] EngineCore: trigger received signal=SIGTERM",
+              "(EngineCore pid=192334) INFO 12-06 21:32:41 [core.py:1297] [shutdown] EngineCore: start mode=abort timeout=0s",
+              "(EngineCore pid=192334) INFO 12-06 21:32:41 [core.py:1328] [shutdown] EngineCore: request processing complete; starting resource teardown",
+              "(EngineCore pid=192334) INFO 12-06 21:32:41 [core.py:1191] [shutdown] EngineCore: exiting busy loop",
+              "[Agent Inference] Done. Results saved."
+            ]
+          },
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        },
+        "latency_probe": {
+          "status": "skipped"
+        },
+        "sam2": {
+          "status": "skipped",
+          "reason": "use_sam2 disabled"
+        },
+        "extended_eval": {
+          "status": "ok",
+          "seconds": 1.7837513759732246,
+          "command": {
+            "cmd": [
+              "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+              "/root/autodl-tmp/ForgeryVCR/ext_eval/run_extended_eval.py",
+              "--results_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+              "--manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/eval_dataset.json",
+              "--output_dir",
+              "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/extended_eval",
+              "--mode",
+              "cls_only",
+              "--bootstrap_n",
+              "0",
+              "--bootstrap_seed",
+              "42",
+              "--meta_manifest",
+              "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/meta_manifest.jsonl"
+            ],
+            "returncode": 0,
+            "seconds": 1.7837513759732246,
+            "peak_vram_mib": null,
+            "log": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/logs/extended_eval.log",
+            "log_tail": [
+              "",
+              "Evaluating manifest:   0%|          | 0/6 [00:00<?, ?it/s]",
+              "Evaluating manifest: 100%|██████████| 6/6 [00:00<00:00, 1083.43it/s]",
+              "[extended] n=6 valid=6 TP=4 FP=0 TN=2 FN=0 BalACC=1.0 FakeF1=1.0 PixelF1=None BBoxIoU=None",
+              "[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 2, 'reason_counts': {}}, 'CLS_TP': {'count': 4, 'reason_counts': {}}}"
+            ]
+          },
+          "report": "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/extended_eval/diag_report.json",
+          "blocked_on_execution_faults": false,
+          "fatal_fault_count": 0,
+          "gpu_zero_after": {
+            "zero": true,
+            "idle": true,
+            "query_ok": true,
+            "memory_mib": 1,
+            "apps": [],
+            "threshold_mib": 10,
+            "history": [
+              {
+                "memory_mib": 1,
+                "apps": [],
+                "query_ok": true,
+                "idle": true
+              }
+            ]
+          }
+        }
+      },
+      "gpu_checks": {
+        "after_tool_maps": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "before_agent": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_agent": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        },
+        "after_extended_eval": {
+          "zero": true,
+          "idle": true,
+          "query_ok": true,
+          "memory_mib": 1,
+          "apps": [],
+          "threshold_mib": 10,
+          "history": [
+            {
+              "memory_mib": 1,
+              "apps": [],
+              "query_ok": true,
+              "idle": true
+            }
+          ]
+        }
+      },
+      "disk": {
+        "before": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54392266752,
+          "free_bytes": 106669006848,
+          "used_gib": 50.657,
+          "free_gib": 99.343
+        },
+        "after_agent": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54405173248,
+          "free_bytes": 106656100352,
+          "used_gib": 50.669,
+          "free_gib": 99.331
+        },
+        "after_eval": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54405226496,
+          "free_bytes": 106656047104,
+          "used_gib": 50.669,
+          "free_gib": 99.331
+        },
+        "after": {
+          "path": "/root/autodl-tmp",
+          "total_bytes": 161061273600,
+          "used_bytes": 54405226496,
+          "free_bytes": 106656047104,
+          "used_gib": 50.669,
+          "free_gib": 99.331
+        },
+        "per_image_bytes": {
+          "suite_832x": 2708365.6666666665,
+          "tool_maps": 2129852.8333333335,
+          "pred_masks": 0.0
+        },
+        "component_bytes": {
+          "suite_832x": 16250194,
+          "tool_maps": 12779117,
+          "pred_masks": 0,
+          "results_json": 77106
+        }
+      },
+      "tool_artifacts_pre_generate": {
+        "any": false,
+        "expected_files": [],
+        "tool_root_files": [],
+        "expected_count": 18,
+        "existing_expected_count": 0
+      },
+      "tool_indices_after": {
+        "counts": {
+          "ELA": 6,
+          "FFT": 6,
+          "NPP": 6
+        },
+        "missing": {
+          "ELA": 0,
+          "FFT": 0,
+          "NPP": 0
+        }
+      },
+      "tool_coverage": {
+        "expected": 18,
+        "present": 18,
+        "missing": 0
+      },
+      "tool_cache_keys": {
+        "path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/tool_map_cache_keys.json",
+        "entries_total": 18,
+        "unique_cache_keys": 18,
+        "tool_versions": {
+          "ELA": "464bcc7afe20413e64b5c27c662566bfd7cc0980b5ae32e4474a10e66ca94122",
+          "FFT": "d64d8391b3fac7d08b337efde21d2b320a55ac4e9806617d88c9fe783ed0c05d",
+          "NPP": "ad66a53a913b2c0dfa7e0003391afd20c2241fc553d831abfb88b778bf7241df"
+        }
+      },
+      "stage1_process_cleanup": {
+        "child_groups": [
+          {
+            "label": "generate_tool_maps.py",
+            "pgid": 191415,
+            "pid": 191415,
+            "pids_at_start": [
+              191415
+            ],
+            "members_before_stop": [],
+            "alive_at_stop": false,
+            "actions": [],
+            "remaining_after_kill": [],
+            "zombie_after_kill": [],
+            "process_exitcode": 0
+          }
+        ],
+        "tool_services": [
+          {
+            "pgid": 190798,
+            "pids_at_start": [
+              190798,
+              190800
+            ],
+            "members_before_stop": [
+              {
+                "pid": 190798,
+                "ppid": 190795,
+                "pgid": 190798,
+                "command": "bash /root/autodl-tmp/ForgeryVCR/tools/start.sh"
+              },
+              {
+                "pid": 190803,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/npp/npp_persistent_service_multi.py --port 5010"
+              },
+              {
+                "pid": 190804,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/fft/fft_persistent_service.py --port 5020"
+              },
+              {
+                "pid": 190805,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/backends/ela/ela_persistent_service.py"
+              },
+              {
+                "pid": 190806,
+                "ppid": 190798,
+                "pgid": 190798,
+                "command": "/root/autodl-tmp/envs/forgeryvcr/bin/python /root/autodl-tmp/ForgeryVCR/tools/tool_api_server.py"
+              }
+            ],
+            "actions": [
+              "SIGTERM suite-owned pgid 190798"
+            ],
+            "remaining_after_kill": [],
+            "port_5000_released": true,
+            "gpu_zero_after": {
+              "zero": true,
+              "idle": true,
+              "query_ok": true,
+              "memory_mib": 1,
+              "apps": [],
+              "threshold_mib": 10,
+              "history": [
+                {
+                  "memory_mib": 1,
+                  "apps": [],
+                  "query_ok": true,
+                  "idle": true
+                }
+              ]
+            },
+            "gpu_zero": true
+          }
+        ]
+      },
+      "tool_coverage_preflight": {
+        "expected": 18,
+        "present": 18,
+        "missing": 0,
+        "indices": {
+          "counts": {
+            "ELA": 6,
+            "FFT": 6,
+            "NPP": 6
+          },
+          "missing": {
+            "ELA": 0,
+            "FFT": 0,
+            "NPP": 0
+          }
+        }
+      }
+    },
+    "aigc_run": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/run_suite_pipeline.py",
+        "--repo",
+        "/root/autodl-tmp/ForgeryVCR",
+        "--suite-root",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x",
+        "--datasets",
+        "smoke_aigc",
+        "--exp-name",
+        "smoke_phase0_aigc",
+        "--output-dir",
+        "/root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc",
+        "--mode",
+        "cls_only",
+        "--no-use-sam2",
+        "--latency-probe",
+        "0",
+        "--bootstrap-n",
+        "0",
+        "--benchmark-json",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_aigc_pipeline_benchmark.json"
+      ],
+      "returncode": 0,
+      "seconds": 80.06845447141677,
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_aigc_pipeline.log",
+      "log_tail": [
+        "[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/inference_outputs/smoke_phase0_aigc/pipeline_benchmark.json",
+        "       tool_maps: status=ok seconds=8.22132551111281 peak_vram=3576",
+        "       agent: status=ok seconds=69.34339518006891 peak_vram=20918",
+        "       latency_probe: status=skipped seconds=None peak_vram=None",
+        "       sam2: status=skipped seconds=None peak_vram=None",
+        "       extended_eval: status=ok seconds=1.7837513759732246 peak_vram=None"
+      ]
+    }
+  },
+  "timings": {
+    "tool_maps_seconds": 11.163488891907036,
+    "agent_seconds": 82.87286886386573,
+    "sam2_seconds": 31.234890705905855,
+    "extended_eval_seconds": 2.620381117798388,
+    "agent_samples_per_second": 0.34993358378407236,
+    "agent_mean_seconds_per_sample": 2.857685133236749,
+    "single_image_latency": {
+      "mean": 1.2432384653787674,
+      "p50": 0.8473012829199433,
+      "p90": 1.2863099319860338,
+      "p95": 1.4967648614197966,
+      "min": 0.8078062664717436,
+      "max": 8.484013242647052,
+      "sum": 36.053915495984256
+    },
+    "peak_vram_mib": {
+      "tool_maps": 5142,
+      "agent": 20918,
+      "sam2": 2258,
+      "aigc_agent": 20918
+    }
+  },
+  "failures": [],
+  "smoke_design": {
+    "summary": {
+      "dataset": "smoke_phase0",
+      "out_root": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0",
+      "samples": 29,
+      "fake_samples": 18,
+      "real_samples": 11,
+      "manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/eval_dataset.json",
+      "meta_manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+      "prompt_map": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/prompt_map.json",
+      "stem_collisions_resolved": 0,
+      "global_uniqueness": {
+        "samples": 29,
+        "stems": 29,
+        "tool_map_paths": 87,
+        "gt_mask_paths": 18,
+        "pred_mask_keys": 29,
+        "checks": {
+          "stem_no_extension_unique": true,
+          "exported_image_unique": true,
+          "gt_mask_path_unique": true,
+          "tool_map_path_unique": true,
+          "pred_mask_key_unique": true
+        }
+      },
+      "official_filter_dropped_count": 1
+    },
+    "real_specs": [
+      {
+        "index": 0,
+        "extension": "jpg",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "index": 1,
+        "extension": "png",
+        "size": [
+          640,
+          480
+        ]
+      },
+      {
+        "index": 2,
+        "extension": "jpg",
+        "size": [
+          320,
+          240
+        ]
+      },
+      {
+        "index": 3,
+        "extension": "tif",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "index": 4,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 5,
+        "extension": "jpg",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 6,
+        "extension": "png",
+        "size": [
+          384,
+          256
+        ]
+      },
+      {
+        "index": 7,
+        "extension": "jpg",
+        "size": [
+          800,
+          600
+        ]
+      },
+      {
+        "index": 8,
+        "extension": "png",
+        "size": [
+          256,
+          256
+        ]
+      },
+      {
+        "index": 9,
+        "extension": "tif",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "fake_specs": [
+      {
+        "index": 0,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 1,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 2,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 3,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 4,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 5,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      },
+      {
+        "index": 6,
+        "extension": "jpg",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "index": 7,
+        "extension": "jpg",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "index": 8,
+        "extension": "jpg",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "index": 9,
+        "extension": "jpg",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "index": 10,
+        "extension": "jpg",
+        "size": [
+          320,
+          240
+        ]
+      },
+      {
+        "index": 11,
+        "extension": "jpg",
+        "size": [
+          320,
+          240
+        ]
+      },
+      {
+        "index": 12,
+        "extension": "jpg",
+        "size": [
+          320,
+          240
+        ]
+      },
+      {
+        "index": 13,
+        "extension": "jpg",
+        "size": [
+          320,
+          240
+        ]
+      },
+      {
+        "index": 14,
+        "extension": "tif",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "index": 15,
+        "extension": "tif",
+        "size": [
+          1024,
+          768
+        ]
+      },
+      {
+        "index": 16,
+        "extension": "png",
+        "size": [
+          832,
+          832
+        ]
+      }
+    ],
+    "duplicate_basename_pair": {
+      "real": "dup.png",
+      "fake": "dup.png",
+      "stems": [
+        "smoke_phase0__dup-real-group__dup-real-8d0e6f4cbe",
+        "smoke_phase0__dup-fake-group__dup-fake-51a3aeaa9d"
+      ]
+    },
+    "tiny_mask": {
+      "dataset": "smoke_phase0",
+      "dataset_role": "fake",
+      "sample_id": "tp-tiny-mask-832",
+      "source_group_id": "casia-tp:sec:91",
+      "pair_id": "casia-tp:sec:91",
+      "label": "fake",
+      "is_tampered": true,
+      "stem": "smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699",
+      "image": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+      "exported_path": "smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+      "native_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/native/smoke_phase0/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699.png",
+      "original_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/raw/fake/tp_16_tiny.png",
+      "original_id": null,
+      "native_width": 832,
+      "native_height": 832,
+      "native_aspect_ratio": 1.0,
+      "native_format": "PNG",
+      "native_mode": "RGB",
+      "native_size_bytes": 844931,
+      "native_pixel_sha256": "eae3e44988e8565b192e13db002279f03bcdedd95663561818e034b05440d88a",
+      "native_path_sha256": "137c86ea08be581654087c4b78384522bbfae5aac0e98814cbd2288ca8605667",
+      "jpeg_qtable_mean": null,
+      "jpeg_qtable_std": null,
+      "jpeg_qtable_count": 0,
+      "has_jpeg_qtable": false,
+      "clean_source_path": null,
+      "clean_pixel_sha256": null,
+      "degraded_pixel_sha256": null,
+      "gt_mask_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/832x/smoke_phase0_tp/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699_gt.png",
+      "native_gt_mask_path": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/native_masks/smoke_phase0/smoke_phase0__casia-tp-sec-91__tp-tiny-mask-832-fc83ea9699_gt.png",
+      "native_size": [
+        832,
+        832
+      ],
+      "mask_audit": {
+        "raw_values": [
+          0,
+          255
+        ],
+        "raw_histogram": {
+          "0": 692215,
+          "255": 9
+        },
+        "polarity": "bright_foreground",
+        "foreground_rule": ">127",
+        "three_value_like": false,
+        "edge_like": true,
+        "native_width": 832,
+        "native_height": 832,
+        "native_foreground_pixels": 9,
+        "native_foreground_ratio": 1.300157174556213e-05,
+        "native_connected_components": 1,
+        "native_component_areas": [
+          9
+        ],
+        "native_diagnostic_bboxes": [
+          [
+            414,
+            414,
+            417,
+            417
+          ]
+        ],
+        "native_official_bboxes": [],
+        "at_832_foreground_pixels": 9,
+        "at_832_foreground_ratio": 1.300157174556213e-05,
+        "at_832_connected_components": 1,
+        "at_832_component_areas": [
+          9
+        ],
+        "at_832_diagnostic_bboxes": [
+          [
+            414,
+            414,
+            417,
+            417
+          ]
+        ],
+        "at_832_official_bboxes": [],
+        "official_filter_dropped": true,
+        "foreground_lost_at_832": false
+      },
+      "diag_bboxes_832": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "native_diag_bboxes": [
+        [
+          414,
+          414,
+          417,
+          417
+        ]
+      ],
+      "bbox_objects": {
+        "bbox": []
+      },
+      "prompt_id": 7,
+      "fixed_prompt": "Perform a forgery detection. Classify the image as real or fake, and if tampered, output the coordinates of the bounding boxes.",
+      "prompt_trial_seed": 42,
+      "smoke_role": "tiny_gt_mask"
+    },
+    "formats": [
+      "JPEG",
+      "PNG",
+      "TIF"
+    ],
+    "resolutions": [
+      "1024x768",
+      "1920x1080",
+      "256x256",
+      "320x240",
+      "384x256",
+      "512x512",
+      "640x480",
+      "800x600",
+      "832x832",
+      "960x540"
+    ]
+  },
+  "aigc_design": {
+    "manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/832x/eval_dataset.json",
+    "samples": 6,
+    "meta": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0_aigc/meta_manifest.jsonl"
+  },
+  "shortcut_baseline": {
+    "run": {
+      "cmd": [
+        "/root/autodl-tmp/envs/forgeryvcr/bin/python",
+        "/root/autodl-tmp/ForgeryVCR/ext_eval/shortcut_baseline.py",
+        "--meta-manifest",
+        "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+        "--output",
+        "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_shortcut_baseline.json",
+        "--n-splits",
+        "5"
+      ],
+      "returncode": 0,
+      "seconds": 27.177785876207054,
+      "log": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_shortcut.log",
+      "log_tail": [
+        "[DONE] shortcut audit -> /root/autodl-tmp/ForgeryVCR/results/phase0/smoke_shortcut_baseline.json",
+        "       max AUC=0.6363636363636364 risk=False risky=[]"
+      ]
+    },
+    "report": "/root/autodl-tmp/ForgeryVCR/results/phase0/smoke_shortcut_baseline.json",
+    "document": {
+      "generated_at_utc": "2026-12-06T13:37:41.718267+00:00",
+      "meta_manifest": "/root/autodl-tmp/ForgeryVCR/datasets/test_suites/smoke_phase0/meta_manifest.jsonl",
+      "native_root": null,
+      "samples": 29,
+      "groups": 29,
+      "class_counts": {
+        "0": 11,
+        "1": 18
+      },
+      "format_counts": {
+        "JPEG": 12,
+        "PNG": 13,
+        "TIFF": 4
+      },
+      "feature_names": [
+        "width",
+        "height",
+        "aspect_ratio",
+        "file_bytes",
+        "format_jpeg",
+        "format_png",
+        "format_tiff",
+        "format_bmp",
+        "format_webp",
+        "format_other",
+        "jpeg_qtable_mean",
+        "jpeg_qtable_std",
+        "jpeg_qtable_count",
+        "has_jpeg_qtable"
+      ],
+      "imputation": {
+        "strategy": "median",
+        "placement": "inside_each_model_pipeline_fit_per_fold",
+        "missing_qtable_stays_nan_until_fold_fit": true,
+        "has_jpeg_qtable_indicator_retained": true
+      },
+      "models": {
+        "logistic_regression": {
+          "n_splits": 5,
+          "folds": [
+            {
+              "fold": 1,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 8,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 3,
+                "1": 3
+              },
+              "roc_auc": 0.6666666666666667,
+              "balanced_accuracy": 0.6666666666666666,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 2,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.25,
+              "balanced_accuracy": 0.25,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 3,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.875,
+              "balanced_accuracy": 0.875,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 4,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.0,
+              "balanced_accuracy": 0.375,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 5,
+              "train_n": 24,
+              "test_n": 5,
+              "train_groups": 24,
+              "test_groups": 5,
+              "train_class_counts": {
+                "0": 9,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 3
+              },
+              "roc_auc": 0.6666666666666666,
+              "balanced_accuracy": 0.41666666666666663,
+              "estimable": true,
+              "reason": null
+            }
+          ],
+          "estimable": true,
+          "reason": null,
+          "oof_roc_auc": 0.4444444444444445,
+          "oof_balanced_accuracy": 0.5328282828282829,
+          "feature_importance_mean": null,
+          "abs_coefficient_mean": null,
+          "n_scored": 29,
+          "n_estimable_folds": 5,
+          "permutation_importance_mean": [
+            -0.004040404040404022,
+            0.08787878787878792,
+            0.025252525252525304,
+            0.14040404040404048,
+            8.881784197001253e-17,
+            0.01717171717171717,
+            0.1060606060606061,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.881784197001253e-17,
+            8.881784197001253e-17
+          ]
+        },
+        "random_forest": {
+          "n_splits": 5,
+          "folds": [
+            {
+              "fold": 1,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 8,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 3,
+                "1": 3
+              },
+              "roc_auc": 0.9444444444444444,
+              "balanced_accuracy": 0.8333333333333333,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 2,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.75,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 3,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 1.0,
+              "balanced_accuracy": 1.0,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 4,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.625,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 5,
+              "train_n": 24,
+              "test_n": 5,
+              "train_groups": 24,
+              "test_groups": 5,
+              "train_class_counts": {
+                "0": 9,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 3
+              },
+              "roc_auc": 0.25,
+              "balanced_accuracy": 0.41666666666666663,
+              "estimable": true,
+              "reason": null
+            }
+          ],
+          "estimable": true,
+          "reason": null,
+          "oof_roc_auc": 0.6363636363636364,
+          "oof_balanced_accuracy": 0.7348484848484849,
+          "feature_importance_mean": null,
+          "abs_coefficient_mean": null,
+          "n_scored": 29,
+          "n_estimable_folds": 5,
+          "permutation_importance_mean": [
+            0.0,
+            0.05050505050505057,
+            0.0,
+            0.16363636363636364,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hist_gbdt": {
+          "n_splits": 5,
+          "folds": [
+            {
+              "fold": 1,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 8,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 3,
+                "1": 3
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.5,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 2,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.5,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 3,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.5,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 4,
+              "train_n": 23,
+              "test_n": 6,
+              "train_groups": 23,
+              "test_groups": 6,
+              "train_class_counts": {
+                "0": 9,
+                "1": 14
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 4
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.5,
+              "estimable": true,
+              "reason": null
+            },
+            {
+              "fold": 5,
+              "train_n": 24,
+              "test_n": 5,
+              "train_groups": 24,
+              "test_groups": 5,
+              "train_class_counts": {
+                "0": 9,
+                "1": 15
+              },
+              "test_class_counts": {
+                "0": 2,
+                "1": 3
+              },
+              "roc_auc": 0.5,
+              "balanced_accuracy": 0.5,
+              "estimable": true,
+              "reason": null
+            }
+          ],
+          "estimable": true,
+          "reason": null,
+          "oof_roc_auc": 0.43181818181818177,
+          "oof_balanced_accuracy": 0.5,
+          "feature_importance_mean": null,
+          "abs_coefficient_mean": null,
+          "n_scored": 29,
+          "n_estimable_folds": 5,
+          "permutation_importance_mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "max_oof_roc_auc": 0.6363636363636364,
+      "estimable": true,
+      "gate_evaluable": true,
+      "gate_passed": true,
+      "shortcut_risk": false,
+      "risky_models": [],
+      "warning": "No metadata-only shortcut above the 0.70 AUC gate."
+    }
+  },
+  "cleanup": {
+    "before": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54405255168,
+      "free_bytes": 106656018432,
+      "used_gib": 50.669,
+      "free_gib": 99.331
+    },
+    "after": {
+      "path": "/root/autodl-tmp",
+      "used_bytes": 54265589760,
+      "free_bytes": 106795683840,
+      "used_gib": 50.539,
+      "free_gib": 99.461
+    }
+  },
+  "final_disk": {
+    "path": "/root/autodl-tmp",
+    "used_bytes": 54265589760,
+    "free_bytes": 106795683840,
+    "used_gib": 50.539,
+    "free_gib": 99.461
+  },
+  "results_output_bytes": 347332,
+  "all_passed": true
+}
