@@ -24,3 +24,4 @@ tmp/
 /logs/
 /*.log
 !results/**/*.log
+/results/phase0/faults/

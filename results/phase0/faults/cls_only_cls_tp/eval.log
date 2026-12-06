@@ -1,3 +1,0 @@
-Evaluating manifest:   0%|          | 0/2 [00:00<?, ?it/s]Evaluating manifest: 100%|██████████| 2/2 [00:00<00:00, 644.63it/s]
-[extended] n=2 valid=2 TP=1 FP=0 TN=1 FN=0 BalACC=1.0 FakeF1=1.0 PixelF1=None BBoxIoU=None
-[extended] buckets={'B1_exec_or_parse_error': {'count': 0, 'reason_counts': {}}, 'B2_detection_fn': {'count': 0, 'reason_counts': {}}, 'B3_detection_fp': {'count': 0, 'reason_counts': {}}, 'B4_detection_tn': {'count': 1, 'reason_counts': {}}, 'CLS_TP': {'count': 1, 'reason_counts': {}}}

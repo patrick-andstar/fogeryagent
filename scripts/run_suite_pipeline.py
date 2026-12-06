@@ -36,6 +36,18 @@ from PIL import Image
 
 import prompt_contract
 
+try:
+    from disk_gate import DiskGate
+except Exception:  # pragma: no cover - gate is optional only when explicitly disabled
+    DiskGate = None
+
+from split_guard import (
+    SplitLockError,
+    annotate_and_filter_manifest,
+    load_meta_records,
+    load_split_lock,
+)
+
 
 # ---------------------------------------------------------------------------
 # GPU / process helpers
@@ -622,8 +634,8 @@ def ensure_dataset_listings(suite_root: Path, manifest: list[dict]) -> dict:
             images = item.get("images") or []
             if not images:
                 continue
-            image = Path(images[0])
-            rows.append(image.name if image.is_absolute() else str(image))
+            image = suite_root / images[0]
+            rows.append(os.path.relpath(image, dataset_dir))
         listing.write_text("\n".join(rows) + "\n", encoding="utf-8")
         created[dataset] = len(rows)
     return created
@@ -1186,6 +1198,35 @@ def run_pipeline(args) -> dict:
     if not manifest_path.is_file():
         raise FileNotFoundError(f"manifest not found: {manifest_path}")
     manifest = load_manifest(manifest_path)
+    if args.meta_manifest is not None:
+        meta_path = args.meta_manifest.resolve()
+    elif (suite_root / "meta_manifest.jsonl").is_file():
+        meta_path = (suite_root / "meta_manifest.jsonl").resolve()
+    else:
+        meta_path = (suite_root.parent / "meta_manifest.jsonl").resolve()
+    split_report = None
+    if args.require_split_lock and not args.split_lock:
+        raise RuntimeError("--require-split-lock was set but no --split-lock was supplied")
+    if args.split or args.split_lock:
+        if not args.split_lock:
+            raise RuntimeError("--split requires --split-lock")
+        lock = load_split_lock(args.split_lock)
+        if args.split == "confirm" and not args.allow_confirm_run:
+            raise RuntimeError(
+                "confirm_split is sealed; Phase 1-2 runs must use --split diag. "
+                "Pass --allow-confirm-run only for the frozen zero-shot pre-run whose "
+                "predictions are immediately packed into _sealed_confirm_predictions.tar.gz."
+            )
+        meta_records = load_meta_records(meta_path)
+        if not meta_records:
+            raise RuntimeError(
+                f"split guard requires meta_manifest.jsonl next to the suite: {meta_path}"
+            )
+        manifest, split_report = annotate_and_filter_manifest(
+            manifest, meta_records, lock, args.split
+        )
+        if not manifest:
+            raise RuntimeError(f"split guard removed every manifest sample for split={args.split}")
     datasets = list(args.datasets)
     if not datasets:
         datasets = manifest_datasets(manifest)
@@ -1203,7 +1244,6 @@ def run_pipeline(args) -> dict:
     log_dir.mkdir(parents=True, exist_ok=True)
     tool_root = (args.tool_root or (suite_root / "tool_maps")).resolve()
     tool_root.mkdir(parents=True, exist_ok=True)
-    meta_path = (args.meta_manifest or (suite_root.parent / "meta_manifest.jsonl")).resolve()
     meta_records = load_meta_manifest(meta_path)
 
     prompt_map = {}
@@ -1268,6 +1308,8 @@ def run_pipeline(args) -> dict:
             "batch_size": args.batch_size,
             "meta_manifest": str(meta_path) if meta_path.is_file() else None,
             "prompt_injection": prompt_info,
+            "split_filter": split_report,
+            "disk_gate_enabled": bool(args.disk_gate_enabled),
         },
         "counts": {"manifest_samples": len(manifest)},
         "listings_created": listings_created,
@@ -1276,6 +1318,24 @@ def run_pipeline(args) -> dict:
         "gpu_checks": {},
         "disk": {"before": disk_snapshot()},
     }
+
+    gate = None
+    if args.disk_gate_enabled:
+        if DiskGate is None:
+            raise RuntimeError("disk_gate.py is not importable; refusing an ungated run")
+        gate = DiskGate(
+            args.disk_gate_root,
+            reclaim_roots=[(args.output_dir or (repo / "inference_outputs")).resolve()],
+        )
+        bench = gate.preflight_batch(len(manifest), args.per_image_reserve)
+        benchmark["disk_gate"] = {"preflight": bench}
+        if split_report is not None:
+            output_dir.joinpath("split_filter.json").write_text(
+                json.dumps(split_report, indent=2) + "\n", encoding="utf-8"
+            )
+        output_dir.joinpath("split_lock.sha256").write_text(
+            (split_report or {}).get("lock_sha256", "") + "\n", encoding="utf-8"
+        )
 
     # ---------------------------- Stage 1 ----------------------------
     if args.eval_only:
@@ -1413,6 +1473,17 @@ def run_pipeline(args) -> dict:
                     "GPU did not return to idle (<=10 MiB / 0 apps) after tool maps"
                 )
             monitor_peak = monitor.peak_mib
+            if gate is not None:
+                benchmark["disk_gate"]["tool_maps"] = gate.record_tree(tool_root)
+                for label, path in (
+                    ("tool_service", service_log),
+                    ("generator", log_dir / "generate_tool_maps.log"),
+                ):
+                    if path.is_file() and path.stat().st_size > 10_485_760:
+                        raise RuntimeError(
+                            f"{label} log exceeds 10 MiB hard cap: {path} "
+                            f"({path.stat().st_size} B)"
+                        )
             benchmark["stages"]["tool_maps"] = {
                 "status": "ok",
                 "health": health,
@@ -1823,6 +1894,23 @@ def run_pipeline(args) -> dict:
         raise RuntimeError(
             "extended evaluator reported execution faults; pipeline is nonzero by contract"
         )
+    if gate is not None:
+        marker = output_dir / ".suite_complete.json"
+        marker.write_text(
+            json.dumps(
+                {
+                    "suite": suite_root.name,
+                    "exp_name": args.exp_name,
+                    "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "manifest_samples": len(manifest),
+                    "split_filter": split_report,
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        benchmark["disk_gate"]["output"] = gate.record_tree(output_dir)
     return benchmark
 
 
@@ -1870,6 +1958,14 @@ def main() -> int:
     parser.add_argument("--eval-strict", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--benchmark-json", type=Path, default=None)
     parser.add_argument("--reuse-output", action="store_true", help="Keep existing output files instead of cleaning them.")
+    parser.add_argument("--split-lock", type=Path, default=None)
+    parser.add_argument("--split", choices=("diag", "confirm"), default=None)
+    parser.add_argument("--require-split-lock", action="store_true")
+    parser.add_argument("--allow-confirm-run", action="store_true")
+    parser.add_argument("--disk-gate-root", type=Path, default=Path("/root/autodl-tmp"))
+    parser.add_argument("--disable-disk-gate", dest="disk_gate_enabled", action="store_false")
+    parser.set_defaults(disk_gate_enabled=True)
+    parser.add_argument("--per-image-reserve", type=int, default=12_000_000)
     args = parser.parse_args()
     try:
         run_pipeline(args)

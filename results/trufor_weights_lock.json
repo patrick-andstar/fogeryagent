@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-12-06T15:03:16.686787+00:00",
+  "source": "https://www.grip.unina.it/download/prog/TruFor/TruFor_weights.zip",
+  "mirror": "DaniilOr/detect@23a7da7e2e7f5ac1342ee59d5676da282fc753f4",
+  "repo": "https://github.com/grip-unina/TruFor",
+  "repo_commit": "ae54475df6f41a491d7615100feb19263dec13f7",
+  "zip": {
+    "path": "/root/autodl-tmp/fv_temp_pool/trufor/TruFor_weights.zip",
+    "size": 260878690,
+    "md5": "7bee48f3476c75616c3c5721ab256ff8",
+    "expected_md5": "7bee48f3476c75616c3c5721ab256ff8",
+    "match": true
+  },
+  "unpacked_weight": {
+    "path": "/root/autodl-tmp/trufor_weights/weights/trufor.pth.tar",
+    "size": 281496429,
+    "sha256": "ac1d90e329a72e0d66e8665e123a19e94bfae3209c3ef8a4f9ca3b91578c7844"
+  },
+  "official_test_protocol": {
+    "det_threshold": 0.5,
+    "map_threshold": 0.5,
+    "pure_fake_null_metrics": [
+      "ACC",
+      "Balanced_ACC",
+      "Fake_F1",
+      "Real_Spec",
+      "FPR",
+      "AUROC",
+      "AP"
+    ]
+  }
+}

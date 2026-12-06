@@ -73,6 +73,7 @@ AREA_STRATA = (
     ("large", 0.20, math.inf),
 )
 BUCKET_KEYS = (
+    "B0_loc_contract_excluded",
     "B1_exec_or_parse_error",
     "B2_detection_fn",
     "B3_detection_fp",
@@ -171,6 +172,7 @@ def load_manifest(path: Path) -> list[dict]:
                 "is_tampered": bool(item.get("is_tampered", False)),
                 "gt_bboxes": [list(map(int, box)) for box in bboxes if len(box) == 4],
                 "mask_path": resolve_path(mask_value, base) if mask_value else None,
+                "localization_eligible": bool(item.get("localization_eligible", True)),
                 "raw_entry": item,
             }
         )
@@ -1576,6 +1578,7 @@ def evaluate(
         gt_mask_path_extended = None
         gt_vanished_after_832_resize = False
         invalid_native_gt = False
+        loc_contract_excluded = bool(gt_tampered and mode == "localization" and not entry.get("localization_eligible", True))
         native_gt_info = {"available": False, "reason": "not_loaded"}
         for key in (real_key(entry["image_path"]),):
             if key and key in gt_lookup:
@@ -1585,7 +1588,7 @@ def evaluate(
             gt_mask_path_extended = resolve_path(
                 meta.get("gt_mask_path") or meta.get("mask_path"), manifest_path.parent
             )
-        if gt_tampered and mode == "localization":
+        if gt_tampered and mode == "localization" and not loc_contract_excluded:
             native_gt_info = load_native_gt(meta, manifest_path.parent)
             gt_mask, gt_mask_status = load_mask(gt_mask_path_extended, img_size)
             if gt_mask is None:
@@ -1615,7 +1618,12 @@ def evaluate(
                     invalid_native_gt = True
                     fault_counts["invalid_gt_mask_empty"] += 1
                     gt_mask = None
-        invalid_gt_mask = gt_tampered and mode == "localization" and gt_mask is None
+        invalid_gt_mask = (
+            gt_tampered
+            and mode == "localization"
+            and not loc_contract_excluded
+            and gt_mask is None
+        )
 
         pred_mask_path = None
         pred_mask_found = False
@@ -1624,7 +1632,14 @@ def evaluate(
         empty_pred_mask = False
         missing_sam2_mask = False
         unreadable_sam2_mask = False
-        if (mode == "localization" and gt_tampered and valid_response and pred_is_fake and pred_bboxes):
+        if (
+            mode == "localization"
+            and gt_tampered
+            and not loc_contract_excluded
+            and valid_response
+            and pred_is_fake
+            and pred_bboxes
+        ):
             stem = Path(entry["image_path"]).stem
             candidate = (mask_dir / dataset_full / f"{stem}.png") if mask_dir else None
             if candidate is not None and not candidate.is_file():
@@ -1682,6 +1697,7 @@ def evaluate(
                 stratum = area_stratum(gt_area_ratio)
             if (
                 mode == "localization"
+                and not loc_contract_excluded
                 and valid_response
                 and not invalid_gt_mask
                 and not missing_sam2_mask
@@ -1782,6 +1798,9 @@ def evaluate(
         elif not valid_response:
             bucket = "B1_exec_or_parse_error"
             bucket_reason = parsed["reason"]
+        elif gt_tampered and loc_contract_excluded:
+            bucket = "B0_loc_contract_excluded"
+            bucket_reason = "localization_ineligible_by_frozen_contract"
         elif gt_tampered and invalid_gt_mask:
             bucket = "B1_exec_or_parse_error"
             bucket_reason = "invalid_gt_mask"
@@ -1845,6 +1864,8 @@ def evaluate(
             "gt_area_ratio": gt_area_ratio,
             "area_stratum": stratum,
             "invalid_gt_mask": invalid_gt_mask,
+            "localization_eligible": bool(entry.get("localization_eligible", True)),
+            "loc_contract_excluded": bool(loc_contract_excluded),
             "missing_sam2_mask_file": missing_sam2_mask,
             "unreadable_sam2_mask_file": unreadable_sam2_mask,
             "pred_mask_status": pred_mask_status,

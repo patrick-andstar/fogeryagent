@@ -491,7 +491,7 @@ Stage 1 Tools → Stage 2 Fixed-Prompt Agent（`batch_size=64`）→ Stage 3 SAM
 | `results/phase0/smoke_evidence/tool_cache_unsigned_reuse_block.json` | 无签名旧工具图阻断与 force 清理证据 |
 | `results/phase0/smoke_evidence/tool_cache_tamper_block.json` | 缓存键/文件哈希篡改阻断证据 |
 | `results/phase0/smoke_evidence/native_gt_diagnostics.json` | 原生 2×2 GT 与全黑原生 GT 双分支证据 |
-| `results/phase0/faults/` | 受控 TP/FN/FP/TN、损坏掩码、缺失结果、极小 GT、cls_only 等证据 |
+| [故障注入逐文件产物](https://github.com/patrick-andstar/fogeryagent/tree/0d18c021445306c999c233dcaf630ce4dd336bbb/results/phase0/faults) | 受控 TP/FN/FP/TN、损坏掩码、缺失结果、极小 GT 和 cls_only 等证据，保存在 Phase 0 提交中 |
 | `results/phase0/_regression_eval/` | 1720 条官方/扩展评测四件套 |
 | `results/phase0/_audit_eval/` | 全量/内容干净/家族严格子集评测 |
 | `scripts/*.py` | 全部基础设施脚本；与远端 `ext_eval/` SHA-256 一致 |

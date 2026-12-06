@@ -42,7 +42,21 @@ import cv2
 import numpy as np
 from PIL import Image, ImageFilter
 
+try:
+    from disk_gate import DiskGate
+except Exception:  # pragma: no cover - disk_gate is optional for fixtures
+    DiskGate = None
+
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
+EXTENSION_FORMAT = {
+    ".jpg": "JPEG",
+    ".jpeg": "JPEG",
+    ".png": "PNG",
+    ".bmp": "BMP",
+    ".tif": "TIFF",
+    ".tiff": "TIFF",
+    ".webp": "WEBP",
+}
 OFFICIAL_MIN_AREA_RATIO = 0.0005
 OFFICIAL_OPEN_KSIZE = 3
 OFFICIAL_IMG_SIZE = 832
@@ -386,8 +400,10 @@ def korus_binarize(mask: Image.Image, mode: str = "white_plus_gray") -> tuple[np
     array = np.asarray(mask.convert("L"))
     values, counts = np.unique(array, return_counts=True)
     histogram = {int(v): int(c) for v, c in zip(values.tolist(), counts.tolist())}
-    if mode == "white_only":
+    if mode in ("white_only", "white_only_ge192"):
         foreground = array >= 192
+    elif mode == "official_gt127":
+        foreground = array > 127
     elif mode == "white_plus_gray":
         foreground = array >= 64
     elif mode == "gray_only":
@@ -397,6 +413,8 @@ def korus_binarize(mask: Image.Image, mode: str = "white_plus_gray") -> tuple[np
     return foreground, {
         "mode": mode,
         "raw_histogram": histogram,
+        "raw_values": [int(value) for value in values.tolist()],
+        "three_value_like": bool(len(values) <= 4 and set(int(v) for v in values) <= {0, 64, 128, 192, 255}),
         "foreground_pixels": int(foreground.sum()),
         "white_pixels": int((array >= 192).sum()),
         "gray_pixels": int(((array >= 64) & (array < 192)).sum()),
@@ -501,6 +519,16 @@ def load_mask(value) -> Image.Image | None:
     return None
 
 
+def encode_image_bytes(image: Image.Image, extension: str, quality: int = 95) -> bytes:
+    buffer = io.BytesIO()
+    fmt = EXTENSION_FORMAT.get(extension.lower(), "PNG")
+    save_kwargs: dict = {}
+    if fmt == "JPEG":
+        save_kwargs = {"quality": quality, "subsampling": 0}
+    image.save(buffer, format=fmt, **save_kwargs)
+    return buffer.getvalue()
+
+
 def save_image(image: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path)
@@ -528,6 +556,8 @@ class DatasetExporter:
         resize_832: bool = True,
         prompt_seed: int | None = None,
         prompt_trial_seed: int = 42,
+        gate: "DiskGate | None" = None,
+        require_masks: bool = True,
     ) -> None:
         self.dataset = dataset
         self.out_root = out_root
@@ -535,6 +565,8 @@ class DatasetExporter:
         self.resize_832 = resize_832
         self.prompt_seed = prompt_seed
         self.prompt_trial_seed = prompt_trial_seed
+        self.gate = gate
+        self.require_masks = require_masks
         self.meta_records: list[dict] = []
         self.manifest: list[dict] = []
         self.prompt_map: dict[str, dict] = {}
@@ -554,6 +586,16 @@ class DatasetExporter:
             self.dataset_au_dir,
         ):
             directory.mkdir(parents=True, exist_ok=True)
+
+    def _write_bytes(self, path: Path, data: bytes) -> None:
+        if self.gate is not None:
+            self.gate.write_bytes(path, data, track=False)
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def _write_text(self, path: Path, text: str) -> None:
+        self._write_bytes(path, text.encode("utf-8"))
 
     def add_sample(
         self,
@@ -576,6 +618,8 @@ class DatasetExporter:
         clean_pixel_sha256: str | None = None,
         degraded_pixel_sha256: str | None = None,
         native_image: Image.Image | None = None,
+        native_bytes_data: bytes | None = None,
+        native_extension: str | None = None,
     ) -> dict:
         label = label.lower()
         if label not in ("real", "fake"):
@@ -587,6 +631,12 @@ class DatasetExporter:
             override_suffix = Path(native_path_override).suffix.lower()
             if override_suffix in IMAGE_SUFFIXES:
                 extension = override_suffix
+        if native_extension:
+            suffix = native_extension.lower()
+            if suffix and not suffix.startswith("."):
+                suffix = "." + suffix
+            if suffix in IMAGE_SUFFIXES:
+                extension = suffix
         before = len(self.used_stems)
         stem = make_stem(
             self.dataset, source_group_id, sample_id, extension, self.used_stems
@@ -600,28 +650,38 @@ class DatasetExporter:
         native_path = self.native_root / stem
         self.native_root.mkdir(parents=True, exist_ok=True)
         if self.reserve_native:
-            if native_path_override and Path(native_path_override).is_file():
-                shutil.copyfile(native_path_override, native_path)
+            if native_bytes_data is not None:
+                self._write_bytes(native_path, native_bytes_data)
+            elif native_path_override and Path(native_path_override).is_file():
+                self._write_bytes(native_path, Path(native_path_override).read_bytes())
             elif (
                 original_path
                 and Path(original_path).is_file()
                 and degraded_pixel_sha256 is None
                 and native_image is None
             ):
-                shutil.copyfile(original_path, native_path)
+                self._write_bytes(native_path, Path(original_path).read_bytes())
             else:
-                save_image(image_rgb, native_path)
+                self._write_bytes(
+                    native_path, encode_image_bytes(image_rgb, native_path.suffix)
+                )
 
         at_832_image = resize_rgb(image_rgb)
         target_dir = self.dataset_tp_dir if label == "fake" else self.dataset_au_dir
         target_dir.mkdir(parents=True, exist_ok=True)
         at_832_path = target_dir / f"{stem_path.stem}.png"
         if self.resize_832:
-            at_832_image.save(at_832_path)
+            self._write_bytes(at_832_path, encode_image_bytes(at_832_image, ".png"))
 
         effective_native_bytes = native_bytes
         effective_native_format = native_format
         effective_jpeg_qtable = jpeg_qtable
+        if native_bytes_data is not None:
+            effective_native_bytes = len(native_bytes_data)
+            effective_native_format = EXTENSION_FORMAT.get(
+                native_path.suffix.lower(), effective_native_format
+            )
+            effective_jpeg_qtable = jpeg_qtable_stats_from_bytes(native_bytes_data)
         if degraded_pixel_sha256 is not None and self.reserve_native and native_path.is_file():
             effective_native_bytes = native_path.stat().st_size
             extension_format = {
@@ -634,6 +694,7 @@ class DatasetExporter:
         mask_audit = None
         at_832_mask_path = None
         native_gt_mask_path = None
+        localization_eligible = True
         if label == "fake":
             if mask is not None:
                 if mask_binarizer is not None:
@@ -667,20 +728,31 @@ class DatasetExporter:
                 )
                 at_832_mask_path = target_dir / f"{stem_path.stem}_gt.png"
                 if self.resize_832:
-                    mask_832.save(at_832_mask_path)
+                    self._write_bytes(
+                        at_832_mask_path, encode_image_bytes(mask_832, ".png")
+                    )
                 native_foreground = mask_audit.get("native_foreground_mask")
                 if native_foreground is not None:
                     native_mask_dir = self.out_root / "native_masks" / self.dataset
                     native_mask_dir.mkdir(parents=True, exist_ok=True)
                     native_gt_mask_path = native_mask_dir / f"{stem_path.stem}_gt.png"
-                    Image.fromarray(
-                        (native_foreground.astype(np.uint8) * 255)
-                    ).save(native_gt_mask_path)
+                    self._write_bytes(
+                        native_gt_mask_path,
+                        encode_image_bytes(
+                            Image.fromarray(
+                                (native_foreground.astype(np.uint8) * 255)
+                            ),
+                            ".png",
+                        ),
+                    )
                 self.tp_listing.append(
                     f"{stem_path.stem}.png,{stem_path.stem}_gt.png"
                 )
-            else:
+            elif self.require_masks:
                 raise ValueError(f"fake sample {stem} requires a GT mask")
+            else:
+                localization_eligible = False
+                self.tp_listing.append(f"{stem_path.stem}.png")
 
             bboxes = (
                 mask_audit["at_832_official_bboxes"]
@@ -692,7 +764,12 @@ class DatasetExporter:
                 "dataset": self.dataset_tp,
                 "is_tampered": True,
                 "bbox_objects": {"bbox": bboxes},
-                "mask_path": f"{self.dataset_tp}/{stem_path.stem}_gt.png",
+                "mask_path": (
+                    f"{self.dataset_tp}/{stem_path.stem}_gt.png"
+                    if at_832_mask_path
+                    else None
+                ),
+                "localization_eligible": bool(localization_eligible),
             }
         else:
             self.au_listing.append(f"{stem_path.stem}.png")
@@ -701,6 +778,7 @@ class DatasetExporter:
                 "dataset": self.dataset_au,
                 "is_tampered": False,
                 "bbox_objects": {"bbox": []},
+                "localization_eligible": False,
             }
 
         pair_id = source_group_id
@@ -721,6 +799,7 @@ class DatasetExporter:
             "pair_id": pair_id,
             "label": label,
             "is_tampered": label == "fake",
+            "localization_eligible": bool(localization_eligible),
             "stem": stem_path.stem,
             "image": str(at_832_path.resolve()),
             "exported_path": f"{target_dir.name}/{stem_path.stem}.png",
@@ -809,21 +888,25 @@ class DatasetExporter:
         data_root = self.data_root
         data_root.mkdir(parents=True, exist_ok=True)
         if self.tp_listing:
-            (self.dataset_tp_dir / f"{self.dataset_tp}.txt").write_text(
-                "\n".join(self.tp_listing) + "\n", encoding="utf-8"
+            self._write_text(
+                self.dataset_tp_dir / f"{self.dataset_tp}.txt",
+                "\n".join(self.tp_listing) + "\n",
             )
         if self.au_listing:
-            (self.dataset_au_dir / f"{self.dataset_au}.txt").write_text(
-                "\n".join(self.au_listing) + "\n", encoding="utf-8"
+            self._write_text(
+                self.dataset_au_dir / f"{self.dataset_au}.txt",
+                "\n".join(self.au_listing) + "\n",
             )
         manifest_path = data_root / "eval_dataset.json"
-        manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        self._write_text(manifest_path, json.dumps(self.manifest, indent=2))
         meta_path = self.out_root / "meta_manifest.jsonl"
-        with meta_path.open("w", encoding="utf-8") as handle:
-            for record in self.meta_records:
-                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        meta_text = "".join(
+            json.dumps(record, ensure_ascii=False) + "\n"
+            for record in self.meta_records
+        )
+        self._write_text(meta_path, meta_text)
         prompt_path = self.out_root / "prompt_map.json"
-        prompt_path.write_text(json.dumps(self.prompt_map, indent=2), encoding="utf-8")
+        self._write_text(prompt_path, json.dumps(self.prompt_map, indent=2))
         summary = {
             "dataset": self.dataset,
             "out_root": str(self.out_root.resolve()),
@@ -841,8 +924,21 @@ class DatasetExporter:
                 if record.get("mask_audit", {}).get("official_filter_dropped")
             ),
         }
-        (self.out_root / "adapter_summary.json").write_text(
-            json.dumps(summary, indent=2), encoding="utf-8"
+        self._write_text(
+            self.out_root / "adapter_summary.json", json.dumps(summary, indent=2)
+        )
+        self._write_text(
+            self.out_root / ".suite_complete.json",
+            json.dumps(
+                {
+                    "suite": self.dataset,
+                    "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                    "samples": len(self.manifest),
+                    "fake_samples": summary["fake_samples"],
+                    "real_samples": summary["real_samples"],
+                },
+                indent=2,
+            ),
         )
         return summary
 
@@ -853,7 +949,7 @@ def audit_foreground(foreground: np.ndarray, tri_audit: dict) -> dict:
     return {
         "polarity": "korus_three_value",
         "foreground_rule": tri_audit["mode"],
-        "three_value_like": True,
+        "three_value_like": bool(tri_audit.get("three_value_like", True)),
         "edge_like": False,
         "native_width": int(foreground.shape[1]),
         "native_height": int(foreground.shape[0]),
@@ -956,6 +1052,8 @@ class MagicBrushTurn1Adapter(Adapter):
                         f"duplicate Turn-1 session {key!r} in {file}; each session must be unique"
                     )
                 seen_sessions.add(key)
+                source_raw = image_payload_bytes(self._first(row, self.SOURCE_KEYS))
+                target_raw = image_payload_bytes(self._first(row, self.TARGET_KEYS))
                 source, source_meta = load_image_with_native(self._first(row, self.SOURCE_KEYS))
                 target, target_meta = load_image_with_native(self._first(row, self.TARGET_KEYS))
                 mask_raw = self._first(row, self.MASK_KEYS)
@@ -995,6 +1093,8 @@ class MagicBrushTurn1Adapter(Adapter):
                         "source_native": source_meta,
                         "target_native": target_meta,
                         "mask_native": mask_meta,
+                        "source_raw": source_raw,
+                        "target_raw": target_raw,
                         "encoding_mismatch": (
                             source_meta["native_format"] != target_meta["native_format"]
                             or source_meta["native_size_bytes"] != target_meta["native_size_bytes"]
@@ -1246,41 +1346,53 @@ class KorusAdapter(Adapter):
         self.tri_mode = tri_mode
 
     def iter_records(self, root: Path) -> list[dict]:
+        if (root / "korus_tp").is_dir():
+            forged_root = root / "korus_tp" / "forged"
+            gt_root = root / "korus_tp" / "gt"
+        elif root.name == "korus_tp":
+            forged_root = root / "forged"
+            gt_root = root / "gt"
+        else:
+            forged_root = root
+            gt_root = root / "gt"
+        au_root = root / "korus_au" if (root / "korus_au").is_dir() else root.parent / "korus_au"
         records = []
-        for forged in sorted(root.rglob("*")):
-            if forged.suffix.lower() not in IMAGE_SUFFIXES or "gt" in forged.stem.lower():
-                continue
-            candidates = [
-                forged.with_name(forged.stem + "_gt" + forged.suffix),
-                forged.with_name(forged.stem + "_mask" + forged.suffix),
-                forged.parent / "gt" / (forged.stem + "_gt.png"),
-                forged.parent / "gt" / (forged.stem + ".png"),
-            ]
-            mask_path = next((candidate for candidate in candidates if candidate.is_file()), None)
-            if mask_path is None:
-                continue
-            records.append(
-                {
-                    "source_group_id": forged.stem,
-                    "sample_id": forged.stem,
-                    "image_path": str(forged),
-                    "mask_path": str(mask_path),
-                    "label": "fake",
-                }
-            )
-        authentic_dir = root / "Au"
-        if authentic_dir.is_dir():
-            for image_path in sorted(authentic_dir.rglob("*")):
+        if forged_root.is_dir():
+            for forged in sorted(forged_root.rglob("*")):
+                if forged.suffix.lower() not in IMAGE_SUFFIXES or "gt" in forged.stem.lower():
+                    continue
+                candidates = [
+                    gt_root / (forged.stem + "_gt.png"),
+                    gt_root / (forged.stem + ".png"),
+                    forged.with_name(forged.stem + "_gt" + forged.suffix),
+                    forged.with_name(forged.stem + "_mask" + forged.suffix),
+                ]
+                mask_path = next((candidate for candidate in candidates if candidate.is_file()), None)
+                if mask_path is None:
+                    raise FileNotFoundError(f"Korus forged image has no GT: {forged}")
+                records.append(
+                    {
+                        "source_group_id": f"korus::{forged.stem}",
+                        "sample_id": forged.stem,
+                        "image_path": str(forged),
+                        "mask_path": str(mask_path),
+                        "label": "fake",
+                    }
+                )
+        if au_root.is_dir():
+            for image_path in sorted(au_root.rglob("*")):
                 if image_path.suffix.lower() in IMAGE_SUFFIXES:
                     records.append(
                         {
-                            "source_group_id": image_path.stem,
+                            "source_group_id": f"korus::{image_path.stem}",
                             "sample_id": image_path.stem,
                             "image_path": str(image_path),
                             "mask_path": None,
                             "label": "real",
                         }
                     )
+        if not records:
+            raise FileNotFoundError(f"Korus adapter found no records under {root}")
         return records
 
 
@@ -1289,38 +1401,44 @@ class ColumbiaAdapter(Adapter):
 
     def iter_records(self, root: Path) -> list[dict]:
         records = []
-        for directory in sorted(root.rglob("*")):
-            if not directory.is_dir():
+        for image_path in sorted(root.rglob("*")):
+            if image_path.suffix.lower() not in IMAGE_SUFFIXES:
                 continue
-            lower = directory.name.lower()
-            if "auth" in lower:
-                label = "real"
-            elif "splc" in lower or "splice" in lower:
+            parts = [part.lower() for part in image_path.parts]
+            if not any("columbia" in part for part in parts):
+                continue
+            if any(part in ("forged", "splice", "splicing", "tampered", "splc") for part in parts):
                 label = "fake"
+            elif any(
+                part in ("au", "auth", "authentic")
+                or "auth" in part
+                or part.startswith("columbia_au")
+                for part in parts
+            ):
+                label = "real"
             else:
                 continue
-            for image_path in sorted(directory.rglob("*")):
-                if image_path.suffix.lower() not in IMAGE_SUFFIXES:
-                    continue
-                mask_path = None
-                if label == "fake":
-                    candidates = [
-                        image_path.with_name(image_path.stem + "_mask.png"),
-                        image_path.parent.parent / "masks" / (image_path.stem + ".png"),
-                        image_path.parent.parent / "edgemasks" / (image_path.stem + ".png"),
-                    ]
-                    mask_path = next((c for c in candidates if c.is_file()), None)
-                    if mask_path is None:
-                        continue
-                records.append(
-                    {
-                        "source_group_id": image_path.stem,
-                        "sample_id": image_path.stem,
-                        "image_path": str(image_path),
-                        "mask_path": str(mask_path) if mask_path else None,
-                        "label": label,
-                    }
-                )
+            mask_path = None
+            if label == "fake":
+                candidates = [
+                    image_path.with_name(image_path.stem + "_mask.png"),
+                    image_path.parent.parent / "gt" / (image_path.stem + "_gt.png"),
+                    image_path.parent.parent / "gt" / (image_path.stem + ".png"),
+                    image_path.parent.parent / "masks" / (image_path.stem + ".png"),
+                    image_path.parent.parent / "edgemasks" / (image_path.stem + ".png"),
+                ]
+                mask_path = next((c for c in candidates if c.is_file()), None)
+                if mask_path is None:
+                    raise FileNotFoundError(f"Columbia fake has no GT mask: {image_path}")
+            records.append(
+                {
+                    "source_group_id": columbia_group_id(image_path.stem),
+                    "sample_id": image_path.stem,
+                    "image_path": str(image_path),
+                    "mask_path": str(mask_path) if mask_path else None,
+                    "label": label,
+                }
+            )
         return records
 
 
@@ -1349,6 +1467,12 @@ def apply_degradation(
             buffer.seek(0)
             current = Image.open(buffer).convert("RGB")
             applied.append({**operation, "encoder": "Pillow"})
+        elif name == "scale":
+            factor = float(operation["factor"])
+            width, height = current.size
+            new_size = (max(1, round(width * factor)), max(1, round(height * factor)))
+            current = current.resize(new_size, resample=Image.Resampling.LANCZOS)
+            applied.append({**operation, "result_size": list(current.size)})
         elif name == "gaussian_noise":
             sigma = float(operation.get("sigma", 3.0))
             array = np.asarray(current, dtype=np.float32)
@@ -1362,6 +1486,134 @@ def apply_degradation(
         else:
             raise ValueError(f"unknown degradation operation: {operation}")
     return current, applied
+
+
+def columbia_group_id(stem: str) -> str:
+    parts = stem.split("_")
+    if len(parts) >= 3 and parts[-2] == "sub":
+        return f"columbia::{parts[0]}_sub_{parts[-1]}"
+    return f"columbia::{stem}"
+
+
+def dso_group_id(stem: str) -> str:
+    match = re.search(r"(\d+)$", stem)
+    if match:
+        return f"dso1::{int(match.group(1)):03d}"
+    return f"dso1::{stem}"
+
+
+class OSNAdapter(Adapter):
+    name = "osn"
+
+    def __init__(
+        self,
+        subset: str,
+        platforms: tuple[str, ...] = ("Facebook", "Wechat", "Weibo", "Whatsapp"),
+        alignment_audit: dict | None = None,
+    ) -> None:
+        self.subset = subset
+        self.platforms = platforms
+        self.alignment = {}
+        for record in (alignment_audit or {}).get("records", []):
+            if record.get("subset") == subset:
+                self.alignment[(record["stem"], record["platform"])] = record
+
+    def _clean_path(self, root: Path, stem: str) -> Path:
+        folder = root / self.subset
+        for suffix in (".png", ".tif", ".tiff", ".jpg", ".jpeg"):
+            candidate = folder / f"{stem}{suffix}"
+            if candidate.is_file():
+                return candidate
+        raise FileNotFoundError(f"OSN clean image missing: {folder}/{stem}")
+
+    def _platform_path(self, root: Path, platform: str, stem: str) -> Path:
+        folder = root / f"{self.subset}_{platform}"
+        for suffix in (".jpg", ".jpeg", ".png", ".tif", ".tiff"):
+            candidate = folder / f"{stem}{suffix}"
+            if candidate.is_file():
+                return candidate
+        raise FileNotFoundError(f"OSN platform image missing: {folder}/{stem}")
+
+    def iter_records(self, root: Path) -> list[dict]:
+        clean_dir = root / self.subset
+        if not clean_dir.is_dir():
+            raise FileNotFoundError(f"OSN subset directory missing: {clean_dir}")
+        records = []
+        for clean_path in sorted(clean_dir.iterdir()):
+            if not clean_path.is_file():
+                continue
+            stem = clean_path.stem
+            gt_path = root / f"{self.subset}_GT" / f"{stem}_gt.png"
+            if not gt_path.is_file():
+                raise FileNotFoundError(f"OSN GT missing: {gt_path}")
+            with Image.open(gt_path) as gt_image:
+                clean_mask = gt_image.convert("L")
+            records.append(
+                {
+                    "source_group_id": (
+                        dso_group_id(stem)
+                        if self.subset == "DSO"
+                        else columbia_group_id(stem)
+                        if self.subset == "Columbia"
+                        else f"osn::{self.subset}::{stem}"
+                    ),
+                    "sample_id": f"{self.subset}-Clean-{stem}",
+                    "image_path": str(clean_path),
+                    "mask": clean_mask,
+                    "mask_path": str(gt_path),
+                    "label": "fake",
+                    "osn_subset": self.subset,
+                    "osn_platform": "Clean",
+                    "osn_clean_path": str(clean_path),
+                    "osn_aligned": True,
+                    "osn_location_eligible": True,
+                    "osn_alignment": {"role": "pre_transmission_clean"},
+                }
+            )
+            for platform in self.platforms:
+                audit = self.alignment.get((stem, platform))
+                if audit is None:
+                    raise KeyError(
+                        f"OSN alignment audit has no record for {self.subset}/{stem}/{platform}"
+                    )
+                platform_path = self._platform_path(root, platform, stem)
+                mask = None
+                if audit.get("aligned_loc_eligible"):
+                    with Image.open(platform_path) as platform_image:
+                        osn_size = platform_image.size
+                    with Image.open(gt_path) as gt_image:
+                        mask = gt_image.convert("L").resize(
+                            osn_size, resample=Image.Resampling.NEAREST
+                        )
+                if self.subset == "DSO":
+                    group = dso_group_id(stem)
+                elif self.subset == "Columbia":
+                    group = columbia_group_id(stem)
+                else:
+                    group = f"osn::{self.subset}::{stem}"
+                records.append(
+                    {
+                        "source_group_id": group,
+                        "sample_id": f"{self.subset}-{platform}-{stem}",
+                        "image_path": str(platform_path),
+                        "mask": mask,
+                        "mask_path": str(gt_path) if mask is not None else None,
+                        "label": "fake",
+                        "osn_subset": self.subset,
+                        "osn_platform": platform,
+                        "osn_clean_path": str(clean_path),
+                        "osn_aligned": bool(audit.get("aligned")),
+                        "osn_location_eligible": bool(audit.get("aligned_loc_eligible")),
+                        "osn_alignment": {
+                            "ncc_zero": audit.get("ncc_zero"),
+                            "phase_shift_max": audit.get("phase_shift_max"),
+                            "crop_x": audit.get("crop_x"),
+                            "crop_y": audit.get("crop_y"),
+                            "reasons": audit.get("reasons"),
+                        },
+                    }
+                )
+        return records
 
 
 class SyntheticCompositeAdapter(Adapter):
@@ -1485,6 +1737,7 @@ def export_records(
                 native_format=source_native.get("native_format"),
                 native_bytes=source_native.get("native_size_bytes"),
                 jpeg_qtable=source_native.get("jpeg_qtable"),
+                native_bytes_data=record.get("source_raw"),
                 extra={
                     "adapter": adapter.name,
                     "pair_role": "source",
@@ -1509,6 +1762,7 @@ def export_records(
                 native_format=target_native.get("native_format"),
                 native_bytes=target_native.get("native_size_bytes"),
                 jpeg_qtable=target_native.get("jpeg_qtable"),
+                native_bytes_data=record.get("target_raw"),
                 extra={
                     "adapter": adapter.name,
                     "pair_role": "target",
@@ -1594,6 +1848,12 @@ def export_records(
                 "generator": record.get("generator"),
                 "key": record.get("key"),
                 "mask_native_format": mask_native.get("native_format"),
+                "osn_subset": record.get("osn_subset"),
+                "osn_platform": record.get("osn_platform"),
+                "osn_clean_path": record.get("osn_clean_path"),
+                "osn_aligned": record.get("osn_aligned"),
+                "osn_location_eligible": record.get("osn_location_eligible"),
+                "osn_alignment": record.get("osn_alignment"),
             },
             mask_binarizer=mask_binarizer,
             native_format=native_format,
@@ -2129,6 +2389,7 @@ def main() -> int:
             "opensdid_partial",
             "korus",
             "columbia",
+            "osn",
             "synthetic_composite",
         ),
     )
@@ -2150,6 +2411,13 @@ def main() -> int:
     )
     parser.add_argument("--cls-only-from-meta", type=Path, default=None)
     parser.add_argument("--cls-only-out", type=Path, default=None)
+    parser.add_argument("--osn-subset", default=None, choices=("DSO", "Columbia", "CASIA", "NIST16"))
+    parser.add_argument("--alignment-audit", type=Path, default=None)
+    parser.add_argument("--disk-gate-root", type=Path, default=None)
+    parser.add_argument("--per-image-reserve", type=int, default=12_000_000)
+    parser.add_argument("--disable-disk-gate", action="store_true")
+    parser.add_argument("--no-reserve-native", action="store_true")
+    parser.add_argument("--allow-missing-mask", action="store_true")
     args = parser.parse_args()
 
     if args.self_test:
@@ -2182,14 +2450,36 @@ def main() -> int:
         adapter = KorusAdapter(args.korus_mode)
     elif args.adapter == "columbia":
         adapter = ColumbiaAdapter()
+    elif args.adapter == "osn":
+        if not args.osn_subset:
+            parser.error("--osn-subset is required for the osn adapter")
+        if not args.alignment_audit or not args.alignment_audit.is_file():
+            parser.error("--alignment-audit is required for the osn adapter")
+        alignment = json.loads(args.alignment_audit.read_text(encoding="utf-8"))
+        adapter = OSNAdapter(args.osn_subset, alignment_audit=alignment)
     else:
         adapter = SyntheticCompositeAdapter(operations)
     records = adapter.iter_records(args.input)
+    gate = None
+    if not args.disable_disk_gate:
+        gate_root = args.disk_gate_root or Path("/root/autodl-tmp")
+        if DiskGate is None:
+            raise RuntimeError("disk_gate.py is not importable; refusing an ungated suite export")
+        gate = DiskGate(
+            gate_root,
+            reclaim_roots=[args.out_root.parent.parent],
+        )
+        selected_records = len(records) if args.limit is None else min(len(records), args.limit)
+        selected_count = selected_records * (2 if adapter.name == "magicbrush_turn1" else 1)
+        gate.preflight_batch(selected_count, args.per_image_reserve)
     exporter = DatasetExporter(
         dataset=args.dataset,
         out_root=args.out_root,
         prompt_seed=args.prompt_seed,
         prompt_trial_seed=args.prompt_trial_seed,
+        gate=gate,
+        reserve_native=not args.no_reserve_native,
+        require_masks=not args.allow_missing_mask,
     )
     export_records(
         adapter,
@@ -2199,6 +2489,9 @@ def main() -> int:
         synthetic_ops=operations,
     )
     summary = exporter.finalize()
+    if gate is not None:
+        summary["disk_gate"] = gate.record_tree(args.out_root)
+        summary["disk_gate"]["preflight_per_image_reserve"] = args.per_image_reserve
     print(json.dumps(summary, indent=2))
     return 0
 

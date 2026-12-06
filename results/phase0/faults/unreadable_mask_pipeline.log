@@ -1,7 +1,0 @@
-[ERROR] extended evaluator failed or blocked on execution faults (exit=2); see /root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline/extended_eval/diag_report.json
-[DONE] pipeline benchmark -> /root/autodl-tmp/ForgeryVCR/results/phase0/faults/unreadable_mask_pipeline/pipeline_benchmark.json
-       tool_maps: status=skipped seconds=None peak_vram=None
-       agent: status=skipped seconds=None peak_vram=None
-       latency_probe: status=skipped seconds=None peak_vram=None
-       sam2: status=skipped seconds=None peak_vram=None
-       extended_eval: status=blocked_on_execution_faults seconds=1.2619842402637005 peak_vram=None
